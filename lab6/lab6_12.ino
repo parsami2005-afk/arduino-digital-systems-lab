@@ -24,7 +24,7 @@ void loop() {
 
   char *end = nullptr;
   double sec = strtod(line.c_str(), &end);
-  if (end == line.c_str() || *end != '\0' || sec <= 0.0 || sec > 10.0) {
+  if (end == line.c_str() || *end != '\0' || !(sec >= 0.01 && sec <= 10.0)) {
     Serial.println(F("Invalid value (allowed 0.01 .. 10.0 s)."));
     return;
   }

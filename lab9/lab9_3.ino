@@ -10,14 +10,15 @@ String readLine() {
   return s;
 }
 
-double readPositive(const __FlashStringHelper *prompt, double maxv) {
+double readInRange(const __FlashStringHelper *prompt, double minv, double maxv) {
   for (;;) {
     Serial.println(prompt);
     String s = readLine();
     if (s.length() == 0) { Serial.println(F("Timeout, retry.")); continue; }
-    double v = s.toFloat();
-    if (v > 0.0 && v <= maxv) return v;
-    Serial.println(F("Invalid positive value, retry."));
+    char *end = nullptr;
+    double v = strtod(s.c_str(), &end);
+    if (end != s.c_str() && *end == '\0' && v >= minv && v <= maxv) return v;
+    Serial.println(F("Invalid value, retry."));
   }
 }
 
@@ -29,8 +30,8 @@ void setup() {
 }
 
 void loop() {
-  double iMa = readPositive(F("Current I in mA (0-100):"), 100.0);
-  double r   = readPositive(F("Resistance R in ohm (1-100000):"), 100000.0);
+  double iMa = readInRange(F("Current I in mA (0-100):"), 0.0, 100.0);
+  double r   = readInRange(F("Resistance R in ohm (1-100000):"), 1.0, 100000.0);
 
   double iA = iMa / 1000.0;            // milliamps -> amps
   double v  = iA * r;                  // Ohm's law

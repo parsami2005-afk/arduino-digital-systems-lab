@@ -85,7 +85,7 @@
 | LED زرد | ۱ عدد، پین ۱۰ با مقاومت ۲۲۰ اهم |
 | کلید فشاری | ۱ عدد، بین پین ۲ و GND |
 | مقاومت | ۲ عدد ۲۲۰ اهم برای LEDها |
-| برد بورد و سیم | به تعداد لازم |
+| سیم‌کشی شماتیک Proteus | اتصال قطعات در محیط شماتیک | به تعداد لازم |
 
 **نرم‌افزار:**
 
@@ -97,7 +97,7 @@
 
 - ۱. اتصال LEDها به پین‌های ۹ و ۱۰ با مقاومت ۲۲۰ اهم و اتصال کلید بین پین ۲ و GND.
 - ۲. انتخاب برد Arduino Uno و کامپایل هر تمرین.
-- ۳. آپلود برنامه یا بارگذاری فایل HEX در Proteus.
+- ۳. کامپایل برنامه و بارگذاری فایل HEX در Proteus.
 - ۴. باز کردن Virtual Terminal با نرخ ۹۶۰۰ باد.
 - ۵. اجرای سناریوهای ورودی و فشار دکمه و ثبت ترتیب چشمک‌ها و پیام‌ها.
 - ۶. بررسی اینکه حلقه در شرایط مرزی مانند صفر بودن تعداد یا رهاشدن دکمه پایان می‌یابد.
@@ -386,24 +386,31 @@ void loop() {
 ```cpp
 const uint8_t RED = 9;
 
-/* read a number from Serial with while (no String) */
+/* read one line from Serial with while (no String); -1 = invalid/timeout */
 long readNumberByWhile() {
+  unsigned long t0 = millis();
   long value = 0;
-  bool started = false, done = false;
-  while (!done) {
-    while (Serial.available() > 0 && !done) {
+  bool started = false, bad = false;
+
+  while (millis() - t0 <= 60000UL) {
+    while (Serial.available() > 0) {
       char c = (char)Serial.read();
+      if (c == '\r') continue;
+      if (c == '\n') {
+        if (!started || bad) return -1;   // empty or non-digit line
+        return value;
+      }
       if (c >= '0' && c <= '9') {
-        if (value < 100000) value = value * 10 + (c - '0');
-        started = true;
-      } else if (c == '\n' || c == '\r') {
-        if (started) done = true;        // end of line
-      } else if (started) {
-        done = true;                     // a non-digit ends the number
+        if (!bad) {
+          if (value < 100000) value = value * 10 + (c - '0');
+          started = true;
+        }
+      } else {
+        bad = true;                       // consume rest of line, then reject
       }
     }
   }
-  return value;
+  return -1;                              // timeout
 }
 
 void setup() {
@@ -416,11 +423,12 @@ void setup() {
 void loop() {
   Serial.println(F("Enter blink count and press Enter:"));
   long n = readNumberByWhile();
+  if (n < 0) { Serial.println(F("Invalid input (enter digits 0..50 and press Enter).")); return; }
 
   Serial.print(F("Received count = "));
   Serial.println(n);                    // show on Serial
 
-  if (n < 0 || n > 50) { Serial.println(F("Out of range (0..50).")); return; }
+  if (n > 50) { Serial.println(F("Out of range (0..50).")); return; }
 
   long i = 0;
   while (i < n) {
@@ -434,9 +442,9 @@ void loop() {
 }
 ```
 
-**توضیح:** تابع `readNumberByWhile` به جای `String` و `parseInt`، کاراکترها را یکی‌یکی با `Serial.read` می‌خواند؛ ارقام را در متغیر عددی می‌سازد و با رسیدن به پایان خط یا کاراکتر غیررقمی تمام می‌کند. سپس عدد چاپ و در بازهٔ ۰ تا ۵۰ چشمک زده می‌شود.
+**توضیح:** تابع `readNumberByWhile` به جای `String` و `parseInt`، کاراکترها را یکی‌یکی با `Serial.read` می‌خواند؛ ارقام را در متغیر عددی می‌سازد و با رسیدن به پایان خط، عدد را برمی‌گرداند. خط خالی یا دارای کاراکتر غیررقمی مقدار -1 می‌دهد و تا پایان خط مصرف می‌شود؛ مهلت ۶۰ ثانیه‌ای نیز از انتظار نامحدود جلوگیری می‌کند. سپس عدد معتبر چاپ و در بازهٔ ۰ تا ۵۰ چشمک زده می‌شود.
 
-**نتیجه:** برای ورودی `12`، پیام `Received count = 12` چاپ و دوازده چشمک ۲۵۰ میلی‌ثانیه‌ای اجرا می‌شود. مقدار بزرگ‌تر از ۵۰ با پیام `Out of range (0..50).` رد می‌شود.
+**نتیجه:** برای ورودی `12`، پیام `Received count = 12` چاپ و دوازده چشمک ۲۵۰ میلی‌ثانیه‌ای اجرا می‌شود. مقدار بزرگ‌تر از ۵۰ با پیام `Out of range (0..50).` رد می‌شود و خط خالی یا غیررقمی با پیام `Invalid input (enter digits 0..50 and press Enter).` رد می‌شود.
 
 ### تمرین ۸: مدیریت پنج ثانیه روشن و پنج ثانیه خاموش
 

@@ -85,7 +85,7 @@
 | LED قرمز | ۱ عدد، پین ۹ با مقاومت ۲۲۰ اهم |
 | LED زرد | ۱ عدد، پین ۱۰ با مقاومت ۲۲۰ اهم |
 | مقاومت | ۲ عدد ۲۲۰ اهم |
-| برد بورد و سیم | به تعداد لازم |
+| سیم‌کشی شماتیک Proteus | اتصال قطعات در محیط شماتیک | به تعداد لازم |
 
 **نرم‌افزار:**
 
@@ -192,14 +192,15 @@ String readLine() {
   return s;
 }
 
-double readPositive(const __FlashStringHelper *prompt, double maxv) {
+double readInRange(const __FlashStringHelper *prompt, double minv, double maxv) {
   for (;;) {
     Serial.println(prompt);
     String s = readLine();
     if (s.length() == 0) { Serial.println(F("Timeout, retry.")); continue; }
-    double v = s.toFloat();
-    if (v > 0.0 && v <= maxv) return v;
-    Serial.println(F("Invalid positive value, retry."));
+    char *end = nullptr;
+    double v = strtod(s.c_str(), &end);
+    if (end != s.c_str() && *end == '\0' && v >= minv && v <= maxv) return v;
+    Serial.println(F("Invalid value, retry."));
   }
 }
 
@@ -211,8 +212,8 @@ void setup() {
 }
 
 void loop() {
-  double iMa = readPositive(F("Current I in mA (0-100):"), 100.0);
-  double r   = readPositive(F("Resistance R in ohm (1-100000):"), 100000.0);
+  double iMa = readInRange(F("Current I in mA (0-100):"), 0.0, 100.0);
+  double r   = readInRange(F("Resistance R in ohm (1-100000):"), 1.0, 100000.0);
 
   double iA = iMa / 1000.0;            // milliamps -> amps
   double v  = iA * r;                  // Ohm's law
@@ -230,7 +231,7 @@ void loop() {
 }
 ```
 
-**توضیح:** جریان بر حسب میلی‌آمپر و مقاومت بر حسب اهم گرفته می‌شود. جریان به آمپر تبدیل شده و با `V = I × R` ولتاژ محاسبه می‌شود. سپس ولتاژ ۰ تا ۵ به PWM ۰ تا ۲۵۵ نگاشت می‌شود.
+**توضیح:** جریان بر حسب میلی‌آمپر (بازهٔ ۰ تا ۱۰۰) و مقاومت بر حسب اهم (بازهٔ ۱ تا ۱۰۰۰۰۰) با `readInRange` و `strtod` از یک خط کامل گرفته می‌شود؛ ورودی دارای کاراکتر اضافه یا خارج از بازه دوباره پرسیده می‌شود. جریان به آمپر تبدیل شده و با `V = I × R` ولتاژ محاسبه می‌شود. سپس ولتاژ ۰ تا ۵ به PWM ۰ تا ۲۵۵ نگاشت می‌شود.
 
 **نتیجه:** برای جریان ۱۰ میلی‌آمپر و مقاومت ۲۲۰ اهم، ولتاژ ۲٫۲ ولت محاسبه می‌شود و PWM برابر ۱۱۲ می‌گردد. برای ۵ میلی‌آمپر و ۱۰۰۰ اهم، ولتاژ ۵ ولت و PWM ۲۵۵ گزارش می‌شود.
 
@@ -297,8 +298,10 @@ void loop() {
   String line = readLine();
   if (line.length() == 0) { Serial.println(F("Timeout.")); return; }
 
-  double v = line.toFloat();
-  if (v < 0.0 || v > 5.0) { Serial.println(F("Range 0..5 V.")); return; }
+  char *end = nullptr;
+  double v = strtod(line.c_str(), &end);
+  if (end == line.c_str() || *end != '\0') { Serial.println(F("Invalid number.")); return; }
+  if (!(v >= 0.0 && v <= 5.0)) { Serial.println(F("Range 0..5 V.")); return; }
 
   int raw = (int)(v / 5.0 * 1023.0 + 0.5);  // equivalent ADC value
   int pwm = raw / 4;
@@ -310,9 +313,9 @@ void loop() {
 }
 ```
 
-**توضیح:** ولتاژ بین ۰ تا ۵ گرفته می‌شود و معادل ADC آن با `v / 5.0 * 1023.0 + 0.5` محاسبه می‌گردد. سپس PWM از تقسیم بر ۴ به دست می‌آید. این تمرین مقدار سریال را جای مقدار واقعی پتانسیومتر می‌گذارد.
+**توضیح:** ولتاژ بین ۰ تا ۵ به صورت خط کامل سریال گرفته می‌شود و با `strtod` تجزیه می‌گردد؛ ورودی غیرعددی، دارای کاراکتر اضافه یا خارج از بازه رد می‌شود. معادل ADC آن با `v / 5.0 * 1023.0 + 0.5` محاسبه می‌گردد. سپس PWM از تقسیم بر ۴ به دست می‌آید. در این تمرین پتانسیومتر در شماتیک لازم نیست و مقدار سریال جای ولتاژ پتانسیومتر قرار می‌گیرد.
 
-**نتیجه:** برای ورودی ۲٫۵ ولت، ADC معادل ۵۱۲ و PWM برابر ۱۲۸ می‌شود. برای ۰ ولت خروجی صفر و برای ۵ ولت خروجی ۲۵۵ است.
+**نتیجه:** برای ورودی ۲٫۵ ولت، ADC معادل ۵۱۲ و PWM برابر ۱۲۸ می‌شود. برای ۰ ولت خروجی صفر و برای ۵ ولت خروجی ۲۵۵ است. ورودی نامعتبر یا خارج از بازهٔ ۰ تا ۵ ولت بدون تغییر LED رد می‌شود.
 
 ### تمرین ۶: ولتاژ لازم برای جریان ۱۰ میلی‌آمپر
 

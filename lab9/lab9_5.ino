@@ -22,8 +22,10 @@ void loop() {
   String line = readLine();
   if (line.length() == 0) { Serial.println(F("Timeout.")); return; }
 
-  double v = line.toFloat();
-  if (v < 0.0 || v > 5.0) { Serial.println(F("Range 0..5 V.")); return; }
+  char *end = nullptr;
+  double v = strtod(line.c_str(), &end);
+  if (end == line.c_str() || *end != '\0') { Serial.println(F("Invalid number.")); return; }
+  if (!(v >= 0.0 && v <= 5.0)) { Serial.println(F("Range 0..5 V.")); return; }
 
   int raw = (int)(v / 5.0 * 1023.0 + 0.5);  // equivalent ADC value
   int pwm = raw / 4;

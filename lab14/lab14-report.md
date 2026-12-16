@@ -99,7 +99,7 @@
 **مراحل اجرا:**
 
 - ۱. اتصال LED، دکمه و سنسور مربوط به هر تمرین طبق توضیح مدار.
-- ۲. کامپایل و اجرای برنامه روی Arduino Uno یا بارگذاری HEX در Proteus.
+- ۲. کامپایل برنامه و بارگذاری فایل HEX در مدل Arduino Uno در Proteus.
 - ۳. باز کردن Virtual Terminal با نرخ ۹۶۰۰ باد.
 - ۴. تغییر دما، نور، رطوبت یا ورودی سریال و مشاهدهٔ تصمیم برنامه.
 - ۵. بررسی مقادیر مرزی مانند ۱۵، ۳۰، ۴۰۰، ۵۰، ۲۰ و ۳۰ درصد.
@@ -668,7 +668,7 @@ void loop() {
     Serial.println(F("window expired (single press)"));
   }
 
-  /* LED stays on until the next press; reset once to switch it off */
+  /* LED stays on after a valid double press until the board is reset */
 }
 ```
 

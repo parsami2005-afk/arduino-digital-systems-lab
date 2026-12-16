@@ -39,5 +39,5 @@ void loop() {
     Serial.println(F("window expired (single press)"));
   }
 
-  /* LED stays on until the next press; reset once to switch it off */
+  /* LED stays on after a valid double press until the board is reset */
 }
