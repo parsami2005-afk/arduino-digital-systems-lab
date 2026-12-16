@@ -1,10 +1,3 @@
-/*
- * lab8_6.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: ولتاژ اورجینال را از کاربر بگیر و آن را به LED اعمال کن
- * تا شدت روشنایی LED تغییر کند.
- *
- * سیم‌بندی: LED قرمز -> پین 9 (PWM) با مقاومت 220 اهم -> GND
- */
 const uint8_t LED = 9;
 
 String readLine() {
@@ -32,7 +25,7 @@ void loop() {
   double v = line.toFloat();
   if (v < 0.0 || v > 5.0) { Serial.println(F("Invalid voltage.")); return; }
 
-  /* ولتاژ متوسط خروجی PWM = duty × 5 V */
+  /* average PWM output voltage = duty x 5 V */
   int pwm = (int)(v / 5.0 * 255.0 + 0.5);
   analogWrite(LED, pwm);
 

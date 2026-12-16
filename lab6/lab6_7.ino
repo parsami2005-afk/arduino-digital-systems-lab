@@ -1,10 +1,3 @@
-/*
- * lab6_7.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: تعداد دفعات چشمک زدن LED قرمز و LED زرد را بگیر و
- * بر اساس ورودی‌ها هر LED را کنترل کن.
- *
- * سیم‌بندی: قرمز -> 9 ، زرد -> 10 (220 اهم به GND)
- */
 const uint8_t RED    = 9;
 const uint8_t YELLOW = 10;
 
@@ -55,9 +48,9 @@ void loop() {
   Serial.print(F("Red blinks: "));    Serial.println(redCount);
   Serial.print(F("Yellow blinks: ")); Serial.println(yellowCount);
 
-  blink(RED, redCount);          // ابتدا قرمز
+  blink(RED, redCount);          // red first
   delay(300);
-  blink(YELLOW, yellowCount);    // سپس زرد
+  blink(YELLOW, yellowCount);    // then yellow
 
   Serial.println(F("Sequence complete."));
   delay(500);

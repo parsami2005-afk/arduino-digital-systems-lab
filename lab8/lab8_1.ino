@@ -1,11 +1,3 @@
-/*
- * lab8_1.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: مداری طراحی کن که LED با شدت روشنایی متغیر روشن شود؛
- * شدت روشنایی از ورودی سریال گرفته شود.
- *
- * سیم‌بندی: LED قرمز -> پین 9 (PWM) با مقاومت 220 اهم -> GND
- * نکته: پین 9 روی Uno خروجی PWM دارد (timer1).
- */
 const uint8_t LED = 9;
 
 String readLine() {
@@ -33,7 +25,7 @@ void loop() {
   long b = line.toInt();
   if (b < 0 || b > 255) { Serial.println(F("Invalid brightness (0..255).")); return; }
 
-  analogWrite(LED, (int)b);            // PWM با مقدار واردشده
+  analogWrite(LED, (int)b);            // PWM with entered value
   Serial.print(F("Brightness applied: "));
   Serial.print(b);
   Serial.print(F("  (duty = "));

@@ -1,10 +1,3 @@
-/*
- * lab6_3.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: یک عدد صحیح بگیر، در سریال چاپ کن و از آن برای تعیین
- * تعداد دفعات چشمک زدن LED استفاده کن.
- *
- * سیم‌بندی: LED قرمز -> پین 9 (220 اهم) -> GND
- */
 const uint8_t RED = 9;
 
 String readLine() {
@@ -39,7 +32,7 @@ void loop() {
   Serial.print(F("Received integer: "));
   Serial.println(n);
 
-  for (long i = 0; i < n; i++) {         // تعداد چشمک = عدد ورودی
+  for (long i = 0; i < n; i++) {         // blink count = input number
     digitalWrite(RED, HIGH);
     delay(250);
     digitalWrite(RED, LOW);

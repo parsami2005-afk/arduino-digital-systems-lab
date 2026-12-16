@@ -1,18 +1,3 @@
-/*
- * lab1_2.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: مداري طراحي كنيد كه يك LED را به پين 9 آردوينو متصل كرده
- * و زمان روشن و خاموش شدن LED را به صورت متغير تغيير دهيد. با استفاده
- * از ورودي سريال، زمان روشن و خاموش بودن LED را از طريق پورت سريال
- * تغيير دهيد.
- *
- * سیم‌بندی:
- *   آند LED -> پین D9
- *   کاتد LED -> مقاومت 220 اهم -> GND
- *
- * قالب دستور سریال:  on,off   (میلی‌ثانیه)
- * مثال: 200,800  → 200 ms روشن، 800 ms خاموش
- * بازه مجاز هر مقدار: 50 تا 10000 میلی‌ثانیه
- */
 const uint8_t LED = 9;
 const unsigned long MIN_MS = 50, MAX_MS = 10000;
 
@@ -41,7 +26,7 @@ void applyCommand(const String &cmd) {
   Serial.println(F(" ms"));
 }
 
-bool pollCommand(String &out) {           // خواندن غیرمسدودکننده یک خط
+bool pollCommand(String &out) {           // non-blocking line read
   while (Serial.available()) {
     char c = (char)Serial.read();
     if (c == '\n' || c == '\r') {
@@ -66,7 +51,7 @@ void loop() {
   if (pollCommand(cmd)) applyCommand(cmd);
 
   unsigned long interval = ledOn ? onMs : offMs;
-  if (millis() - lastChange >= interval) {   // زمان‌بندی بدون توقف پردازش
+  if (millis() - lastChange >= interval) {   // timing without blocking processing
     lastChange = millis();
     ledOn = !ledOn;
     digitalWrite(LED, ledOn ? HIGH : LOW);

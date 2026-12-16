@@ -1,13 +1,3 @@
-/*
- * lab10_11.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: مقدار خوانده‌شده از پتانسیومتر را پردازش کن و آن را به
- * یک مقدار دیجیتال بین 0 و 1 تبدیل کن.
- *
- * آستانه وسط بازه (512) انتخاب شده است.
- *
- * سیم‌بندی: پتانسیومتر: 5V / GND / وسط -> A0
- *           LED -> پین 9 با مقاومت 220 اهم (نمایش خروجی دیجیتال)
- */
 const uint8_t POT = A0;
 const uint8_t LED = 9;
 const int MID = 512;
@@ -20,7 +10,7 @@ void setup() {
 
 void loop() {
   int raw = analogRead(POT);
-  uint8_t digitalValue = (raw >= MID) ? 1 : 0;   // پردازش اصلی
+  uint8_t digitalValue = (raw >= MID) ? 1 : 0;   // main processing
 
   digitalWrite(LED, digitalValue ? HIGH : LOW);
 

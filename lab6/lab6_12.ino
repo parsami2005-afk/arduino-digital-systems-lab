@@ -1,13 +1,3 @@
-/*
- * lab6_12.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: یک عدد اعشاری بگیر و از آن برای کنترل روشن و خاموش شدن
- * LED استفاده کن.
- *
- * تفسیر: عدد اعشاری = مدت روشن بودن LED بر حسب ثانیه (مثلاً 1.5 یعنی
- * 1500 میلی‌ثانیه). این تفسیر در مستندات نیز توضیح داده شده است.
- *
- * سیم‌بندی: LED قرمز -> پین 9 (220 اهم) -> GND
- */
 const uint8_t RED = 9;
 
 String readLine() {
@@ -39,11 +29,11 @@ void loop() {
     return;
   }
 
-  unsigned long ms = (unsigned long)(sec * 1000.0 + 0.5);   // تبدیل ثانیه به ms
+  unsigned long ms = (unsigned long)(sec * 1000.0 + 0.5);   // convert seconds to ms
   Serial.print(F("LED ON for ")); Serial.print(ms); Serial.println(F(" ms"));
 
   digitalWrite(RED, HIGH);
-  delay(ms);                            // مدت روشن بودن اعشاری
+  delay(ms);                            // decimal on duration
   digitalWrite(RED, LOW);
 
   Serial.println(F("LED turned OFF. Enter a new value."));

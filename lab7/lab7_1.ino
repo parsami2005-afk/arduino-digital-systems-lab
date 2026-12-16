@@ -1,10 +1,3 @@
-/*
- * lab7_1.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با حلقه while، LED را به تعداد مشخصی روشن و خاموش کن؛
- * تعداد دفعات از ورودی سریال گرفته شود.
- *
- * سیم‌بندی: LED قرمز -> پین 9 (مقاومت 220 اهم) -> GND
- */
 const uint8_t RED = 9;
 
 String readLine() {
@@ -34,7 +27,7 @@ void loop() {
 
   Serial.print(F("Blinking ")); Serial.print(n); Serial.println(F(" times"));
   long i = 0;
-  while (i < n) {                      // حلقه while اصلی مسئله
+  while (i < n) {                      // main while loop
     digitalWrite(RED, HIGH);
     delay(300);
     digitalWrite(RED, LOW);

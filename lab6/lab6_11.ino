@@ -1,8 +1,3 @@
-/*
- * lab6_11.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: یک پیام از کاربر بگیر و آن را در سریال چاپ کن.
- * (فقط ارتباط سریال لازم است.)
- */
 void setup() {
   Serial.begin(9600);
   Serial.println(F("lab6_11: message echo"));
@@ -26,7 +21,7 @@ void loop() {
     return;
   }
   Serial.println(F("----- your message -----"));
-  Serial.println(msg);                  // چاپ پیام کاربر
+  Serial.println(msg);                  // print user's message
   Serial.println(F("------------------------"));
   Serial.println(F("Send another message."));
 }

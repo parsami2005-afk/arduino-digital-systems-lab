@@ -1,10 +1,3 @@
-/*
- * lab12_2.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: نام، سن و قد کاربر را بگیر و قد را از متر به سانتی‌متر
- * تبدیل کن.
- *
- * فقط ارتباط سریال لازم است.
- */
 void setup() {
   Serial.begin(9600);
   Serial.println(F("lab12_2: height conversion m -> cm"));
@@ -30,7 +23,7 @@ void loop() {
   Serial.println(F("Height in meters (e.g. 1.75):"));
   double h = readLine().toFloat();
 
-  double cm = h * 100.0;                // تبدیل متر به سانتی‌متر
+  double cm = h * 100.0;                // convert meters to centimeters
 
   Serial.println(F("-----------------------------"));
   Serial.print(F("Name: "));  Serial.println(name);

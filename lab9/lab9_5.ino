@@ -1,14 +1,3 @@
-/*
- * lab9_5.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: ولتاژ ورودی به پتانسیومتر را از سریال بگیر و با آن شدت
- * روشنایی LED را تنظیم کن.
- *
- * در این پیاده‌سازی، مقداری که کاربر تایپ می‌کند نقش ولتاژ وسط
- * پتانسیومتر را بازی می‌کند. خود پتانسیومتر می‌تواند در مدار بماند
- * ولی برنامه از مقدار سریال استفاده می‌کند.
- *
- * سیم‌بندی: LED -> پین 9 (PWM) با مقاومت 220 اهم
- */
 const uint8_t LED = 9;
 
 String readLine() {
@@ -36,7 +25,7 @@ void loop() {
   double v = line.toFloat();
   if (v < 0.0 || v > 5.0) { Serial.println(F("Range 0..5 V.")); return; }
 
-  int raw = (int)(v / 5.0 * 1023.0 + 0.5);  // معادل ADC
+  int raw = (int)(v / 5.0 * 1023.0 + 0.5);  // equivalent ADC value
   int pwm = raw / 4;
   analogWrite(LED, pwm);
 

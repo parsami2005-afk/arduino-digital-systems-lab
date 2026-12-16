@@ -1,12 +1,5 @@
-/*
- * lab8_11.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: برنامه‌ای که شدت روشنایی LED را از 0 تا 255 تغییر دهد و
- * وضعیت آن را در سریال نمایش دهد.
- *
- * سیم‌بندی: LED قرمز -> پین 9 (PWM) با مقاومت 220 اهم -> GND
- */
 const uint8_t LED = 9;
-const uint8_t STEP = 15;        // گام نمایش/تغییر
+const uint8_t STEP = 15;        // display/change step
 
 void setup() {
   pinMode(LED, OUTPUT);

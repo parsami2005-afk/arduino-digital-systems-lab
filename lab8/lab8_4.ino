@@ -1,13 +1,6 @@
-/*
- * lab8_4.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: پروژه‌ای که در آن LED شدت روشنایی خود را از کم به زیاد
- * و سپس از زیاد به کم تغییر دهد (تنفس نوری).
- *
- * سیم‌بندی: LED قرمز -> پین 9 (PWM) با مقاومت 220 اهم -> GND
- */
 const uint8_t LED = 9;
-const uint8_t STEP = 5;         // گام تغییر شدت
-const unsigned int DT = 25;     // میلی‌ثانیه بین گام‌ها
+const uint8_t STEP = 5;         // intensity step
+const unsigned int DT = 25;     // milliseconds between steps
 
 void setup() {
   pinMode(LED, OUTPUT);
@@ -17,12 +10,12 @@ void setup() {
 }
 
 void loop() {
-  /* از کم به زیاد */
+  /* low to high */
   for (int b = 0; b <= 255; b += STEP) {
     analogWrite(LED, b);
     delay(DT);
   }
-  /* از زیاد به کم */
+  /* high to low */
   for (int b = 255; b >= 0; b -= STEP) {
     analogWrite(LED, b);
     delay(DT);

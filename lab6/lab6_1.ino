@@ -1,19 +1,12 @@
-/*
- * lab6_1.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: تعداد دفعات چشمک زدن LED قرمز را از کاربر بگیر،
- * همان مقدار را در سریال چاپ کن و LED را همان تعداد بار چشمک بزن.
- *
- * سیم‌بندی: LED قرمز از پین 9 (با مقاومت 220 اهم) به GND
- */
-const uint8_t RED = 9;                 // LED قرمز (خروجی)
-const unsigned int ON_MS  = 300;       // مدت روشن بودن هر چشمک
-const unsigned int OFF_MS = 300;       // مدت خاموش بودن هر چشمک
+const uint8_t RED = 9;                 // red LED (output)
+const unsigned int ON_MS  = 300;       // on duration of each blink
+const unsigned int OFF_MS = 300;       // off duration of each blink
 
-/* ---------- کمکی‌های ورودی سریال ---------- */
+/* ---------- Serial input helpers ---------- */
 String readLine() {
   unsigned long t0 = millis();
-  while (!Serial.available()) {                 // انتظار برای اولین کاراکتر
-    if (millis() - t0 > 60000UL) return String(""); // مهلت 60 ثانیه
+  while (!Serial.available()) {                 // wait for first character
+    if (millis() - t0 > 60000UL) return String(""); // 60 s timeout
   }
   String s = Serial.readStringUntil('\n');
   s.trim();
@@ -45,7 +38,7 @@ void loop() {
   Serial.print(F("Requested blink count: "));
   Serial.println(n);
 
-  for (long i = 0; i < n; i++) {          // چشمک زدن به تعداد درخواستی
+  for (long i = 0; i < n; i++) {          // blink requested number of times
     digitalWrite(RED, HIGH);
     delay(ON_MS);
     digitalWrite(RED, LOW);

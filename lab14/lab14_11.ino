@@ -1,9 +1,3 @@
-/*
- * lab14_11.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: یک مقدار از کاربر بگیر و بررسی کن آیا مضرب 3 است یا نه.
- *
- * فقط ارتباط سریال لازم است.
- */
 String readLine() {
   unsigned long t0 = millis();
   while (!Serial.available()) {
@@ -31,7 +25,7 @@ void loop() {
     return;
   }
 
-  if (v % 3 == 0) {                       // بررسی بخش‌پذیری بر 3
+  if (v % 3 == 0) {                       // check divisibility by 3
     Serial.print(v); Serial.println(F(" is a multiple of 3"));
   } else {
     Serial.print(v); Serial.print(F(" is NOT a multiple of 3 (remainder "));

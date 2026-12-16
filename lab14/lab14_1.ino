@@ -1,10 +1,3 @@
-/*
- * lab14_1.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: برنامه‌ای بنویس که یک عدد از کاربر بگیرد و بررسی کند
- * زوج است یا فرد.
- *
- * فقط ارتباط سریال لازم است.
- */
 void setup() {
   Serial.begin(9600);
   Serial.println(F("lab14_1: even / odd checker"));

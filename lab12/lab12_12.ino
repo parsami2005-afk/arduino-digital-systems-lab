@@ -1,10 +1,3 @@
-/*
- * lab12_12.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: یک رشته دریافت کن و آن را به‌صورت معکوس چاپ کن.
- *
- * معکوس‌سازی آگاه از UTF-8 است؛ بایت‌های یک حرف فارسی جابه‌جا نمی‌شوند
- * و خروجی خراب نمی‌شود.
- */
 void setup() {
   Serial.begin(9600);
   Serial.println(F("lab12_12: reverse a string"));
@@ -29,7 +22,7 @@ int utf8CharLen(uint8_t b) {
 }
 
 String reverseUtf8(const String &s) {
-  int starts[65];                       // حداکثر ۶۴ کاراکتر
+  int starts[65];                       // max 64 characters
   int count = 0, i = 0;
   while (i < (int)s.length() && count < 64) {
     starts[count++] = i;
@@ -39,7 +32,7 @@ String reverseUtf8(const String &s) {
   for (int k = count - 1; k >= 0; k--) {
     int a = starts[k];
     int n = utf8CharLen((uint8_t)s[a]);
-    out += s.substring(a, a + n);       // کاراکترها از آخر به اول
+    out += s.substring(a, a + n);       // characters from last to first
   }
   return out;
 }

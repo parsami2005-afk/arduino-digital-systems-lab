@@ -10,6 +10,9 @@
 | **عنوان آزمایش** | کنترل RGB LED با آردوینو |
 | **نام دانشجو** | پارسا میرزاآقا |
 | **شماره دانشجویی** | ۴۰۳۶۳۲۳۰۳۷ |
+| **نام دانشجو (۲)** | نورا هندی |
+| **شماره دانشجویی (۲)** | ۴۰۳۶۱۲۰۰۷۵ |
+| **تقسیم تمرین‌ها** | پارسا میرزاآقا تمرین‌های فرد و نورا هندی تمرین‌های زوج را انجام داده‌اند |
 | **نام استاد** | آقای سلیمانی |
 | **تاریخ** | ۲۹ آذر ۱۴۰۵ |
 
@@ -114,27 +117,17 @@ LED RGB سه دیود قرمز، سبز و آبی را در یک بسته دار
 **مدار:** RGB کاتد مشترک: قرمز به پین ۳، سبز به پین ۵ و آبی به پین ۶، هر کدام با مقاومت ۲۲۰ اهم؛ کاتد به GND.
 
 ```cpp
-/*
- * lab13_1.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: برنامه‌ای که LED RGB را هر 2 ثانیه یک رنگ جدید نمایش دهد.
- *
- * سیم‌بندی (کاتد مشترک):
- *   R -> پین 3 با 220 اهم
- *   G -> پین 5 با 220 اهم
- *   B -> پین 6 با 220 اهم
- *   کاتد مشترک -> GND
- */
 const uint8_t R = 3, G = 5, B = 6;
 
-/* هر سطر: {R, G, B} */
+/* each row: {R, G, B} */
 const uint8_t COLORS[][3] = {
-  {255,   0,   0},   // قرمز
-  {  0, 255,   0},   // سبز
-  {  0,   0, 255},   // آبی
-  {255, 255,   0},   // زرد
-  {  0, 255, 255},   // فیروزه‌ای
-  {255,   0, 255},   // ارغوانی
-  {255, 255, 255},   // سفید
+  {255,   0,   0},   // red
+  {  0, 255,   0},   // green
+  {  0,   0, 255},   // blue
+  {255, 255,   0},   // yellow
+  {  0, 255, 255},   // turquoise
+  {255,   0, 255},   // purple
+  {255, 255, 255},   // white
 };
 const uint8_t N = sizeof(COLORS) / sizeof(COLORS[0]);
 
@@ -166,7 +159,7 @@ void loop() {
     Serial.print(COLORS[i][1]);
     Serial.print(F(" B="));
     Serial.println(COLORS[i][2]);
-    delay(2000);                         // هر 2 ثانیه
+    delay(2000);                         // every 2 s
   }
 }
 ```
@@ -182,18 +175,9 @@ void loop() {
 **مدار:** RGB: قرمز به ۳، سبز به ۵ و آبی به ۶ با مقاومت ۲۲۰ اهم؛ پتانسیومتر به A0.
 
 ```cpp
-/*
- * lab13_2.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: از پتانسیومتر برای تنظیم مقدار یک رنگ در LED RGB
- * استفاده کن.
- *
- * اینجا کانال قرمز با پتانسیومتر کنترل می‌شود و سبز/آبی خاموش‌اند.
- * سیم‌بندی: R->3 ، G->5 ، B->6 (هر کدام 220 اهم) ؛ کاتد -> GND
- *           پتانسیومتر: 5V / GND / وسط -> A0
- */
 const uint8_t R = 3, G = 5, B = 6;
 const uint8_t POT = A0;
-const uint8_t CHANNEL = R;        // رنگ قابل تنظیم
+const uint8_t CHANNEL = R;        // adjustable color
 
 void setup() {
   pinMode(R, OUTPUT);
@@ -210,7 +194,7 @@ void loop() {
   int raw = analogRead(POT);
   int value = map(raw, 0, 1023, 0, 255);
 
-  analogWrite(CHANNEL, value);       // فقط یک کانال
+  analogWrite(CHANNEL, value);       // single channel only
   Serial.print(F("raw=")); Serial.print(raw);
   Serial.print(F("  red=")); Serial.println(value);
   delay(80);
@@ -228,24 +212,15 @@ void loop() {
 **مدار:** کلید افزایش به پین ۲ و کلید کاهش به پین ۴، هر دو به GND با INPUT_PULLUP؛ RGB روی پین‌های ۳، ۵ و ۶ با مقاومت ۲۲۰ اهم.
 
 ```cpp
-/*
- * lab13_3.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با دو کلید فشاری، یکی شدت نور قرمز را زیاد و دیگری
- * کم کند.
- *
- * سیم‌بندی: کلید افزایش -> D2 ، کلید کاهش -> D4 (هر دو به GND،
- *           با INPUT_PULLUP)
- *           R->3 ، G->5 ، B->6 (هر کدام 220 اهم) ، کاتد -> GND
- */
 const uint8_t UP_BTN = 2;
 const uint8_t DOWN_BTN = 4;
 const uint8_t R = 3, G = 5, B = 6;
 
-int redLevel = 128;                // شروع از وسط
+int redLevel = 128;                // start from middle
 
 bool pressed(uint8_t pin, bool &last) {
   bool now = (digitalRead(pin) == LOW);
-  bool edge = now && !last;        // فقط لحظه فشرده شدن
+  bool edge = now && !last;        // moment of press only
   last = now;
   return edge;
 }
@@ -265,16 +240,16 @@ void loop() {
   static bool lastUp = false, lastDown = false;
 
   if (pressed(UP_BTN, lastUp)) {
-    redLevel = min(255, redLevel + 15);      // افزایش
+    redLevel = min(255, redLevel + 15);      // increase
     analogWrite(R, redLevel);
     Serial.print(F("UP   -> ")); Serial.println(redLevel);
   }
   if (pressed(DOWN_BTN, lastDown)) {
-    redLevel = max(0, redLevel - 15);        // کاهش
+    redLevel = max(0, redLevel - 15);        // decrease
     analogWrite(R, redLevel);
     Serial.print(F("DOWN -> ")); Serial.println(redLevel);
   }
-  delay(20);                                 // پایداری کلید
+  delay(20);                                 // button debounce delay
 }
 ```
 
@@ -289,17 +264,6 @@ void loop() {
 **مدار:** RGB روی پین‌های ۳، ۵ و ۶؛ پتانسیومتر به A0؛ دکمه بین پین ۲ و GND با INPUT_PULLUP.
 
 ```cpp
-/*
- * lab13_4.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با پتانسیومتر و دکمه فشاری، رنگ LED RGB را تغییر بده.
- *
- * عملکرد: دکمه بین شش رنگ از پیش تعریف‌شده می‌چرخد و پتانسیومتر
- * روشنایی (مقدار) رنگ انتخاب‌شده را تنظیم می‌کند.
- *
- * سیم‌بندی: R->3 ، G->5 ، B->6 (220 اهم) ؛ کاتد -> GND
- *           پتانسیومتر: 5V / GND / وسط -> A0
- *           دکمه: D2 -> GND (INPUT_PULLUP)
- */
 const uint8_t R = 3, G = 5, B = 6;
 const uint8_t POT = A0;
 const uint8_t BUTTON = 2;
@@ -332,7 +296,7 @@ void loop() {
   static bool lastBtn = false;
   bool nowBtn = (digitalRead(BUTTON) == LOW);
 
-  if (nowBtn && !lastBtn) {                 // لبه فشرده شدن
+  if (nowBtn && !lastBtn) {                 // press edge
     selected = (selected + 1) % N;
     Serial.print(F("selected color #")); Serial.println(selected + 1);
     delay(30);                              // debounce
@@ -360,17 +324,6 @@ void loop() {
 **مدار:** LDR بین ۵ ولت و A1 و مقاومت ۱۰ کیلواهم بین A1 و GND؛ LED قرمز از پین ۹ با مقاومت ۲۲۰ اهم.
 
 ```cpp
-/*
- * lab13_5.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: یک سنسور نور (LDR) به مدار اضافه کن تا شدت روشنایی
- * LED بر اساس نور محیط تنظیم شود.
- *
- * منطق: در تاریکی LED روشن‌تر و در روشنایی LED کم‌نورتر می‌شود
- * (چراغ شب).
- *
- * سیم‌بندی: LDR بین 5V و A1 ؛ مقاومت 10k بین A1 و GND (تقسیم‌کننده)
- *           LED قرمز -> پین 9 (PWM) با 220 اهم -> GND
- */
 const uint8_t LDR = A1;
 const uint8_t LED = 9;
 
@@ -382,9 +335,9 @@ void setup() {
 }
 
 void loop() {
-  int light = analogRead(LDR);        // نور بیشتر -> عدد بزرگ‌تر
+  int light = analogRead(LDR);        // more light -> larger value
 
-  /* نور 0..1023 -> روشنایی 255..0 (معکوس) */
+  /* light 0..1023 -> brightness 255..0 (inverted) */
   int brightness = map(light, 0, 1023, 255, 0);
   analogWrite(LED, brightness);
 
@@ -405,14 +358,6 @@ void loop() {
 **مدار:** RGB روی پین‌های ۳، ۵ و ۶ با مقاومت ۲۲۰ اهم؛ کاتد به GND.
 
 ```cpp
-/*
- * lab13_6.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: از پورت سریال مقدار RGB را دریافت کن و رنگ LED را
- * تنظیم کن.
- *
- * قالب ورودی:  R,G,B   مثلاً  255,0,128
- * سیم‌بندی: R->3 ، G->5 ، B->6 (هر کدام 220 اهم) ، کاتد -> GND
- */
 const uint8_t R = 3, G = 5, B = 6;
 
 String readLine() {
@@ -465,17 +410,6 @@ void loop() {
 **مدار:** TMP36: پایهٔ ۱ به ۵ ولت، پایهٔ ۲ به A2 و پایهٔ ۳ به GND؛ RGB روی پین‌های ۳، ۵ و ۶.
 
 ```cpp
-/*
- * lab13_7.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با استفاده از یک سنسور دما، رنگ LED را بر اساس دمای
- * محیط تغییر بده.
- *
- * سنسور: TMP36 (خروجی آنالوگ خطی، 10 mV/°C با آفست 500 mV)
- *   temp C = (Vout - 0.5) * 100
- *
- * سیم‌بندی: TMP36: پایه ۱ -> 5V ، پایه ۲ (خروجی) -> A2 ، پایه ۳ -> GND
- *           R->3 ، G->5 ، B->6 (220 اهم) ، کاتد -> GND
- */
 const uint8_t SENSOR = A2;
 const uint8_t R = 3, G = 5, B = 6;
 
@@ -495,13 +429,13 @@ void setup() {
 void loop() {
   int raw = analogRead(SENSOR);
   double volts = raw * 5.0 / 1023.0;
-  double tempC = (volts - 0.5) * 100.0;    // تبدیل TMP36
+  double tempC = (volts - 0.5) * 100.0;    // TMP36 conversion
 
-  if (tempC < 20.0)       showColor(0, 0, 255);       // آبی: سرد
-  else if (tempC < 25.0)  showColor(0, 200, 255);     // فیروزه‌ای
-  else if (tempC < 30.0)  showColor(0, 255, 0);       // سبز: معتدل
-  else if (tempC < 35.0)  showColor(255, 120, 0);     // نارنجی
-  else                    showColor(255, 0, 0);       // قرمز: گرم
+  if (tempC < 20.0)       showColor(0, 0, 255);       // blue: cold
+  else if (tempC < 25.0)  showColor(0, 200, 255);     // turquoise
+  else if (tempC < 30.0)  showColor(0, 255, 0);       // green: moderate
+  else if (tempC < 35.0)  showColor(255, 120, 0);     // orange
+  else                    showColor(255, 0, 0);       // red: hot
 
   Serial.print(F("TMP36 ADC=")); Serial.print(raw);
   Serial.print(F("  V=")); Serial.print(volts, 3);
@@ -522,18 +456,6 @@ void loop() {
 **مدار:** باتری از طریق دو مقاومت ۱۰ کیلواهم به A4 تقسیم می‌شود؛ RGB روی پین‌های ۳، ۵ و ۶.
 
 ```cpp
-/*
- * lab13_8.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: برنامه‌ای بنویس که اگر ولتاژ باتری کمتر از 3.5 ولت شد،
- * LED RGB قرمز شود.
- *
- * اندازه‌گیری باتری با تقسیم‌کننده مقاومتی (دو مقاومت 10k):
- *   Vbat --10k-- A4 --10k-- GND
- *   ولتاژ A4 = Vbat / 2  →  Vbat = 2 × V_A4
- * (برای باتری تا 10 ولت ایمن است)
- *
- * سیم‌بندی: R->3 ، G->5 ، B->6 (220 اهم) ، کاتد -> GND
- */
 const uint8_t VBAT_PIN = A4;
 const uint8_t R = 3, G = 5, B = 6;
 const double LOW_LIMIT = 3.5;
@@ -552,13 +474,13 @@ void setup() {
 void loop() {
   int raw = analogRead(VBAT_PIN);
   double vAdc = raw * 5.0 / 1023.0;
-  double vBat = vAdc * 2.0;                 // نسبت تقسیم 1:2
+  double vBat = vAdc * 2.0;                 // voltage-divider ratio 1:2
 
   if (vBat < LOW_LIMIT) {
-    showColor(255, 0, 0);                   // قرمز: باتری کم
+    showColor(255, 0, 0);                   // red: low battery
     Serial.print(F("LOW BATTERY  "));
   } else {
-    showColor(0, 255, 0);                   // سبز: سالم
+    showColor(0, 255, 0);                   // green: healthy
     Serial.print(F("battery OK   "));
   }
   Serial.print(F("Vbat = ")); Serial.print(vBat, 2);
@@ -578,13 +500,6 @@ void loop() {
 **مدار:** RGB روی پین‌های ۳، ۵ و ۶ با مقاومت ۲۲۰ اهم.
 
 ```cpp
-/*
- * lab13_9.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: برنامه‌ای که هر 5 ثانیه یک رنگ تصادفی برای LED RGB
- * انتخاب کند.
- *
- * سیم‌بندی: R->3 ، G->5 ، B->6 (220 اهم) ، کاتد -> GND
- */
 const uint8_t R = 3, G = 5, B = 6;
 
 void showColor(uint8_t r, uint8_t g, uint8_t b) {
@@ -595,7 +510,7 @@ void setup() {
   pinMode(R, OUTPUT); pinMode(G, OUTPUT); pinMode(B, OUTPUT);
   showColor(0, 0, 0);
 
-  /* بذر تصادفی از نویز پین آنالوگ آزاد + زمان */
+  /* random seed from free analog pin noise + time */
   randomSeed(analogRead(A5) + micros());
 
   Serial.begin(9600);
@@ -611,7 +526,7 @@ void loop() {
   Serial.print(F("random color  R=")); Serial.print(r);
   Serial.print(F(" G=")); Serial.print(g);
   Serial.print(F(" B=")); Serial.println(b);
-  delay(5000);                          // هر 5 ثانیه
+  delay(5000);                          // every 5 s
 }
 ```
 
@@ -626,25 +541,6 @@ void loop() {
 **مدار:** HC-05 یا HC-06: TX ماژول به پین ۲ و RX ماژول به پین ۳؛ RGB روی پین‌های ۹، ۱۰ و ۱۱ با مقاومت ۲۲۰ اهم.
 
 ```cpp
-/*
- * lab13_10.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با استفاده از بلوتوث و اپلیکیشن موبایل، رنگ LED را
- * تغییر بده.
- *
- * ماژول HC-05/HC-06 در حالت UART:
- *   TX ماژول -> D2 (RX نرم‌افزاری)
- *   RX ماژول -> D3 (TX نرم‌افزاری)
- *   VCC -> 5V ، GND -> GND
- * توجه: RX ماژول 3.3V است؛ برای امنیت از تقسیم‌کننده (1k/2k) استفاده کنید.
- *
- * دستورات (از اپلیکیشن Serial Bluetooth Terminal):
- *   R,G,B    → مثلاً 255,0,128
- *   OFF      → خاموش
- *   RANDOM   → رنگ تصادفی
- *
- * چون D2/D3 برای بلوتوث استفاده شده‌اند، کانال‌های RGB به پین‌های
- * PWM 9، 10 و 11 منتقل شده‌اند.
- */
 #include <SoftwareSerial.h>
 
 SoftwareSerial bt(2, 3);        // RX, TX
@@ -658,7 +554,7 @@ void setup() {
   pinMode(R, OUTPUT); pinMode(G, OUTPUT); pinMode(B, OUTPUT);
   showColor(0, 0, 0);
   Serial.begin(9600);
-  bt.begin(9600);                       // نرخ پیش‌فرض HC-05/06
+  bt.begin(9600);                       // HC-05/06 default baud rate
   randomSeed(analogRead(A5) + micros());
   Serial.println(F("lab13_10: Bluetooth RGB control"));
   Serial.println(F("commands: R,G,B | OFF | RANDOM"));
@@ -709,18 +605,6 @@ void loop() {
 **مدار:** سنسور صدا: VCC به ۵ ولت، GND به GND و خروجی آنالوگ به A1؛ RGB روی پین‌های ۳، ۵ و ۶.
 
 ```cpp
-/*
- * lab13_11.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: برنامه‌ای که با دست زدن (سنسور صدا) رنگ LED RGB تغییر
- * کند.
- *
- * سنسور صدا (ماژول KY-038 یا مشابه): خروجی آنالوگ AO -> A1
- *   یک دست زدن، یک پیک ولتاژ ایجاد می‌کند؛ برنامه با آستانه و
- *   زمان مرده (refractory) آن را تشخیص می‌دهد.
- *
- * سیم‌بندی: سنسور صدا VCC->5V ، GND->GND ، AO->A1
- *           R->3 ، G->5 ، B->6 (220 اهم) ، کاتد -> GND
- */
 const uint8_t SOUND = A1;
 const uint8_t R = 3, G = 5, B = 6;
 
@@ -754,13 +638,13 @@ void loop() {
     idx = (idx + 1) % N;
     showColor(COLORS[idx][0], COLORS[idx][1], COLORS[idx][2]);
     lastClap = millis();
-    armed = false;                        // منتظر فروکش صدا
+    armed = false;                        // wait for sound to decay
     Serial.print(F("CLAP detected (level "));
     Serial.print(level);
     Serial.print(F(") -> color #"));
     Serial.println(idx + 1);
   }
-  if (!armed && level < QUIET) armed = true;   // آماده دست بعدی
+  if (!armed && level < QUIET) armed = true;   // ready for next clap
 
   delay(5);
 }
@@ -777,17 +661,6 @@ void loop() {
 **مدار:** HC-SR04: VCC به ۵ ولت، GND به GND، Trig به ۷ و Echo به ۸؛ RGB روی پین‌های ۳، ۵ و ۶.
 
 ```cpp
-/*
- * lab13_12.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با استفاده از سنسور فاصله، رنگ LED را بر اساس فاصله
- * جسم تغییر بده.
- *
- * سنسور: HC-SR04 (اولتراسونیک)
- *   VCC->5V ، GND->GND ، Trig->D7 ، Echo->D8
- *   فاصله (cm) = مدت پالس بازگشت (µs) ÷ 58
- *
- * سیم‌بندی RGB: R->3 ، G->5 ، B->6 (220 اهم) ، کاتد -> GND
- */
 const uint8_t TRIG = 7;
 const uint8_t ECHO = 8;
 const uint8_t R = 3, G = 5, B = 6;
@@ -803,8 +676,8 @@ double readDistanceCm() {
   delayMicroseconds(10);
   digitalWrite(TRIG, LOW);
 
-  unsigned long dur = pulseIn(ECHO, HIGH, 30000UL);  // حداکثر 30 ms
-  if (dur == 0) return -1.0;                          // بدون اکو
+  unsigned long dur = pulseIn(ECHO, HIGH, 30000UL);  // max 30 ms
+  if (dur == 0) return -1.0;                          // no echo
   return dur / 58.0;
 }
 
@@ -820,11 +693,11 @@ void setup() {
 void loop() {
   double d = readDistanceCm();
 
-  if (d < 0)            showColor(0, 0, 0);        // خطا/بدون جسم
-  else if (d < 20.0)    showColor(255, 0, 0);      // نزدیک: قرمز
-  else if (d < 50.0)    showColor(255, 255, 0);    // میانی: زرد
-  else if (d < 100.0)   showColor(0, 255, 0);      // دور: سبز
-  else                  showColor(0, 0, 255);      // خیلی دور: آبی
+  if (d < 0)            showColor(0, 0, 0);        // error / no object
+  else if (d < 20.0)    showColor(255, 0, 0);      // near: red
+  else if (d < 50.0)    showColor(255, 255, 0);    // mid-range: yellow
+  else if (d < 100.0)   showColor(0, 255, 0);      // far: green
+  else                  showColor(0, 0, 255);      // very far: blue
 
   Serial.print(F("distance = "));
   if (d < 0) Serial.println(F("no echo"));

@@ -1,14 +1,6 @@
-/*
- * lab7_7.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با استفاده از حلقه while، تعداد دفعات چشمک زدن LED را
- * دریافت کرده و آن را در سریال نمایش بده.
- *
- * تعداد با حلقه while کاراکتر‌به‌کاراکتر از سریال خوانده می‌شود.
- * سیم‌بندی: LED قرمز -> پین 9 (220 اهم) -> GND
- */
 const uint8_t RED = 9;
 
-/* عدد را با while از سریال می‌خواند (بدون استفاده از String) */
+/* read a number from Serial with while (no String) */
 long readNumberByWhile() {
   long value = 0;
   bool started = false, done = false;
@@ -19,9 +11,9 @@ long readNumberByWhile() {
         if (value < 100000) value = value * 10 + (c - '0');
         started = true;
       } else if (c == '\n' || c == '\r') {
-        if (started) done = true;        // پایان خط
+        if (started) done = true;        // end of line
       } else if (started) {
-        done = true;                     // کاراکتر غیررقمی پایان عدد است
+        done = true;                     // a non-digit ends the number
       }
     }
   }
@@ -40,7 +32,7 @@ void loop() {
   long n = readNumberByWhile();
 
   Serial.print(F("Received count = "));
-  Serial.println(n);                    // نمایش در سریال
+  Serial.println(n);                    // show on Serial
 
   if (n < 0 || n > 50) { Serial.println(F("Out of range (0..50).")); return; }
 

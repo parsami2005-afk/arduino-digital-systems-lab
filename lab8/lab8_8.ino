@@ -1,13 +1,3 @@
-/*
- * lab8_8.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با analogWrite، LED را برای مدت مشخص با شدت‌های مختلف
- * روشن و خاموش کن.
- *
- * مدت هر پله از سریال گرفته می‌شود؛ چهار شدت 25%، 50%، 75% و 100%
- * پشت سر هم اعمال می‌شوند.
- *
- * سیم‌بندی: LED قرمز -> پین 9 (PWM) با مقاومت 220 اهم -> GND
- */
 const uint8_t LED = 9;
 const uint8_t LEVELS[] = {64, 128, 192, 255};
 
@@ -40,9 +30,9 @@ void loop() {
     Serial.print(F("level ")); Serial.print(i + 1);
     Serial.print(F("/4, PWM = ")); Serial.println(LEVELS[i]);
 
-    analogWrite(LED, LEVELS[i]);       // روشن با شدت مشخص
-    delay((unsigned long)dur);         // برای مدت مشخص
-    analogWrite(LED, 0);               // خاموش
+    analogWrite(LED, LEVELS[i]);       // on at specified intensity
+    delay((unsigned long)dur);         // for a specified duration
+    analogWrite(LED, 0);               // off
     delay(200);
   }
   Serial.println(F("All four levels completed."));

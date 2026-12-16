@@ -1,22 +1,8 @@
-/*
- * lab1_8.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: مداري طراحي كنيد كه دو RGB LED در آن به طور متناوب چشمك
- * بزنند (يكي قرمز و ديگري سبز). زمان روشن بودن هر LED را به طور جداگانه
- * تنظيم كنيد.
- *
- * سیم‌بندی (هر دو کاتد مشترک):
- *   RGB شماره ۱: R->D3 ، G->D5 ، B->D6  (هر کدام 220 اهم)
- *   RGB شماره ۲: R->D9 ، G->D10 ، B->D11 (هر کدام 220 اهم)
- *   کاتد مشترک هر دو -> GND
- *
- * RGBLU1 قرمز و RGBLU2 سبز است و به طور متناوب روشن می‌شوند. مدت روشن بودن
- * هر کدام در ثابت‌های TIME1_MS و TIME2_MS جداگانه تنظیم می‌شود.
- */
 const uint8_t RED1 = 3, GRN1 = 5,  BLU1 = 6;
 const uint8_t RED2 = 9, GRN2 = 10, BLU2 = 11;
 
-const unsigned long TIME1_MS = 700;    // مدت روشن بودن RGBLU1 (قرمز)
-const unsigned long TIME2_MS = 1300;   // مدت روشن بودن RGBLU2 (سبز)
+const unsigned long TIME1_MS = 700;    // on duration of RGBLU1 (red)
+const unsigned long TIME2_MS = 1300;   // on duration of RGBLU2 (green)
 
 unsigned long lastSwitch = 0;
 bool firstActive = true;

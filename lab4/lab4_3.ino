@@ -1,14 +1,3 @@
-/*
- * lab4_3.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با استفاده از ورودي سريال، وضعيت LED را كنترل كنيد. وقتي
- * عدد ١ وارد شود، LED روشن شود و وقتي عدد ٠ وارد شود، LED خاموش شود.
- *
- * سیم‌بندی:
- *   LED: D9 -> مقاومت 220 اهم -> GND
- *
- * ورودی «1» روشن و «0» خاموش می‌کند؛ هر ورودی دیگری پیام خطا می‌دهد.
- * برای پذیرش ارقام فارسی/عربی هم بررسی می‌شود (١ و ٠).
- */
 const uint8_t LED = 9;
 
 String readLine() {
@@ -22,10 +11,10 @@ String readLine() {
 }
 
 bool isOne(const String &s) {
-  return s == "1" || s == "\xD9\xA1";          // 1 یا ١ (U+0661)
+  return s == "1" || s == "\xD9\xA1";          // 1 or Arabic-Indic one (U+0661)
 }
 bool isZero(const String &s) {
-  return s == "0" || s == "\xD9\xA0";          // 0 یا ٠ (U+0660)
+  return s == "0" || s == "\xD9\xA0";          // 0 or Arabic-Indic zero (U+0660)
 }
 
 void setup() {

@@ -1,11 +1,3 @@
-/*
- * lab10_9.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: اگر مقدار خوانده‌شده از پتانسیومتر بین 1.5 تا 3 ولت بود،
- * یک LED روشن شود.
- *
- * سیم‌بندی: پتانسیومتر: 5V / GND / وسط -> A0
- *           LED -> پین 9 با مقاومت 220 اهم -> GND
- */
 const uint8_t POT = A0;
 const uint8_t LED = 9;
 const double VMIN = 1.5, VMAX = 3.0;

@@ -1,11 +1,3 @@
-/*
- * lab7_6.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با حلقه while دکمه‌ای تعریف کن که تا فشرده نشدن آن،
- * برنامه متوقف بماند.
- *
- * سیم‌بندی: کلید بین پین 2 و GND (INPUT_PULLUP)
- *           LED سبز/قرمز -> پین 9 (220 اهم) -> GND
- */
 const uint8_t BUTTON = 2;
 const uint8_t LED    = 9;
 
@@ -22,18 +14,18 @@ void loop() {
   digitalWrite(LED, LOW);
 
   while (digitalRead(BUTTON) == HIGH) {
-    // هیچ کاری انجام نمی‌شود؛ فقط انتظار
+    // do nothing; just wait
   }
 
   Serial.println(F("Button detected: unblocking the program."));
-  for (int i = 0; i < 3; i++) {         // کار پس از ادامه برنامه
+  for (int i = 0; i < 3; i++) {         // work after program continues
     digitalWrite(LED, HIGH);
     delay(150);
     digitalWrite(LED, LOW);
     delay(150);
   }
 
-  while (digitalRead(BUTTON) == LOW) {  // صبر برای رها کردن کلید
+  while (digitalRead(BUTTON) == LOW) {  // wait for button release
   }
   Serial.println(F("Released. Pausing again."));
   delay(200);

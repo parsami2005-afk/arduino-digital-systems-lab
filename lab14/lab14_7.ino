@@ -1,10 +1,3 @@
-/*
- * lab14_7.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: اگر ورودی سریال برابر "1" بود LED روشن و اگر برابر
- * "0" بود خاموش شود.
- *
- * سیم‌بندی: LED -> پین 9 با 220 اهم -> GND
- */
 const uint8_t LED = 9;
 
 String readLine() {

@@ -1,12 +1,5 @@
-/*
- * lab7_8.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با حلقه while زمان روشن و خاموش بودن LED را به مدت
- * 5 ثانیه مدیریت کن؛ پس از 5 ثانیه وضعیت LED در سریال نمایش داده شود.
- *
- * سیم‌بندی: LED قرمز -> پین 9 (220 اهم) -> GND
- */
 const uint8_t RED = 9;
-const unsigned long PHASE_MS = 5000UL;   // 5 ثانیه
+const unsigned long PHASE_MS = 5000UL;   // 5 s
 
 void setup() {
   pinMode(RED, OUTPUT);
@@ -16,17 +9,17 @@ void setup() {
 }
 
 void loop() {
-  /* فاز اول: روشن به مدت 5 ثانیه */
+  /* phase 1: on for 5 s */
   digitalWrite(RED, HIGH);
   unsigned long t0 = millis();
   Serial.println(F("LED is ON for 5 s..."));
   while (millis() - t0 < PHASE_MS) {
-    // حلقه زمان‌بندی؛ می‌توان کارهای دیگر هم انجام داد
+    // timing loop; other work can run meanwhile
   }
   Serial.print(F("After 5 s, LED state = "));
   Serial.println(digitalRead(RED) == HIGH ? F("ON") : F("OFF"));
 
-  /* فاز دوم: خاموش به مدت 5 ثانیه */
+  /* phase 2: off for 5 s */
   digitalWrite(RED, LOW);
   t0 = millis();
   Serial.println(F("LED is OFF for 5 s..."));

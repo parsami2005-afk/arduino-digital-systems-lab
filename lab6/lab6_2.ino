@@ -1,10 +1,3 @@
-/*
- * lab6_2.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: مدت زمان روشن بودن هر LED را از کاربر بگیر و هر LED را
- * دقیقاً به همان مدت روشن نگه دار.
- *
- * سیم‌بندی: LED قرمز -> پین 9 ، LED زرد -> پین 10 (هر کدام 220 اهم به GND)
- */
 const uint8_t RED    = 9;
 const uint8_t YELLOW = 10;
 
@@ -18,7 +11,7 @@ String readLine() {
   return s;
 }
 
-/* مدت زمان را به میلی‌ثانیه می‌گیرد (0 تا 10000) */
+/* take a duration in milliseconds (0 to 10000) */
 unsigned long readDuration(const __FlashStringHelper *prompt) {
   for (;;) {
     Serial.println(prompt);
@@ -47,11 +40,11 @@ void loop() {
   Serial.print(F("Red on for "));    Serial.print(redMs);    Serial.println(F(" ms"));
   Serial.print(F("Yellow on for ")); Serial.print(yellowMs); Serial.println(F(" ms"));
 
-  digitalWrite(RED, HIGH);               // LED قرمز به مدت درخواستی
+  digitalWrite(RED, HIGH);               // red LED for requested duration
   delay(redMs);
   digitalWrite(RED, LOW);
 
-  digitalWrite(YELLOW, HIGH);            // LED زرد به مدت درخواستی
+  digitalWrite(YELLOW, HIGH);            // yellow LED for requested duration
   delay(yellowMs);
   digitalWrite(YELLOW, LOW);
 

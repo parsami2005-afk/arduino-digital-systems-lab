@@ -1,22 +1,6 @@
-/*
- * lab11_12.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: از پتانسیومتر برای تنظیم نور یک لامپ با استفاده از رله
- * استفاده کن.
- *
- * محدودیت مهم: رله فقط روشن/خاموش می‌کند و دیمر واقعی نیست. برای
- * «تنظیم نور» از کنترل تناسبی زمانی (PWM آهسته) استفاده می‌شود:
- * در هر پنجره 1 ثانیه‌ای، رله به نسبت مقدار پتانسیومتر روشن می‌ماند.
- *
- * سیم‌بندی: پتانسیومتر: 5V / GND / وسط -> A0
- *           ماژول رله: IN -> D7 ، VCC -> 5V ، GND -> GND
- *           کنتاکت NO رله سری با لامپ و منبع لامپ قرار می‌گیرد.
- *
- * هشدار ایمنی: اگر لامپ با برق شهر کار می‌کند، کار با آن بسیار خطرناک
- * است و باید فقط زیر نظر مربی و با عایق‌بندی مناسب انجام شود.
- */
 const uint8_t POT = A0;
 const uint8_t RELAY = 7;
-const bool RELAY_ACTIVE_LOW = true;   // ماژول‌های رله رایج فعال-پایین‌اند
+const bool RELAY_ACTIVE_LOW = true;   // common relay modules are active-low
 const unsigned long WINDOW_MS = 1000;
 
 void relayWrite(bool on) {
@@ -39,10 +23,10 @@ void loop() {
   unsigned long t0 = millis();
   if (onMs > 0) {
     relayWrite(true);
-    while (millis() - t0 < onMs) { }        // روشن در ابتدای پنجره
+    while (millis() - t0 < onMs) { }        // on at start of window
     relayWrite(false);
   }
-  while (millis() - t0 < WINDOW_MS) { }     // بقیه پنجره خاموش
+  while (millis() - t0 < WINDOW_MS) { }     // rest of window: off
 
   Serial.print(F("pot=")); Serial.print(raw);
   Serial.print(F("  duty=")); Serial.print(onMs);

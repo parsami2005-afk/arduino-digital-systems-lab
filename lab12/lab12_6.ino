@@ -1,10 +1,3 @@
-/*
- * lab12_6.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: وزن و قد را بگیر و BMI را محاسبه کن.
- *
- * BMI = weight(kg) / height(m)^2
- * فقط ارتباط سریال لازم است.
- */
 void setup() {
   Serial.begin(9600);
   Serial.println(F("lab12_6: body mass index"));
@@ -27,12 +20,12 @@ void loop() {
   Serial.println(F("Height in meters (e.g. 1.75):"));
   double h = readLine().toFloat();
 
-  if (w <= 0 || h <= 0.3 || h > 2.5) {   // اعتبارسنجی ساده
+  if (w <= 0 || h <= 0.3 || h > 2.5) {   // simple validation
     Serial.println(F("Invalid weight/height."));
     return;
   }
 
-  double bmi = w / (h * h);              // محاسبه BMI
+  double bmi = w / (h * h);              // BMI calculation
 
   Serial.println(F("-----------------------------"));
   Serial.print(F("Weight: ")); Serial.print(w, 1); Serial.println(F(" kg"));

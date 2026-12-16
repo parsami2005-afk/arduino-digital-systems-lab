@@ -1,11 +1,3 @@
-/*
- * lab9_2.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با پتانسیومتر ولتاژ ورودی را به LED اعمال کن و شدت
- * روشنایی را تغییر بده؛ مقدار ولتاژ را در سریال نمایش بده.
- *
- * سیم‌بندی: پتانسیومتر: 5V / GND / وسط -> A0
- *           LED -> پین 9 (PWM) با مقاومت 220 اهم
- */
 const uint8_t POT = A0;
 const uint8_t LED = 9;
 
@@ -18,7 +10,7 @@ void setup() {
 
 void loop() {
   int raw = analogRead(POT);
-  double volts = raw * 5.0 / 1023.0;    // تبدیل ADC به ولتاژ
+  double volts = raw * 5.0 / 1023.0;    // convert ADC to voltage
   int pwm = raw / 4;
 
   analogWrite(LED, pwm);

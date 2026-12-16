@@ -1,17 +1,3 @@
-/*
- * lab4_5.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: تعداد دفعات چشمك زدن LED قرمز و LED زرد را از ورودي سريال
- * دريافت كرده و بر اساس آن، تعداد دفعات چشمك زدن هر LED را در صفحه سريال
- * چاپ كنيد.
- *
- * سیم‌بندی:
- *   LED قرمز: D9  -> مقاومت 220 اهم -> GND
- *   LED زرد : D10 -> مقاومت 220 اهم -> GND
- *
- * ورودی: دو عدد صحیح با کاما  →  red,yellow   مثال: 4,2
- * برنامه ابتدا تعدادها را چاپ می‌کند، سپس هر LED را به همان تعداد
- * چشمک می‌زند و شمارش را در سریال نمایش می‌دهد.
- */
 const uint8_t RED = 9;
 const uint8_t YELLOW = 10;
 const unsigned long HALF_MS = 300;
@@ -78,6 +64,6 @@ void loop() {
   blinkLed(RED, redTarget, F("RED"));
   blinkLed(YELLOW, yellowTarget, F("YELLOW"));
   Serial.println(F("sequence finished; send new values after reset"));
-  configured = false;                 // اجازه ورودی بعدی
+  configured = false;                 // allow next input
   delay(500);
 }

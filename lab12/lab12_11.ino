@@ -1,10 +1,3 @@
-/*
- * lab12_11.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: یک نام بگیر و حروف آن را به‌صورت جداگانه نمایش بده.
- *
- * پیاده‌سازی آگاه از UTF-8: هر حرف فارسی (۲ بایت) به‌درستی یک واحد
- * در نظر گرفته می‌شود.
- */
 void setup() {
   Serial.begin(9600);
   Serial.println(F("lab12_11: print each character separately"));
@@ -37,7 +30,7 @@ void loop() {
   int i = 0, index = 1;
   while (i < (int)name.length()) {
     int n = utf8CharLen((uint8_t)name[i]);
-    String ch = name.substring(i, i + n);    // یک کاراکتر کامل
+    String ch = name.substring(i, i + n);    // one complete character
     Serial.print(index);
     Serial.print(F(": "));
     Serial.println(ch);

@@ -1,15 +1,8 @@
-/*
- * lab8_2.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با دستور analogWrite، LED را برای مدت مشخص روشن و خاموش
- * کن؛ در هر بار چشمک زدن شدت روشنایی را تغییر بده.
- *
- * سیم‌بندی: LED قرمز -> پین 9 (PWM) با مقاومت 220 اهم -> GND
- */
 const uint8_t LED = 9;
 const unsigned long ON_MS  = 400;
 const unsigned long OFF_MS = 250;
 
-/* شدت روشنایی هر چشمک؛ از کم به زیاد */
+/* brightness of each blink; low to high */
 const uint8_t LEVELS[] = {30, 80, 140, 200, 255};
 const uint8_t N_LEVELS = sizeof(LEVELS) / sizeof(LEVELS[0]);
 
@@ -29,9 +22,9 @@ void loop() {
     Serial.print(F(" at brightness "));
     Serial.println(LEVELS[i]);
 
-    analogWrite(LED, LEVELS[i]);       // روشن با شدت این دور
+    analogWrite(LED, LEVELS[i]);       // on at this round's intensity
     delay(ON_MS);
-    analogWrite(LED, 0);               // خاموش (duty = 0)
+    analogWrite(LED, 0);               // off (duty = 0)
     delay(OFF_MS);
   }
   Serial.println(F("Sequence finished. Repeating..."));

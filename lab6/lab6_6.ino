@@ -1,10 +1,3 @@
-/*
- * lab6_6.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: یک ورودی بگیر؛ اگر عدد بزرگ‌تر از 10 بود LED قرمز و
- * در غیر این صورت LED زرد روشن شود.
- *
- * سیم‌بندی: LED قرمز -> 9 ، LED زرد -> 10 (220 اهم به GND)
- */
 const uint8_t RED    = 9;
 const uint8_t YELLOW = 10;
 
@@ -39,7 +32,7 @@ void loop() {
     return;
   }
 
-  if (v > 10) {                       // شرط اصلی مسئله
+  if (v > 10) {                       // main condition
     digitalWrite(YELLOW, LOW);
     digitalWrite(RED, HIGH);
     Serial.print(v); Serial.println(F(" > 10  ->  RED LED ON"));

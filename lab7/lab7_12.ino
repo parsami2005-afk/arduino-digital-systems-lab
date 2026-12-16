@@ -1,10 +1,3 @@
-/*
- * lab7_12.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: حلقه while را طوری تنظیم کن که وقتی دکمه فشرده می‌شود
- * LED روشن و پس از 2 ثانیه خاموش شود.
- *
- * سیم‌بندی: کلید بین پین 2 و GND (INPUT_PULLUP)، LED -> پین 9 (220 اهم)
- */
 const uint8_t BUTTON = 2;
 const uint8_t LED    = 9;
 
@@ -17,24 +10,24 @@ void setup() {
 }
 
 void loop() {
-  // 1) انتظار برای فشرده شدن دکمه
+  // 1) wait for button press
   while (digitalRead(BUTTON) == HIGH) {
   }
 
-  // 2) روشن کردن LED
+  // 2) turn LED on
   digitalWrite(LED, HIGH);
   Serial.println(F("Button pressed: LED ON"));
 
-  // 3) نگه داشتن روشن به مدت 2 ثانیه با شرط زمان
+  // 3) keep on for 2 s (timed check)
   unsigned long t0 = millis();
   while (millis() - t0 < 2000UL) {
   }
 
-  // 4) خاموش کردن
+  // 4) turn off
   digitalWrite(LED, LOW);
   Serial.println(F("2 s elapsed: LED OFF"));
 
-  // 5) انتظار رها شدن دکمه تا شروع دور بعد
+  // 5) wait for button release before next cycle
   while (digitalRead(BUTTON) == LOW) {
   }
   delay(150);

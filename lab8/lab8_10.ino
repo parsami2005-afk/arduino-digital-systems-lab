@@ -1,10 +1,3 @@
-/*
- * lab8_10.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: در یک پروژه، مقدار ولتاژ ورودی را از کاربر بگیر و آن را
- * به مقدار مناسب برای analogWrite تبدیل کن.
- *
- * سیم‌بندی: LED قرمز -> پین 9 (PWM) با مقاومت 220 اهم -> GND
- */
 const uint8_t LED = 9;
 
 String readLine() {
@@ -17,7 +10,7 @@ String readLine() {
   return s;
 }
 
-/* تبدیل خطی ولتاژ مرجع 5V به بازه 8 بیتی */
+/* linearly convert the 5V reference voltage to the 8-bit range */
 uint8_t voltageToDuty(double volts) {
   const double VREF = 5.0;
   if (volts <= 0.0)    return 0;

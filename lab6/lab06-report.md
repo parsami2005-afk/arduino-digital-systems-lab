@@ -10,6 +10,9 @@
 | **عنوان آزمایش** | دریافت ورودی از کاربر در آردوینو |
 | **نام دانشجو** | پارسا میرزاآقا |
 | **شماره دانشجویی** | ۴۰۳۶۳۲۳۰۳۷ |
+| **نام دانشجو (۲)** | نورا هندی |
+| **شماره دانشجویی (۲)** | ۴۰۳۶۱۲۰۰۷۵ |
+| **تقسیم تمرین‌ها** | پارسا میرزاآقا تمرین‌های فرد و نورا هندی تمرین‌های زوج را انجام داده‌اند |
 | **نام استاد** | آقای سلیمانی |
 | **تاریخ** | ۱۸ آذر ۱۴۰۵ |
 
@@ -108,22 +111,15 @@
 **مدار:** LED قرمز از پین ۹ با مقاومت ۲۲۰ اهم به GND.
 
 ```cpp
-/*
- * lab6_1.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: تعداد دفعات چشمک زدن LED قرمز را از کاربر بگیر،
- * همان مقدار را در سریال چاپ کن و LED را همان تعداد بار چشمک بزن.
- *
- * سیم‌بندی: LED قرمز از پین 9 (با مقاومت 220 اهم) به GND
- */
-const uint8_t RED = 9;                 // LED قرمز (خروجی)
-const unsigned int ON_MS  = 300;       // مدت روشن بودن هر چشمک
-const unsigned int OFF_MS = 300;       // مدت خاموش بودن هر چشمک
+const uint8_t RED = 9;                 // red LED (output)
+const unsigned int ON_MS  = 300;       // on duration of each blink
+const unsigned int OFF_MS = 300;       // off duration of each blink
 
-/* ---------- کمکی‌های ورودی سریال ---------- */
+/* ---------- Serial input helpers ---------- */
 String readLine() {
   unsigned long t0 = millis();
-  while (!Serial.available()) {                 // انتظار برای اولین کاراکتر
-    if (millis() - t0 > 60000UL) return String(""); // مهلت 60 ثانیه
+  while (!Serial.available()) {                 // wait for first character
+    if (millis() - t0 > 60000UL) return String(""); // 60 s timeout
   }
   String s = Serial.readStringUntil('\n');
   s.trim();
@@ -155,7 +151,7 @@ void loop() {
   Serial.print(F("Requested blink count: "));
   Serial.println(n);
 
-  for (long i = 0; i < n; i++) {          // چشمک زدن به تعداد درخواستی
+  for (long i = 0; i < n; i++) {          // blink requested number of times
     digitalWrite(RED, HIGH);
     delay(ON_MS);
     digitalWrite(RED, LOW);
@@ -178,13 +174,6 @@ void loop() {
 **مدار:** LED قرمز به پین ۹ و LED زرد به پین ۱۰، هر کدام با مقاومت ۲۲۰ اهم به GND.
 
 ```cpp
-/*
- * lab6_2.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: مدت زمان روشن بودن هر LED را از کاربر بگیر و هر LED را
- * دقیقاً به همان مدت روشن نگه دار.
- *
- * سیم‌بندی: LED قرمز -> پین 9 ، LED زرد -> پین 10 (هر کدام 220 اهم به GND)
- */
 const uint8_t RED    = 9;
 const uint8_t YELLOW = 10;
 
@@ -198,7 +187,7 @@ String readLine() {
   return s;
 }
 
-/* مدت زمان را به میلی‌ثانیه می‌گیرد (0 تا 10000) */
+/* take a duration in milliseconds (0 to 10000) */
 unsigned long readDuration(const __FlashStringHelper *prompt) {
   for (;;) {
     Serial.println(prompt);
@@ -227,11 +216,11 @@ void loop() {
   Serial.print(F("Red on for "));    Serial.print(redMs);    Serial.println(F(" ms"));
   Serial.print(F("Yellow on for ")); Serial.print(yellowMs); Serial.println(F(" ms"));
 
-  digitalWrite(RED, HIGH);               // LED قرمز به مدت درخواستی
+  digitalWrite(RED, HIGH);               // red LED for requested duration
   delay(redMs);
   digitalWrite(RED, LOW);
 
-  digitalWrite(YELLOW, HIGH);            // LED زرد به مدت درخواستی
+  digitalWrite(YELLOW, HIGH);            // yellow LED for requested duration
   delay(yellowMs);
   digitalWrite(YELLOW, LOW);
 
@@ -251,13 +240,6 @@ void loop() {
 **مدار:** LED قرمز از پین ۹ با مقاومت ۲۲۰ اهم به GND.
 
 ```cpp
-/*
- * lab6_3.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: یک عدد صحیح بگیر، در سریال چاپ کن و از آن برای تعیین
- * تعداد دفعات چشمک زدن LED استفاده کن.
- *
- * سیم‌بندی: LED قرمز -> پین 9 (220 اهم) -> GND
- */
 const uint8_t RED = 9;
 
 String readLine() {
@@ -292,7 +274,7 @@ void loop() {
   Serial.print(F("Received integer: "));
   Serial.println(n);
 
-  for (long i = 0; i < n; i++) {         // تعداد چشمک = عدد ورودی
+  for (long i = 0; i < n; i++) {         // blink count = input number
     digitalWrite(RED, HIGH);
     delay(250);
     digitalWrite(RED, LOW);
@@ -313,11 +295,6 @@ void loop() {
 **مدار:** فقط ارتباط سریال؛ قطعهٔ سخت‌افزاری اضافه لازم نیست.
 
 ```cpp
-/*
- * lab6_4.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: یک عدد اعشاری از کاربر بگیر و آن را در سریال چاپ کن.
- * (فقط ارتباط سریال لازم است؛ قطعه سخت‌افزاری اضافه نیاز نیست.)
- */
 void setup() {
   Serial.begin(9600);
   Serial.println(F("lab6_4: floating point echo"));
@@ -342,7 +319,7 @@ void loop() {
   }
 
   char *end = nullptr;
-  double v = strtod(line.c_str(), &end);   // تجزیه عدد اعشاری
+  double v = strtod(line.c_str(), &end);   // parse decimal number
   if (end == line.c_str() || *end != '\0') {
     Serial.print(F("Not a decimal number: "));
     Serial.println(line);
@@ -350,7 +327,7 @@ void loop() {
   }
 
   Serial.print(F("You entered: "));
-  Serial.println(v, 4);                    // چاپ با 4 رقم اعشار
+  Serial.println(v, 4);                    // print with 4 decimal places
   Serial.print(F("As text (2 decimals): "));
   Serial.println(v, 2);
   Serial.println(F("Enter another decimal number."));
@@ -368,11 +345,6 @@ void loop() {
 **مدار:** فقط ارتباط سریال.
 
 ```cpp
-/*
- * lab6_5.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: یک رشته از حروف و اعداد بگیر و آن را در سریال چاپ کن.
- * (فقط ارتباط سریال لازم است.)
- */
 void setup() {
   Serial.begin(9600);
   Serial.println(F("lab6_5: string echo"));
@@ -382,7 +354,7 @@ void setup() {
 String readLine() {
   unsigned long t0 = millis();
   while (!Serial.available()) {
-    if (millis() - t0 > 120000UL) return String("");  // 2 دقیقه مهلت
+    if (millis() - t0 > 120000UL) return String("");  // 2 min timeout
   }
   String s = Serial.readStringUntil('\n');
   s.trim();
@@ -417,13 +389,6 @@ void loop() {
 **مدار:** LED قرمز به پین ۹ و LED زرد به پین ۱۰، هر کدام با مقاومت ۲۲۰ اهم به GND.
 
 ```cpp
-/*
- * lab6_6.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: یک ورودی بگیر؛ اگر عدد بزرگ‌تر از 10 بود LED قرمز و
- * در غیر این صورت LED زرد روشن شود.
- *
- * سیم‌بندی: LED قرمز -> 9 ، LED زرد -> 10 (220 اهم به GND)
- */
 const uint8_t RED    = 9;
 const uint8_t YELLOW = 10;
 
@@ -458,7 +423,7 @@ void loop() {
     return;
   }
 
-  if (v > 10) {                       // شرط اصلی مسئله
+  if (v > 10) {                       // main condition
     digitalWrite(YELLOW, LOW);
     digitalWrite(RED, HIGH);
     Serial.print(v); Serial.println(F(" > 10  ->  RED LED ON"));
@@ -481,13 +446,6 @@ void loop() {
 **مدار:** LED قرمز به پین ۹ و LED زرد به پین ۱۰ با مقاومت ۲۲۰ اهم.
 
 ```cpp
-/*
- * lab6_7.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: تعداد دفعات چشمک زدن LED قرمز و LED زرد را بگیر و
- * بر اساس ورودی‌ها هر LED را کنترل کن.
- *
- * سیم‌بندی: قرمز -> 9 ، زرد -> 10 (220 اهم به GND)
- */
 const uint8_t RED    = 9;
 const uint8_t YELLOW = 10;
 
@@ -538,9 +496,9 @@ void loop() {
   Serial.print(F("Red blinks: "));    Serial.println(redCount);
   Serial.print(F("Yellow blinks: ")); Serial.println(yellowCount);
 
-  blink(RED, redCount);          // ابتدا قرمز
+  blink(RED, redCount);          // red first
   delay(300);
-  blink(YELLOW, yellowCount);    // سپس زرد
+  blink(YELLOW, yellowCount);    // then yellow
 
   Serial.println(F("Sequence complete."));
   delay(500);
@@ -558,16 +516,6 @@ void loop() {
 **مدار:** LED قرمز از پین ۹ با مقاومت ۲۲۰ اهم به GND.
 
 ```cpp
-/*
- * lab6_8.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: داده‌های ورودی را از کاربر بگیر و برای محاسبات استفاده کن
- * (مثلاً میانگین زمان‌های روشن بودن LEDها).
- *
- * این برنامه n زمان روشن بودن را می‌گیرد، میانگین آن‌ها را حساب می‌کند
- * و LED قرمز را با همان میانگین چشمک می‌زند.
- *
- * سیم‌بندی: LED قرمز -> پین 9 (220 اهم) -> GND
- */
 const uint8_t RED = 9;
 
 String readLine() {
@@ -614,7 +562,7 @@ void loop() {
     Serial.println((double)sum / (i + 1), 1);
   }
 
-  unsigned long avg = (unsigned long)(sum / n);   // میانگین (محاسبه اصلی)
+  unsigned long avg = (unsigned long)(sum / n);   // average (main calculation)
   Serial.print(F("Average on-time = "));
   Serial.print(avg);
   Serial.println(F(" ms  -> blinking red LED 5 times with it"));
@@ -642,13 +590,6 @@ void loop() {
 **مدار:** LED قرمز از پین ۹ با مقاومت ۲۲۰ اهم به GND.
 
 ```cpp
-/*
- * lab6_9.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: یک عدد صحیح بگیر و با استفاده از آن LED را برای مدت
- * زمان مشخص روشن و سپس خاموش کن.
- *
- * سیم‌بندی: LED قرمز -> پین 9 (220 اهم) -> GND
- */
 const uint8_t RED = 9;
 
 String readLine() {
@@ -682,7 +623,7 @@ void loop() {
 
   Serial.print(F("LED ON for ")); Serial.print(v); Serial.println(F(" ms"));
   digitalWrite(RED, HIGH);
-  delay((unsigned long)v);          // مدت روشن بودن از ورودی
+  delay((unsigned long)v);          // on duration from input
   digitalWrite(RED, LOW);
   Serial.println(F("LED OFF. Enter another integer."));
 }
@@ -699,12 +640,6 @@ void loop() {
 **مدار:** LED قرمز به پین ۹ و LED زرد به پین ۱۰ با مقاومت ۲۲۰ اهم.
 
 ```cpp
-/*
- * lab6_10.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: عددی بگیر؛ زوج بود LED قرمز و فرد بود LED زرد روشن شود.
- *
- * سیم‌بندی: قرمز -> 9 ، زرد -> 10 (220 اهم به GND)
- */
 const uint8_t RED    = 9;
 const uint8_t YELLOW = 10;
 
@@ -739,7 +674,7 @@ void loop() {
     return;
   }
 
-  bool even = (v % 2 == 0);          // بررسی زوج بودن
+  bool even = (v % 2 == 0);          // check evenness
   digitalWrite(RED,    even ? HIGH : LOW);
   digitalWrite(YELLOW, even ? LOW  : HIGH);
 
@@ -760,11 +695,6 @@ void loop() {
 **مدار:** فقط ارتباط سریال.
 
 ```cpp
-/*
- * lab6_11.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: یک پیام از کاربر بگیر و آن را در سریال چاپ کن.
- * (فقط ارتباط سریال لازم است.)
- */
 void setup() {
   Serial.begin(9600);
   Serial.println(F("lab6_11: message echo"));
@@ -788,7 +718,7 @@ void loop() {
     return;
   }
   Serial.println(F("----- your message -----"));
-  Serial.println(msg);                  // چاپ پیام کاربر
+  Serial.println(msg);                  // print user's message
   Serial.println(F("------------------------"));
   Serial.println(F("Send another message."));
 }
@@ -805,16 +735,6 @@ void loop() {
 **مدار:** LED قرمز از پین ۹ با مقاومت ۲۲۰ اهم به GND.
 
 ```cpp
-/*
- * lab6_12.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: یک عدد اعشاری بگیر و از آن برای کنترل روشن و خاموش شدن
- * LED استفاده کن.
- *
- * تفسیر: عدد اعشاری = مدت روشن بودن LED بر حسب ثانیه (مثلاً 1.5 یعنی
- * 1500 میلی‌ثانیه). این تفسیر در مستندات نیز توضیح داده شده است.
- *
- * سیم‌بندی: LED قرمز -> پین 9 (220 اهم) -> GND
- */
 const uint8_t RED = 9;
 
 String readLine() {
@@ -846,11 +766,11 @@ void loop() {
     return;
   }
 
-  unsigned long ms = (unsigned long)(sec * 1000.0 + 0.5);   // تبدیل ثانیه به ms
+  unsigned long ms = (unsigned long)(sec * 1000.0 + 0.5);   // convert seconds to ms
   Serial.print(F("LED ON for ")); Serial.print(ms); Serial.println(F(" ms"));
 
   digitalWrite(RED, HIGH);
-  delay(ms);                            // مدت روشن بودن اعشاری
+  delay(ms);                            // decimal on duration
   digitalWrite(RED, LOW);
 
   Serial.println(F("LED turned OFF. Enter a new value."));

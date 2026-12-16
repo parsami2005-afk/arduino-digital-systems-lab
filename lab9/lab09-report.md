@@ -10,6 +10,9 @@
 | **عنوان آزمایش** | قانون اهم و پتانسیومتر در آردوینو |
 | **نام دانشجو** | پارسا میرزاآقا |
 | **شماره دانشجویی** | ۴۰۳۶۳۲۳۰۳۷ |
+| **نام دانشجو (۲)** | نورا هندی |
+| **شماره دانشجویی (۲)** | ۴۰۳۶۱۲۰۰۷۵ |
+| **تقسیم تمرین‌ها** | پارسا میرزاآقا تمرین‌های فرد و نورا هندی تمرین‌های زوج را انجام داده‌اند |
 | **نام استاد** | آقای سلیمانی |
 | **تاریخ** | ۲۳ آذر ۱۴۰۵ |
 
@@ -108,14 +111,6 @@
 **مدار:** پتانسیومتر ۱۰ کیلواهم: دو سر به ۵ ولت و GND، وسط به A0. LED قرمز از پین ۹ با مقاومت ۲۲۰ اهم به GND.
 
 ```cpp
-/*
- * lab9_1.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با پتانسیومتر شدت روشنایی LED را تغییر بده؛ از analogRead
- * برای خواندن پتانسیومتر و از analogWrite برای کنترل LED استفاده کن.
- *
- * سیم‌بندی: پتانسیومتر 10k: دو سر به 5V و GND، وسط (wiper) به A0
- *           LED قرمز -> پین 9 (PWM) با مقاومت 220 اهم -> GND
- */
 const uint8_t POT = A0;
 const uint8_t LED = 9;
 
@@ -128,7 +123,7 @@ void setup() {
 
 void loop() {
   int raw = analogRead(POT);        // 0..1023
-  int pwm = raw / 4;                // 1023/4 = 255 -> نگاشت ساده
+  int pwm = raw / 4;                // 1023/4 = 255 -> simple mapping
 
   analogWrite(LED, pwm);
 
@@ -149,14 +144,6 @@ void loop() {
 **مدار:** پتانسیومتر: ۵ ولت، GND و وسط به A0. LED قرمز از پین ۹ با مقاومت ۲۲۰ اهم.
 
 ```cpp
-/*
- * lab9_2.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با پتانسیومتر ولتاژ ورودی را به LED اعمال کن و شدت
- * روشنایی را تغییر بده؛ مقدار ولتاژ را در سریال نمایش بده.
- *
- * سیم‌بندی: پتانسیومتر: 5V / GND / وسط -> A0
- *           LED -> پین 9 (PWM) با مقاومت 220 اهم
- */
 const uint8_t POT = A0;
 const uint8_t LED = 9;
 
@@ -169,7 +156,7 @@ void setup() {
 
 void loop() {
   int raw = analogRead(POT);
-  double volts = raw * 5.0 / 1023.0;    // تبدیل ADC به ولتاژ
+  double volts = raw * 5.0 / 1023.0;    // convert ADC to voltage
   int pwm = raw / 4;
 
   analogWrite(LED, pwm);
@@ -193,15 +180,6 @@ void loop() {
 **مدار:** LED قرمز از پین ۹ با مقاومت ۲۲۰ اهم به GND.
 
 ```cpp
-/*
- * lab9_3.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با قانون اهم، از جریان و مقاومت یک مدار ولتاژ اعمال شده
- * به LED را تعیین کن و نتیجه را در سریال چاپ کن.
- *
- * V = I × R   (I بر حسب آمپر، R بر حسب اهم)
- *
- * سیم‌بندی: LED -> پین 9 با مقاومت 220 اهم (اختیاری برای نمایش نتیجه)
- */
 const uint8_t LED = 9;
 
 String readLine() {
@@ -236,15 +214,15 @@ void loop() {
   double iMa = readPositive(F("Current I in mA (0-100):"), 100.0);
   double r   = readPositive(F("Resistance R in ohm (1-100000):"), 100000.0);
 
-  double iA = iMa / 1000.0;            // میلی‌آمپر -> آمپر
-  double v  = iA * r;                  // قانون اهم
+  double iA = iMa / 1000.0;            // milliamps -> amps
+  double v  = iA * r;                  // Ohm's law
 
   Serial.print(F("V = I * R = "));
   Serial.print(iA, 4); Serial.print(F(" A * "));
   Serial.print(r, 0);  Serial.print(F(" ohm = "));
   Serial.print(v, 3);  Serial.println(F(" V"));
 
-  /* نمایش نتیجه روی LED: ولتاژ 0..5 به روشنایی 0..255 */
+  /* show result on LED: 0..5 V -> brightness 0..255 */
   int pwm = (v >= 5.0) ? 255 : (int)(v / 5.0 * 255.0 + 0.5);
   analogWrite(LED, pwm);
   Serial.print(F("LED brightness set to PWM "));
@@ -263,14 +241,6 @@ void loop() {
 **مدار:** پتانسیومتر به A0؛ LED قرمز از پین ۹ با مقاومت ۲۲۰ اهم.
 
 ```cpp
-/*
- * lab9_4.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: پتانسیومتر را به آردوینو وصل کن، ولتاژ ورودی را تغییر بده
- * و با analogWrite شدت روشنایی LED را تغییر بده.
- *
- * سیم‌بندی: پتانسیومتر: 5V / GND / وسط -> A0
- *           LED -> پین 9 (PWM) با مقاومت 220 اهم
- */
 const uint8_t POT = A0;
 const uint8_t LED = 9;
 
@@ -283,7 +253,7 @@ void setup() {
 
 void loop() {
   int raw = analogRead(POT);
-  int pwm = map(raw, 0, 1023, 0, 255);   // نگاشت کامل بازه
+  int pwm = map(raw, 0, 1023, 0, 255);   // full-range mapping
   analogWrite(LED, pwm);
 
   Serial.print(F("pot = ")); Serial.print(raw);
@@ -303,17 +273,6 @@ void loop() {
 **مدار:** LED قرمز از پین ۹ با مقاومت ۲۲۰ اهم به GND.
 
 ```cpp
-/*
- * lab9_5.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: ولتاژ ورودی به پتانسیومتر را از سریال بگیر و با آن شدت
- * روشنایی LED را تنظیم کن.
- *
- * در این پیاده‌سازی، مقداری که کاربر تایپ می‌کند نقش ولتاژ وسط
- * پتانسیومتر را بازی می‌کند. خود پتانسیومتر می‌تواند در مدار بماند
- * ولی برنامه از مقدار سریال استفاده می‌کند.
- *
- * سیم‌بندی: LED -> پین 9 (PWM) با مقاومت 220 اهم
- */
 const uint8_t LED = 9;
 
 String readLine() {
@@ -341,7 +300,7 @@ void loop() {
   double v = line.toFloat();
   if (v < 0.0 || v > 5.0) { Serial.println(F("Range 0..5 V.")); return; }
 
-  int raw = (int)(v / 5.0 * 1023.0 + 0.5);  // معادل ADC
+  int raw = (int)(v / 5.0 * 1023.0 + 0.5);  // equivalent ADC value
   int pwm = raw / 4;
   analogWrite(LED, pwm);
 
@@ -362,20 +321,9 @@ void loop() {
 **مدار:** پتانسیومتر به A0؛ LED قرمز از پین ۹ با مقاومت ۲۲۰ اهم.
 
 ```cpp
-/*
- * lab9_6.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با پتانسیومتر و قانون اهم محاسبه کن چه ولتاژی باید به
- * LED اعمال شود تا جریان آن برابر 10 میلی‌آمپر باشد.
- *
- * V = I × R  با  I = 10 mA = 0.010 A
- * برای مقاومت سری 220 اهم: V = 0.010 × 220 = 2.2 ولت
- *
- * سیم‌بندی: پتانسیومتر: 5V / GND / وسط -> A0
- *           LED -> پین 9 (PWM) با مقاومت 220 اهم
- */
 const uint8_t POT = A0;
 const uint8_t LED = 9;
-const double TARGET_I = 0.010;   // 10 میلی‌آمپر
+const double TARGET_I = 0.010;   // 10 mA
 
 String readLine() {
   unsigned long t0 = millis();
@@ -400,7 +348,7 @@ void loop() {
   double r = line.length() ? line.toFloat() : 220.0;
   if (r <= 0.0 || r > 100000.0) { Serial.println(F("Invalid R.")); return; }
 
-  double vNeeded = TARGET_I * r;       // قانون اهم
+  double vNeeded = TARGET_I * r;       // Ohm's law
   Serial.print(F("For I = 10 mA and R = "));
   Serial.print(r, 0); Serial.print(F(" ohm -> V = "));
   Serial.print(vNeeded, 3); Serial.println(F(" V"));
@@ -428,15 +376,6 @@ void loop() {
 **مدار:** پتانسیومتر قرمز به A0 و پتانسیومتر زرد به A1؛ LED قرمز به پین ۹ و زرد به پین ۱۰ با مقاومت ۲۲۰ اهم.
 
 ```cpp
-/*
- * lab9_7.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با پتانسیومتر شدت روشنایی دو LED (قرمز و زرد) را تغییر
- * بده؛ شدت هر LED مستقل از دیگری باشد.
- *
- * سیم‌بندی: پتانسیومتر ۱: وسط -> A0
- *           پتانسیومتر ۲: وسط -> A1
- *           LED قرمز -> 9 (PWM) ، LED زرد -> 10 (PWM) ، هر کدام 220 اهم
- */
 const uint8_t POT_R = A0;
 const uint8_t POT_Y = A1;
 const uint8_t LED_R = 9;
@@ -452,13 +391,13 @@ void setup() {
 }
 
 void loop() {
-  int rawR = analogRead(POT_R);          // پتانسیومتر قرمز
-  int rawY = analogRead(POT_Y);          // پتانسیومتر زرد
+  int rawR = analogRead(POT_R);          // red potentiometer
+  int rawY = analogRead(POT_Y);          // yellow potentiometer
 
   int pwmR = rawR / 4;
   int pwmY = rawY / 4;
 
-  analogWrite(LED_R, pwmR);              // کنترل مستقل
+  analogWrite(LED_R, pwmR);              // independent control
   analogWrite(LED_Y, pwmY);
 
   Serial.print(F("RED pot = ")); Serial.print(rawR);
@@ -480,15 +419,6 @@ void loop() {
 **مدار:** پتانسیومتر به A0؛ سه LED به پین‌های ۹، ۱۰ و ۱۱ هر کدام با مقاومت ۲۲۰ اهم.
 
 ```cpp
-/*
- * lab9_8.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با پتانسیومتر ولتاژ خروجی را کنترل کن و آن ولتاژ را به
- * LEDهای مختلف اعمال کن.
- *
- * سه LED موازی (هر کدام با مقاومت جدا) همان ولتاژ PWM را می‌گیرند.
- * سیم‌بندی: پتانسیومتر: 5V / GND / وسط -> A0
- *           LEDها -> پین‌های 9، 10، 11 هر کدام با 220 اهم -> GND
- */
 const uint8_t POT = A0;
 const uint8_t LEDS[] = {9, 10, 11};
 const uint8_t N = 3;
@@ -507,7 +437,7 @@ void loop() {
   int pwm = raw / 4;
 
   for (uint8_t i = 0; i < N; i++) {
-    analogWrite(LEDS[i], pwm);           // همه LEDها یک ولتاژ
+    analogWrite(LEDS[i], pwm);           // all LEDs share one voltage
   }
 
   Serial.print(F("V = ")); Serial.print(raw * 5.0 / 1023.0, 2);
@@ -528,16 +458,6 @@ void loop() {
 **مدار:** پتانسیومتر ۱۰ کیلواهم به A0.
 
 ```cpp
-/*
- * lab9_9.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: مداری طراحی کن که ولتاژ ورودی به پتانسیومتر را به صورت
- * پیوسته تغییر دهد و تغییرات را در سریال نمایش دهد.
- *
- * (تغییر ولتاژ با چرخاندن پتانسیومتر انجام می‌شود؛ برنامه پیوسته
- * نمونه‌گیری و گزارش می‌کند.)
- *
- * سیم‌بندی: پتانسیومتر: 5V / GND / وسط -> A0
- */
 const uint8_t POT = A0;
 
 void setup() {
@@ -552,11 +472,11 @@ void loop() {
   Serial.print(F("ADC = ")); Serial.print(raw);
   Serial.print(F("  V = ")); Serial.print(v, 3);
   Serial.print(F(" V  ("));
-  /* نمودار متنی ساده برای دیدن تغییرات */
+  /* simple text plot to see changes */
   int bar = raw / 64;                    // 0..15
   for (int i = 0; i < bar; i++) Serial.print('#');
   Serial.println(F(")"));
-  delay(200);                            // 5 نمونه در ثانیه
+  delay(200);                            // 5 samples/s
 }
 ```
 
@@ -571,15 +491,6 @@ void loop() {
 **مدار:** پتانسیومتر به A0.
 
 ```cpp
-/*
- * lab9_10.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با پتانسیومتر و قانون اهم، شدت جریان عبوری از یک مقاومت
- * را محاسبه کن و نتیجه را در سریال نمایش بده.
- *
- * I = V / R
- *
- * سیم‌بندی: پتانسیومتر: 5V / GND / وسط -> A0
- */
 const uint8_t POT = A0;
 
 String readLine() {
@@ -598,7 +509,7 @@ void setup() {
   Serial.println(F("Enter the resistor value in ohm:"));
 }
 
-double g_r = 1000.0;   // مقدار پیش‌فرض 1k
+double g_r = 1000.0;   // default value 1k
 
 void loop() {
   if (Serial.available()) {
@@ -615,7 +526,7 @@ void loop() {
 
   int raw = analogRead(POT);
   double v = raw * 5.0 / 1023.0;
-  double iMa = (v / g_r) * 1000.0;      // آمپر -> میلی‌آمپر
+  double iMa = (v / g_r) * 1000.0;      // amps -> milliamps
 
   Serial.print(F("V_pot = ")); Serial.print(v, 3);
   Serial.print(F(" V,  I = ")); Serial.print(iMa, 3);
@@ -635,14 +546,6 @@ void loop() {
 **مدار:** پتانسیومتر به A0؛ LED قرمز از پین ۹ با مقاومت ۲۲۰ اهم.
 
 ```cpp
-/*
- * lab9_11.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با پتانسیومتر ولتاژ ورودی را تغییر بده و مقدار ولتاژ
- * اعمال‌شده به LED را در سریال چاپ کن.
- *
- * سیم‌بندی: پتانسیومتر: 5V / GND / وسط -> A0
- *           LED -> پین 9 (PWM) با مقاومت 220 اهم
- */
 const uint8_t POT = A0;
 const uint8_t LED = 9;
 
@@ -658,8 +561,8 @@ void loop() {
   int pwm = raw / 4;
   analogWrite(LED, pwm);
 
-  double vIn   = raw * 5.0 / 1023.0;    // ولتاژ پتانسیومتر
-  double vLed  = pwm * 5.0 / 255.0;     // ولتاژ متوسط اعمال‌شده به LED
+  double vIn   = raw * 5.0 / 1023.0;    // potentiometer voltage
+  double vLed  = pwm * 5.0 / 255.0;     // average voltage applied to LED
 
   Serial.print(F("V_pot = ")); Serial.print(vIn, 2);
   Serial.print(F(" V  ->  V_LED(avg) = ")); Serial.print(vLed, 2);
@@ -679,18 +582,10 @@ void loop() {
 **مدار:** پتانسیومتر به A0؛ LED قرمز از پین ۹ با مقاومت ۲۲۰ اهم.
 
 ```cpp
-/*
- * lab9_12.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: سیستمی بساز که شدت روشنایی LED را به‌طور مداوم از طریق
- * پتانسیومتر کنترل کند و وضعیت را در سریال نمایش دهد.
- *
- * سیم‌بندی: پتانسیومتر: 5V / GND / وسط -> A0
- *           LED -> پین 9 (PWM) با مقاومت 220 اهم
- */
 const uint8_t POT = A0;
 const uint8_t LED = 9;
 
-int lastPwm = -1;                 // برای چاپ فقط هنگام تغییر
+int lastPwm = -1;                 // print only on change
 
 void setup() {
   pinMode(LED, OUTPUT);
@@ -704,7 +599,7 @@ void loop() {
   int pwm = raw / 4;
   analogWrite(LED, pwm);
 
-  if (abs(pwm - lastPwm) >= 2) {          // تغییر محسوس
+  if (abs(pwm - lastPwm) >= 2) {          // noticeable change
     lastPwm = pwm;
     double v = raw * 5.0 / 1023.0;
     Serial.print(F("pot "));

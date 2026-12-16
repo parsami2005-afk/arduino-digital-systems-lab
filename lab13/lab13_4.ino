@@ -1,14 +1,3 @@
-/*
- * lab13_4.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با پتانسیومتر و دکمه فشاری، رنگ LED RGB را تغییر بده.
- *
- * عملکرد: دکمه بین شش رنگ از پیش تعریف‌شده می‌چرخد و پتانسیومتر
- * روشنایی (مقدار) رنگ انتخاب‌شده را تنظیم می‌کند.
- *
- * سیم‌بندی: R->3 ، G->5 ، B->6 (220 اهم) ؛ کاتد -> GND
- *           پتانسیومتر: 5V / GND / وسط -> A0
- *           دکمه: D2 -> GND (INPUT_PULLUP)
- */
 const uint8_t R = 3, G = 5, B = 6;
 const uint8_t POT = A0;
 const uint8_t BUTTON = 2;
@@ -41,7 +30,7 @@ void loop() {
   static bool lastBtn = false;
   bool nowBtn = (digitalRead(BUTTON) == LOW);
 
-  if (nowBtn && !lastBtn) {                 // لبه فشرده شدن
+  if (nowBtn && !lastBtn) {                 // press edge
     selected = (selected + 1) % N;
     Serial.print(F("selected color #")); Serial.println(selected + 1);
     delay(30);                              // debounce

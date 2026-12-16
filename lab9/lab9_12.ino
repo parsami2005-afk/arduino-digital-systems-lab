@@ -1,15 +1,7 @@
-/*
- * lab9_12.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: سیستمی بساز که شدت روشنایی LED را به‌طور مداوم از طریق
- * پتانسیومتر کنترل کند و وضعیت را در سریال نمایش دهد.
- *
- * سیم‌بندی: پتانسیومتر: 5V / GND / وسط -> A0
- *           LED -> پین 9 (PWM) با مقاومت 220 اهم
- */
 const uint8_t POT = A0;
 const uint8_t LED = 9;
 
-int lastPwm = -1;                 // برای چاپ فقط هنگام تغییر
+int lastPwm = -1;                 // print only on change
 
 void setup() {
   pinMode(LED, OUTPUT);
@@ -23,7 +15,7 @@ void loop() {
   int pwm = raw / 4;
   analogWrite(LED, pwm);
 
-  if (abs(pwm - lastPwm) >= 2) {          // تغییر محسوس
+  if (abs(pwm - lastPwm) >= 2) {          // noticeable change
     lastPwm = pwm;
     double v = raw * 5.0 / 1023.0;
     Serial.print(F("pot "));

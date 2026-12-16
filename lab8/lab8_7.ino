@@ -1,10 +1,3 @@
-/*
- * lab8_7.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: LED قرمز با شدت متغیر روشن شود؛ شدت LED قرمز و زرد را
- * از سریال بگیر و اعمال کن.
- *
- * سیم‌بندی: قرمز -> پین 9 (PWM) ، زرد -> پین 10 (PWM) ، هر کدام 220 اهم
- */
 const uint8_t RED    = 9;
 const uint8_t YELLOW = 10;
 
@@ -42,7 +35,7 @@ void loop() {
   int r = readBrightness(F("Red brightness (0-255):"));
   int y = readBrightness(F("Yellow brightness (0-255):"));
 
-  analogWrite(RED, r);                 // هر LED مقدار مستقل خودش
+  analogWrite(RED, r);                 // each LED has its own value
   analogWrite(YELLOW, y);
 
   Serial.print(F("RED = "));    Serial.print(r);

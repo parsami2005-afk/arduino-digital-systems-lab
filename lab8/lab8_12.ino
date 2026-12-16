@@ -1,12 +1,5 @@
-/*
- * lab8_12.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با analogWrite، LED را برای مدت مشخص با شدت متغیر روشن
- * کن و پس از آن وضعیت آن را تغییر بده.
- *
- * سیم‌بندی: LED قرمز -> پین 9 (PWM) با مقاومت 220 اهم -> GND
- */
 const uint8_t LED = 9;
-const uint8_t LEVELS[] = {85, 170, 255};   // 33% ، 66% ، 100%
+const uint8_t LEVELS[] = {85, 170, 255};   // 33%, 66%, 100%
 
 String readLine() {
   unsigned long t0 = millis();
@@ -39,12 +32,12 @@ void loop() {
     Serial.print(F(" for ")); Serial.print(dur); Serial.println(F(" ms"));
     delay((unsigned long)dur);
 
-    analogWrite(LED, 0);               // تغییر وضعیت: خاموش
+    analogWrite(LED, 0);               // state change: off
     Serial.println(F("state changed: OFF"));
     delay(300);
   }
 
-  analogWrite(LED, 60);                // وضعیت پایانی: نور کم
+  analogWrite(LED, 60);                // final state: low light
   Serial.println(F("final state: dim (PWM 60)"));
   delay(1500);
 }

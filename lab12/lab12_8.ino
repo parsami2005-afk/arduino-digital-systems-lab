@@ -1,9 +1,3 @@
-/*
- * lab12_8.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: دو رشته دریافت کن، آن‌ها را به هم متصل کن و نمایش بده.
- *
- * فقط ارتباط سریال لازم است.
- */
 void setup() {
   Serial.begin(9600);
   Serial.println(F("lab12_8: concatenate two strings"));
@@ -26,8 +20,8 @@ void loop() {
   Serial.println(F("Enter second string:"));
   String b = readLine();
 
-  String joined = a + b;                 // اتصال ساده
-  String spaced = a + " " + b;           // اتصال با فاصله
+  String joined = a + b;                 // simple concatenation
+  String spaced = a + " " + b;           // concatenation with space
 
   Serial.print(F("Joined (no space): [")); Serial.print(joined); Serial.println(F("]"));
   Serial.print(F("Joined (space)   : [")); Serial.print(spaced); Serial.println(F("]"));

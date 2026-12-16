@@ -1,14 +1,3 @@
-/*
- * lab10_10.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با چرخاندن پتانسیومتر ولتاژ را بخوان و مقدار متناسب با
- * آن را روی LED نمایش بده.
- *
- * پیاده‌سازی: نوار LED پنج‌تایی (نمودار میله‌ای) که هر LED معادل 1 ولت
- * است؛ هرچه ولتاژ بیشتر، LED بیشتری روشن می‌شود.
- *
- * سیم‌بندی: پتانسیومتر: 5V / GND / وسط -> A0
- *           LEDها -> پین‌های 8، 9، 10، 11، 12 (هر کدام 220 اهم) -> GND
- */
 const uint8_t POT = A0;
 const uint8_t BAR[] = {8, 9, 10, 11, 12};
 const uint8_t N = 5;
@@ -26,7 +15,7 @@ void loop() {
   int raw = analogRead(POT);
   double v = raw * 5.0 / 1023.0;
 
-  /* 0..5 V -> 0..5 LED روشن */
+  /* 0..5 V -> 0..5 LEDs on */
   int level = (int)(v + 0.5);
   if (level < 0) level = 0;
   if (level > N) level = N;

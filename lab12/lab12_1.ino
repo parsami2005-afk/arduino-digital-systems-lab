@@ -1,10 +1,3 @@
-/*
- * lab12_1.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: نام و نام خانوادگی کاربر را بگیر و در Serial Monitor
- * نمایش بده.
- *
- * فقط ارتباط سریال لازم است (بدون قطعه خارجی).
- */
 void setup() {
   Serial.begin(9600);
   Serial.println(F("lab12_1: first name + last name"));
@@ -29,7 +22,7 @@ void loop() {
   String last = readLine();
   if (last.length() == 0) { Serial.println(F("Timeout.")); return; }
 
-  String full = first + " " + last;     // اتصال نام و نام خانوادگی
+  String full = first + " " + last;     // join first and last name
 
   Serial.print(F("Full name: "));
   Serial.println(full);

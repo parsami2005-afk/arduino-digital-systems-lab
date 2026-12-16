@@ -1,11 +1,3 @@
-/*
- * lab4_4.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: مداري طراحي كنيد كه LED به مدت ١ ثانيه روشن و سپس خاموش
- * شود. در صفحه سريال چاپ كنيد كه LED روشن شده و سپس خاموش شده است.
- *
- * سیم‌بندی:
- *   LED: D9 -> مقاومت 220 اهم -> GND
- */
 const uint8_t LED = 9;
 const unsigned long ON_MS  = 1000;
 const unsigned long OFF_MS = 1000;

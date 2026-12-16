@@ -1,10 +1,3 @@
-/*
- * lab12_10.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: کلمه‌ای از کاربر بگیر و تعداد حروف آن را نمایش بده.
- *
- * شمارش آگاه از UTF-8 است: حروف فارسی دو بایتی‌اند و نباید دو حرف
- * شمرده شوند.
- */
 void setup() {
   Serial.begin(9600);
   Serial.println(F("lab12_10: number of characters in a word"));
@@ -20,7 +13,7 @@ String readLine() {
   return s;
 }
 
-/* طول یک کاراکتر UTF-8 بر اساس بایت اول */
+/* length of one UTF-8 character from its first byte */
 int utf8CharLen(uint8_t b) {
   if (b < 0x80) return 1;
   if ((b & 0xE0) == 0xC0) return 2;

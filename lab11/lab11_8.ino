@@ -1,17 +1,3 @@
-/*
- * lab11_8.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با چرخاندن پتانسیومتر، رنگ یک LED RGB تغییر کند.
- *
- * روش: پتانسیومتر زاویه رنگ (Hue) را از 0 تا 360 درجه انتخاب می‌کند
- * و تبدیل HSV->RGB سه مقدار PWM تولید می‌کند.
- *
- * سیم‌بندی: LED RGB کاتد مشترک:
- *   R -> پین 3 با 220 اهم
- *   G -> پین 5 با 220 اهم
- *   B -> پین 6 با 220 اهم
- *   کاتد مشترک -> GND
- * پتانسیومتر: 5V / GND / وسط -> A0
- */
 const uint8_t POT = A0;
 const uint8_t R = 3, G = 5, B = 6;
 
@@ -43,10 +29,10 @@ void setup() {
 
 void loop() {
   int raw = analogRead(POT);
-  float hue = map(raw, 0, 1023, 0, 359);   // 0..359 درجه
+  float hue = map(raw, 0, 1023, 0, 359);   // 0..359 degrees
 
   uint8_t r, g, b;
-  hsvToRgb(hue, 1.0, 1.0, r, g, b);        // اشباع و روشنایی کامل
+  hsvToRgb(hue, 1.0, 1.0, r, g, b);        // full saturation and brightness
   analogWrite(R, r);
   analogWrite(G, g);
   analogWrite(B, b);

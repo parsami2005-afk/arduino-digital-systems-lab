@@ -1,14 +1,3 @@
-/*
- * lab13_5.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: یک سنسور نور (LDR) به مدار اضافه کن تا شدت روشنایی
- * LED بر اساس نور محیط تنظیم شود.
- *
- * منطق: در تاریکی LED روشن‌تر و در روشنایی LED کم‌نورتر می‌شود
- * (چراغ شب).
- *
- * سیم‌بندی: LDR بین 5V و A1 ؛ مقاومت 10k بین A1 و GND (تقسیم‌کننده)
- *           LED قرمز -> پین 9 (PWM) با 220 اهم -> GND
- */
 const uint8_t LDR = A1;
 const uint8_t LED = 9;
 
@@ -20,9 +9,9 @@ void setup() {
 }
 
 void loop() {
-  int light = analogRead(LDR);        // نور بیشتر -> عدد بزرگ‌تر
+  int light = analogRead(LDR);        // more light -> larger value
 
-  /* نور 0..1023 -> روشنایی 255..0 (معکوس) */
+  /* light 0..1023 -> brightness 255..0 (inverted) */
   int brightness = map(light, 0, 1023, 255, 0);
   analogWrite(LED, brightness);
 

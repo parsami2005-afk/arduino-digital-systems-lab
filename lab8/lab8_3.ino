@@ -1,10 +1,3 @@
-/*
- * lab8_3.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: ولتاژ اورجینال را از سریال بگیر، آن را به مقدار قابل
- * نوشتن برای analogWrite تبدیل کن و LED را با آن روشن کن.
- *
- * سیم‌بندی: LED قرمز -> پین 9 (PWM) با مقاومت 220 اهم -> GND
- */
 const uint8_t LED = 9;
 
 String readLine() {
@@ -17,11 +10,11 @@ String readLine() {
   return s;
 }
 
-/* ولتاژ 0..5 را به مقدار PWM 0..255 تبدیل می‌کند */
+/* convert 0..5 V to a PWM value 0..255 */
 int voltsToPwm(double v) {
   if (v <= 0.0) return 0;
   if (v >= 5.0) return 255;
-  return (int)(v * 255.0 / 5.0 + 0.5);   // گرد کردن به نزدیک‌ترین عدد
+  return (int)(v * 255.0 / 5.0 + 0.5);   // round to nearest integer
 }
 
 void setup() {
@@ -37,7 +30,7 @@ void loop() {
   if (line.length() == 0) { Serial.println(F("Timeout.")); return; }
 
   double v = line.toFloat();
-  int pwm = voltsToPwm(v);            // تبدیل اصلی مسئله
+  int pwm = voltsToPwm(v);            // main conversion of the exercise
 
   analogWrite(LED, pwm);
   Serial.print(F("Voltage = "));  Serial.print(v, 2); Serial.print(F(" V"));

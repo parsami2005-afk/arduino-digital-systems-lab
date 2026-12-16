@@ -1,13 +1,3 @@
-/*
- * lab6_8.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: داده‌های ورودی را از کاربر بگیر و برای محاسبات استفاده کن
- * (مثلاً میانگین زمان‌های روشن بودن LEDها).
- *
- * این برنامه n زمان روشن بودن را می‌گیرد، میانگین آن‌ها را حساب می‌کند
- * و LED قرمز را با همان میانگین چشمک می‌زند.
- *
- * سیم‌بندی: LED قرمز -> پین 9 (220 اهم) -> GND
- */
 const uint8_t RED = 9;
 
 String readLine() {
@@ -54,7 +44,7 @@ void loop() {
     Serial.println((double)sum / (i + 1), 1);
   }
 
-  unsigned long avg = (unsigned long)(sum / n);   // میانگین (محاسبه اصلی)
+  unsigned long avg = (unsigned long)(sum / n);   // average (main calculation)
   Serial.print(F("Average on-time = "));
   Serial.print(avg);
   Serial.println(F(" ms  -> blinking red LED 5 times with it"));

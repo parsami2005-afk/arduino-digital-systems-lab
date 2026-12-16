@@ -1,10 +1,3 @@
-/*
- * lab12_3.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: از کاربر یک مقدار اعشاری بگیر، آن را دو برابر کن و
- * نمایش بده.
- *
- * فقط ارتباط سریال لازم است.
- */
 void setup() {
   Serial.begin(9600);
   Serial.println(F("lab12_3: double a decimal number"));
@@ -32,7 +25,7 @@ void loop() {
     return;
   }
 
-  double d = x * 2.0;                   // دو برابر کردن
+  double d = x * 2.0;                   // double it
 
   Serial.print(F("Input  = ")); Serial.println(x, 4);
   Serial.print(F("Double = ")); Serial.println(d, 4);

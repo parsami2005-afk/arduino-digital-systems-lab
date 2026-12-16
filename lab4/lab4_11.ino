@@ -1,15 +1,3 @@
-/*
- * lab4_11.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: LED قرمز بايد هر ٢ ثانيه چشمك بزند و وضعيت آن در صفحه
- * سريال نمايش داده شود. پس از آن، LED زرد به مدت ٣ ثانيه روشن بماند.
- *
- * سیم‌بندی:
- *   LED قرمز: D9  -> مقاومت 220 اهم -> GND
- *   LED زرد : D10 -> مقاومت 220 اهم -> GND
- *
- * تفسیر: یک چشمک هر ۲ ثانیه (۱ ثانیه روشن + ۱ ثانیه خاموش). بعد از
- * ۵ چشمک قرمز، زرد ۳ ثانیه روشن می‌ماند و سپس چرخه تکرار می‌شود.
- */
 const uint8_t RED = 9;
 const uint8_t YELLOW = 10;
 const uint8_t RED_BLINKS = 5;
@@ -33,7 +21,7 @@ void setup() {
 
 void loop() {
   if (stage == PAUSE) {
-    if (millis() - lastChange >= 1000) {   // ۱ ثانیه مکث پیش از چرخه بعد
+    if (millis() - lastChange >= 1000) {   // 1 s pause before next cycle
       stage = RED_BLINK;
       blinkCount = 0;
       ledOn = false;

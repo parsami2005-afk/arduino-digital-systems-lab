@@ -1,11 +1,3 @@
-/*
- * lab7_5.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با حلقه while، LEDها را به تعداد مشخص روشن و خاموش کن؛
- * تعداد چشمک‌ها از ورودی سریال گرفته شود.
- *
- * دو LED به صورت یکی‌درمیان چشمک می‌زنند.
- * سیم‌بندی: قرمز -> 9 ، زرد -> 10 (220 اهم به GND)
- */
 const uint8_t RED    = 9;
 const uint8_t YELLOW = 10;
 
@@ -38,11 +30,11 @@ void loop() {
 
   long i = 0;
   while (i < n) {
-    digitalWrite(RED, HIGH);           // نوبت قرمز
+    digitalWrite(RED, HIGH);           // red's turn
     digitalWrite(YELLOW, LOW);
     delay(250);
     digitalWrite(RED, LOW);
-    digitalWrite(YELLOW, HIGH);        // نوبت زرد
+    digitalWrite(YELLOW, HIGH);        // yellow's turn
     delay(250);
     digitalWrite(YELLOW, LOW);
     i++;

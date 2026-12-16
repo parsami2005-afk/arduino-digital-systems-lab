@@ -1,15 +1,6 @@
-/*
- * lab13_2.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: از پتانسیومتر برای تنظیم مقدار یک رنگ در LED RGB
- * استفاده کن.
- *
- * اینجا کانال قرمز با پتانسیومتر کنترل می‌شود و سبز/آبی خاموش‌اند.
- * سیم‌بندی: R->3 ، G->5 ، B->6 (هر کدام 220 اهم) ؛ کاتد -> GND
- *           پتانسیومتر: 5V / GND / وسط -> A0
- */
 const uint8_t R = 3, G = 5, B = 6;
 const uint8_t POT = A0;
-const uint8_t CHANNEL = R;        // رنگ قابل تنظیم
+const uint8_t CHANNEL = R;        // adjustable color
 
 void setup() {
   pinMode(R, OUTPUT);
@@ -26,7 +17,7 @@ void loop() {
   int raw = analogRead(POT);
   int value = map(raw, 0, 1023, 0, 255);
 
-  analogWrite(CHANNEL, value);       // فقط یک کانال
+  analogWrite(CHANNEL, value);       // single channel only
   Serial.print(F("raw=")); Serial.print(raw);
   Serial.print(F("  red=")); Serial.println(value);
   delay(80);

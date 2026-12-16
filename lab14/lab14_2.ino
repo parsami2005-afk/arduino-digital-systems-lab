@@ -1,12 +1,3 @@
-/*
- * lab14_2.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: اگر مقدار سنسور دما بیشتر از 30 درجه بود، یک LED
- * روشن شود.
- *
- * سنسور: TMP36 روی A2 ؛ T = (V − 0.5) × 100
- * سیم‌بندی: TMP36: 5V / A2 / GND
- *           LED قرمز -> پین 9 با 220 اهم -> GND
- */
 const uint8_t SENSOR = A2;
 const uint8_t LED = 9;
 const double LIMIT = 30.0;
@@ -21,9 +12,9 @@ void setup() {
 void loop() {
   int raw = analogRead(SENSOR);
   double v = raw * 5.0 / 1023.0;
-  double t = (v - 0.5) * 100.0;         // تبدیل TMP36
+  double t = (v - 0.5) * 100.0;         // TMP36 conversion
 
-  bool hot = (t > LIMIT);                // شرط مسئله
+  bool hot = (t > LIMIT);                // condition
   digitalWrite(LED, hot ? HIGH : LOW);
 
   Serial.print(F("T = ")); Serial.print(t, 1);

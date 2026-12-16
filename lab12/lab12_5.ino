@@ -1,9 +1,3 @@
-/*
- * lab12_5.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: سه عدد از کاربر بگیر و بزرگ‌ترین آن‌ها را نمایش بده.
- *
- * فقط ارتباط سریال لازم است.
- */
 void setup() {
   Serial.begin(9600);
   Serial.println(F("lab12_5: largest of three numbers"));
@@ -25,7 +19,7 @@ void loop() {
   double b = readLine().toFloat();
   double c = readLine().toFloat();
 
-  double maxv = a;                      // مقایسه زنجیره‌ای
+  double maxv = a;                      // chained comparison
   if (b > maxv) maxv = b;
   if (c > maxv) maxv = c;
 

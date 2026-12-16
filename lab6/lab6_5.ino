@@ -1,8 +1,3 @@
-/*
- * lab6_5.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: یک رشته از حروف و اعداد بگیر و آن را در سریال چاپ کن.
- * (فقط ارتباط سریال لازم است.)
- */
 void setup() {
   Serial.begin(9600);
   Serial.println(F("lab6_5: string echo"));
@@ -12,7 +7,7 @@ void setup() {
 String readLine() {
   unsigned long t0 = millis();
   while (!Serial.available()) {
-    if (millis() - t0 > 120000UL) return String("");  // 2 دقیقه مهلت
+    if (millis() - t0 > 120000UL) return String("");  // 2 min timeout
   }
   String s = Serial.readStringUntil('\n');
   s.trim();

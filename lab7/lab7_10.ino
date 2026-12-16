@@ -1,10 +1,3 @@
-/*
- * lab7_10.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با حلقه while مدت زمان روشن بودن LED را از سریال بگیر
- * و از آن برای تنظیم زمان روشن بودن استفاده کن.
- *
- * سیم‌بندی: LED قرمز -> پین 9 (220 اهم) -> GND
- */
 const uint8_t RED = 9;
 
 String readLine() {
@@ -33,7 +26,7 @@ void loop() {
   if (onMs < 50 || onMs > 5000) { Serial.println(F("Invalid on-time.")); return; }
 
   int cycle = 0;
-  while (cycle < 10) {                  // 10 دوره با زمان داده‌شده
+  while (cycle < 10) {                  // 10 cycles with the given duration
     digitalWrite(RED, HIGH);
     delay((unsigned long)onMs);
     digitalWrite(RED, LOW);

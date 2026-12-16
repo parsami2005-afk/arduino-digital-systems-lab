@@ -1,12 +1,3 @@
-/*
- * lab9_10.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با پتانسیومتر و قانون اهم، شدت جریان عبوری از یک مقاومت
- * را محاسبه کن و نتیجه را در سریال نمایش بده.
- *
- * I = V / R
- *
- * سیم‌بندی: پتانسیومتر: 5V / GND / وسط -> A0
- */
 const uint8_t POT = A0;
 
 String readLine() {
@@ -25,7 +16,7 @@ void setup() {
   Serial.println(F("Enter the resistor value in ohm:"));
 }
 
-double g_r = 1000.0;   // مقدار پیش‌فرض 1k
+double g_r = 1000.0;   // default value 1k
 
 void loop() {
   if (Serial.available()) {
@@ -42,7 +33,7 @@ void loop() {
 
   int raw = analogRead(POT);
   double v = raw * 5.0 / 1023.0;
-  double iMa = (v / g_r) * 1000.0;      // آمپر -> میلی‌آمپر
+  double iMa = (v / g_r) * 1000.0;      // amps -> milliamps
 
   Serial.print(F("V_pot = ")); Serial.print(v, 3);
   Serial.print(F(" V,  I = ")); Serial.print(iMa, 3);

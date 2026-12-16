@@ -1,11 +1,3 @@
-/*
- * lab14_5.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: اگر کاربر نام "علي" را وارد کرد پیام "سلام علي" و در
- * غیر این صورت پیام "نام شما ثبت شد" نمایش داده شود.
- *
- * نکته UTF-8: نام ممکن است با «ي» عربی یا «ی» فارسی نوشته شود؛
- * برنامه هر دو شکل را می‌پذیرد. فاصله‌ها و نیم‌فاصله نیز حذف می‌شوند.
- */
 void setup() {
   Serial.begin(9600);
   Serial.println(F("lab14_5: name check"));
@@ -21,10 +13,10 @@ String readLine() {
   return s;
 }
 
-/* حذف فاصله، نیم‌فاصله (ZWNJ) و کاراکترهای کنترلی از رشته */
+/* remove spaces, ZWNJ and control characters from the string */
 String normalizeName(const String &in) {
   String out;
-  const char zwnj[] = "\xE2\x80\x8C";     // U+200C نیم‌فاصله
+  const char zwnj[] = "\xE2\x80\x8C";     // U+200C ZWNJ
   for (unsigned int i = 0; i < in.length(); i++) {
     char c = in[i];
     if (c == ' ' || c == '\t' || c == '\r' || c == '\n') continue;
@@ -41,12 +33,12 @@ void loop() {
 
   String n = normalizeName(name);
 
-  /* «علي» با ي عربی (U+064A) و «علی» با ی فارسی (U+06CC) */
+  /* "Ali" with Arabic yeh (U+064A) vs Persian yeh (U+06CC) */
   bool isAli = (n == "\xD8\xB9\xD9\x84\xD9\x8A") ||
                (n == "\xD8\xB9\xD9\x84\xDB\x8C");
 
   if (isAli) {
-    Serial.println(F("سلام علي"));        // پاسخ مخصوص نام علي
+    Serial.println(F("سلام علي"));        // special reply for name "Ali" (Arabic yeh)
   } else {
     Serial.println(F("نام شما ثبت شد"));
   }

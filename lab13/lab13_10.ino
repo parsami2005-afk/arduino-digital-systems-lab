@@ -1,22 +1,3 @@
-/*
- * lab13_10.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با استفاده از بلوتوث و اپلیکیشن موبایل، رنگ LED را
- * تغییر بده.
- *
- * ماژول HC-05/HC-06 در حالت UART:
- *   TX ماژول -> D2 (RX نرم‌افزاری)
- *   RX ماژول -> D3 (TX نرم‌افزاری)
- *   VCC -> 5V ، GND -> GND
- * توجه: RX ماژول 3.3V است؛ برای امنیت از تقسیم‌کننده (1k/2k) استفاده کنید.
- *
- * دستورات (از اپلیکیشن Serial Bluetooth Terminal):
- *   R,G,B    → مثلاً 255,0,128
- *   OFF      → خاموش
- *   RANDOM   → رنگ تصادفی
- *
- * چون D2/D3 برای بلوتوث استفاده شده‌اند، کانال‌های RGB به پین‌های
- * PWM 9، 10 و 11 منتقل شده‌اند.
- */
 #include <SoftwareSerial.h>
 
 SoftwareSerial bt(2, 3);        // RX, TX
@@ -30,7 +11,7 @@ void setup() {
   pinMode(R, OUTPUT); pinMode(G, OUTPUT); pinMode(B, OUTPUT);
   showColor(0, 0, 0);
   Serial.begin(9600);
-  bt.begin(9600);                       // نرخ پیش‌فرض HC-05/06
+  bt.begin(9600);                       // HC-05/06 default baud rate
   randomSeed(analogRead(A5) + micros());
   Serial.println(F("lab13_10: Bluetooth RGB control"));
   Serial.println(F("commands: R,G,B | OFF | RANDOM"));

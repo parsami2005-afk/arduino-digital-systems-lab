@@ -10,6 +10,9 @@
 | **عنوان آزمایش** | خواندن رشته‌ها، اعداد اعشاری و صحیح از سریال |
 | **نام دانشجو** | پارسا میرزاآقا |
 | **شماره دانشجویی** | ۴۰۳۶۳۲۳۰۳۷ |
+| **نام دانشجو (۲)** | نورا هندی |
+| **شماره دانشجویی (۲)** | ۴۰۳۶۱۲۰۰۷۵ |
+| **تقسیم تمرین‌ها** | پارسا میرزاآقا تمرین‌های فرد و نورا هندی تمرین‌های زوج را انجام داده‌اند |
 | **نام استاد** | آقای سلیمانی |
 | **تاریخ** | ۲۷ آذر ۱۴۰۵ |
 
@@ -105,13 +108,6 @@
 **مدار:** فقط ارتباط سریال.
 
 ```cpp
-/*
- * lab12_1.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: نام و نام خانوادگی کاربر را بگیر و در Serial Monitor
- * نمایش بده.
- *
- * فقط ارتباط سریال لازم است (بدون قطعه خارجی).
- */
 void setup() {
   Serial.begin(9600);
   Serial.println(F("lab12_1: first name + last name"));
@@ -136,7 +132,7 @@ void loop() {
   String last = readLine();
   if (last.length() == 0) { Serial.println(F("Timeout.")); return; }
 
-  String full = first + " " + last;     // اتصال نام و نام خانوادگی
+  String full = first + " " + last;     // join first and last name
 
   Serial.print(F("Full name: "));
   Serial.println(full);
@@ -158,13 +154,6 @@ void loop() {
 **مدار:** فقط ارتباط سریال.
 
 ```cpp
-/*
- * lab12_2.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: نام، سن و قد کاربر را بگیر و قد را از متر به سانتی‌متر
- * تبدیل کن.
- *
- * فقط ارتباط سریال لازم است.
- */
 void setup() {
   Serial.begin(9600);
   Serial.println(F("lab12_2: height conversion m -> cm"));
@@ -190,7 +179,7 @@ void loop() {
   Serial.println(F("Height in meters (e.g. 1.75):"));
   double h = readLine().toFloat();
 
-  double cm = h * 100.0;                // تبدیل متر به سانتی‌متر
+  double cm = h * 100.0;                // convert meters to centimeters
 
   Serial.println(F("-----------------------------"));
   Serial.print(F("Name: "));  Serial.println(name);
@@ -213,13 +202,6 @@ void loop() {
 **مدار:** فقط ارتباط سریال.
 
 ```cpp
-/*
- * lab12_3.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: از کاربر یک مقدار اعشاری بگیر، آن را دو برابر کن و
- * نمایش بده.
- *
- * فقط ارتباط سریال لازم است.
- */
 void setup() {
   Serial.begin(9600);
   Serial.println(F("lab12_3: double a decimal number"));
@@ -247,7 +229,7 @@ void loop() {
     return;
   }
 
-  double d = x * 2.0;                   // دو برابر کردن
+  double d = x * 2.0;                   // double it
 
   Serial.print(F("Input  = ")); Serial.println(x, 4);
   Serial.print(F("Double = ")); Serial.println(d, 4);
@@ -265,12 +247,6 @@ void loop() {
 **مدار:** فقط ارتباط سریال.
 
 ```cpp
-/*
- * lab12_4.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: دو عدد از کاربر بگیر و میانگین آن‌ها را محاسبه کن.
- *
- * فقط ارتباط سریال لازم است.
- */
 void setup() {
   Serial.begin(9600);
   Serial.println(F("lab12_4: average of two numbers"));
@@ -293,7 +269,7 @@ void loop() {
   Serial.println(F("Enter second number:"));
   double b = readLine().toFloat();
 
-  double avg = (a + b) / 2.0;           // میانگین حسابی
+  double avg = (a + b) / 2.0;           // arithmetic mean
 
   Serial.print(F("a = ")); Serial.print(a, 3);
   Serial.print(F("   b = ")); Serial.println(b, 3);
@@ -312,12 +288,6 @@ void loop() {
 **مدار:** فقط ارتباط سریال.
 
 ```cpp
-/*
- * lab12_5.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: سه عدد از کاربر بگیر و بزرگ‌ترین آن‌ها را نمایش بده.
- *
- * فقط ارتباط سریال لازم است.
- */
 void setup() {
   Serial.begin(9600);
   Serial.println(F("lab12_5: largest of three numbers"));
@@ -339,7 +309,7 @@ void loop() {
   double b = readLine().toFloat();
   double c = readLine().toFloat();
 
-  double maxv = a;                      // مقایسه زنجیره‌ای
+  double maxv = a;                      // chained comparison
   if (b > maxv) maxv = b;
   if (c > maxv) maxv = c;
 
@@ -361,13 +331,6 @@ void loop() {
 **مدار:** فقط ارتباط سریال.
 
 ```cpp
-/*
- * lab12_6.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: وزن و قد را بگیر و BMI را محاسبه کن.
- *
- * BMI = weight(kg) / height(m)^2
- * فقط ارتباط سریال لازم است.
- */
 void setup() {
   Serial.begin(9600);
   Serial.println(F("lab12_6: body mass index"));
@@ -390,12 +353,12 @@ void loop() {
   Serial.println(F("Height in meters (e.g. 1.75):"));
   double h = readLine().toFloat();
 
-  if (w <= 0 || h <= 0.3 || h > 2.5) {   // اعتبارسنجی ساده
+  if (w <= 0 || h <= 0.3 || h > 2.5) {   // simple validation
     Serial.println(F("Invalid weight/height."));
     return;
   }
 
-  double bmi = w / (h * h);              // محاسبه BMI
+  double bmi = w / (h * h);              // BMI calculation
 
   Serial.println(F("-----------------------------"));
   Serial.print(F("Weight: ")); Serial.print(w, 1); Serial.println(F(" kg"));
@@ -421,12 +384,6 @@ void loop() {
 **مدار:** فقط ارتباط سریال.
 
 ```cpp
-/*
- * lab12_7.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: یک عدد صحیح بگیر و تشخیص بده زوج است یا فرد.
- *
- * فقط ارتباط سریال لازم است.
- */
 void setup() {
   Serial.begin(9600);
   Serial.println(F("lab12_7: even or odd"));
@@ -454,7 +411,7 @@ void loop() {
     return;
   }
 
-  if (v % 2 == 0) {                      // تشخیص زوج/فرد
+  if (v % 2 == 0) {                      // even/odd check
     Serial.print(v); Serial.println(F(" is EVEN (زوج)"));
   } else {
     Serial.print(v); Serial.println(F(" is ODD (فرد)"));
@@ -473,12 +430,6 @@ void loop() {
 **مدار:** فقط ارتباط سریال.
 
 ```cpp
-/*
- * lab12_8.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: دو رشته دریافت کن، آن‌ها را به هم متصل کن و نمایش بده.
- *
- * فقط ارتباط سریال لازم است.
- */
 void setup() {
   Serial.begin(9600);
   Serial.println(F("lab12_8: concatenate two strings"));
@@ -501,8 +452,8 @@ void loop() {
   Serial.println(F("Enter second string:"));
   String b = readLine();
 
-  String joined = a + b;                 // اتصال ساده
-  String spaced = a + " " + b;           // اتصال با فاصله
+  String joined = a + b;                 // simple concatenation
+  String spaced = a + " " + b;           // concatenation with space
 
   Serial.print(F("Joined (no space): [")); Serial.print(joined); Serial.println(F("]"));
   Serial.print(F("Joined (space)   : [")); Serial.print(spaced); Serial.println(F("]"));
@@ -522,14 +473,6 @@ void loop() {
 **مدار:** فقط ارتباط سریال.
 
 ```cpp
-/*
- * lab12_9.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: نام، سن و معدل دانشجو را بگیر و اگر معدل بیشتر از 17
- * بود پیام "عالي" را نمایش بده.
- *
- * فقط ارتباط سریال لازم است.
- * متن فارسی UTF-8 ارسال می‌شود؛ Serial Monitor باید UTF-8 باشد.
- */
 void setup() {
   Serial.begin(9600);
   Serial.println(F("lab12_9: student record"));
@@ -565,7 +508,7 @@ void loop() {
   Serial.print(F("Age: "));  Serial.println(age);
   Serial.print(F("GPA: "));  Serial.println(gpa, 2);
 
-  if (gpa > 17.0) {                      // شرط مسئله
+  if (gpa > 17.0) {                      // condition
     Serial.println(F("عالي"));
   } else {
     Serial.println(F("معدل کمتر از 17 است"));
@@ -585,13 +528,6 @@ void loop() {
 **مدار:** فقط ارتباط سریال.
 
 ```cpp
-/*
- * lab12_10.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: کلمه‌ای از کاربر بگیر و تعداد حروف آن را نمایش بده.
- *
- * شمارش آگاه از UTF-8 است: حروف فارسی دو بایتی‌اند و نباید دو حرف
- * شمرده شوند.
- */
 void setup() {
   Serial.begin(9600);
   Serial.println(F("lab12_10: number of characters in a word"));
@@ -607,7 +543,7 @@ String readLine() {
   return s;
 }
 
-/* طول یک کاراکتر UTF-8 بر اساس بایت اول */
+/* length of one UTF-8 character from its first byte */
 int utf8CharLen(uint8_t b) {
   if (b < 0x80) return 1;
   if ((b & 0xE0) == 0xC0) return 2;
@@ -647,13 +583,6 @@ void loop() {
 **مدار:** فقط ارتباط سریال.
 
 ```cpp
-/*
- * lab12_11.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: یک نام بگیر و حروف آن را به‌صورت جداگانه نمایش بده.
- *
- * پیاده‌سازی آگاه از UTF-8: هر حرف فارسی (۲ بایت) به‌درستی یک واحد
- * در نظر گرفته می‌شود.
- */
 void setup() {
   Serial.begin(9600);
   Serial.println(F("lab12_11: print each character separately"));
@@ -686,7 +615,7 @@ void loop() {
   int i = 0, index = 1;
   while (i < (int)name.length()) {
     int n = utf8CharLen((uint8_t)name[i]);
-    String ch = name.substring(i, i + n);    // یک کاراکتر کامل
+    String ch = name.substring(i, i + n);    // one complete character
     Serial.print(index);
     Serial.print(F(": "));
     Serial.println(ch);
@@ -708,13 +637,6 @@ void loop() {
 **مدار:** فقط ارتباط سریال.
 
 ```cpp
-/*
- * lab12_12.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: یک رشته دریافت کن و آن را به‌صورت معکوس چاپ کن.
- *
- * معکوس‌سازی آگاه از UTF-8 است؛ بایت‌های یک حرف فارسی جابه‌جا نمی‌شوند
- * و خروجی خراب نمی‌شود.
- */
 void setup() {
   Serial.begin(9600);
   Serial.println(F("lab12_12: reverse a string"));
@@ -739,7 +661,7 @@ int utf8CharLen(uint8_t b) {
 }
 
 String reverseUtf8(const String &s) {
-  int starts[65];                       // حداکثر ۶۴ کاراکتر
+  int starts[65];                       // max 64 characters
   int count = 0, i = 0;
   while (i < (int)s.length() && count < 64) {
     starts[count++] = i;
@@ -749,7 +671,7 @@ String reverseUtf8(const String &s) {
   for (int k = count - 1; k >= 0; k--) {
     int a = starts[k];
     int n = utf8CharLen((uint8_t)s[a]);
-    out += s.substring(a, a + n);       // کاراکترها از آخر به اول
+    out += s.substring(a, a + n);       // characters from last to first
   }
   return out;
 }

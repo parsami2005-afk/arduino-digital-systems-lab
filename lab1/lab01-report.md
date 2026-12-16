@@ -10,6 +10,9 @@
 | **عنوان آزمایش** | معرفی میکروکنترلر آردوینو و طراحی مدار روی بردبورد |
 | **نام دانشجو** | پارسا میرزاآقا |
 | **شماره دانشجویی** | ۴۰۳۶۳۲۳۰۳۷ |
+| **نام دانشجو (۲)** | نورا هندی |
+| **شماره دانشجویی (۲)** | ۴۰۳۶۱۲۰۰۷۵ |
+| **تقسیم تمرین‌ها** | پارسا میرزاآقا تمرین‌های فرد و نورا هندی تمرین‌های زوج را انجام داده‌اند |
 | **نام استاد** | آقای سلیمانی |
 | **تاریخ** | ۱۸ آذر ۱۴۰۵ |
 
@@ -117,21 +120,9 @@
 **مدار:** آند LED به D13 و کاتد از طریق مقاومت ۲۲۰ اهم به GND.
 
 ```cpp
-/*
- * lab1_1.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: يك مدار ساده طراحي كنيد كه يك LED را به پين 13 آردوينو
- * متصل كرده و با استفاده از كد آردوينو آن را روشن و خاموش كنيد.
- * زمان روشن و خاموش شدن LED را به دلخواه خود تنظيم كنيد.
- *
- * سیم‌بندی:
- *   آند LED -> پین D13
- *   کاتد LED -> مقاومت 220 اهم -> GND
- *
- * زمان‌ها در دو ثابت ON_MS و OFF_MS قابل تغییرند.
- */
 const uint8_t LED = 13;
-const unsigned long ON_MS  = 500;   // مدت روشن بودن (میلی‌ثانیه)
-const unsigned long OFF_MS = 500;   // مدت خاموش بودن (میلی‌ثانیه)
+const unsigned long ON_MS  = 500;   // on duration (milliseconds)
+const unsigned long OFF_MS = 500;   // off duration (milliseconds)
 
 void setup() {
   pinMode(LED, OUTPUT);
@@ -144,11 +135,11 @@ void setup() {
 }
 
 void loop() {
-  digitalWrite(LED, HIGH);          // LED روشن
+  digitalWrite(LED, HIGH);          // LED on
   Serial.println(F("LED ON"));
   delay(ON_MS);
 
-  digitalWrite(LED, LOW);           // LED خاموش
+  digitalWrite(LED, LOW);           // LED off
   Serial.println(F("LED OFF"));
   delay(OFF_MS);
 }
@@ -165,21 +156,6 @@ void loop() {
 **مدار:** آند LED به D9 و کاتد از طریق مقاومت ۲۲۰ اهم به GND؛ ارتباط سریال با نرخ ۹۶۰۰ باد.
 
 ```cpp
-/*
- * lab1_2.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: مداري طراحي كنيد كه يك LED را به پين 9 آردوينو متصل كرده
- * و زمان روشن و خاموش شدن LED را به صورت متغير تغيير دهيد. با استفاده
- * از ورودي سريال، زمان روشن و خاموش بودن LED را از طريق پورت سريال
- * تغيير دهيد.
- *
- * سیم‌بندی:
- *   آند LED -> پین D9
- *   کاتد LED -> مقاومت 220 اهم -> GND
- *
- * قالب دستور سریال:  on,off   (میلی‌ثانیه)
- * مثال: 200,800  → 200 ms روشن، 800 ms خاموش
- * بازه مجاز هر مقدار: 50 تا 10000 میلی‌ثانیه
- */
 const uint8_t LED = 9;
 const unsigned long MIN_MS = 50, MAX_MS = 10000;
 
@@ -208,7 +184,7 @@ void applyCommand(const String &cmd) {
   Serial.println(F(" ms"));
 }
 
-bool pollCommand(String &out) {           // خواندن غیرمسدودکننده یک خط
+bool pollCommand(String &out) {           // non-blocking line read
   while (Serial.available()) {
     char c = (char)Serial.read();
     if (c == '\n' || c == '\r') {
@@ -233,7 +209,7 @@ void loop() {
   if (pollCommand(cmd)) applyCommand(cmd);
 
   unsigned long interval = ledOn ? onMs : offMs;
-  if (millis() - lastChange >= interval) {   // زمان‌بندی بدون توقف پردازش
+  if (millis() - lastChange >= interval) {   // timing without blocking processing
     lastChange = millis();
     ledOn = !ledOn;
     digitalWrite(LED, ledOn ? HIGH : LOW);
@@ -253,17 +229,6 @@ void loop() {
 **مدار:** کلید بین D2 و GND با INPUT_PULLUP؛ آند LED به D9 و کاتد با مقاومت ۲۲۰ اهم به GND.
 
 ```cpp
-/*
- * lab1_3.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: يك دكمه را به پين 2 آردوينو متصل كرده و به طوري برنامه
- * بنويسيد كه با فشردن دكمه، LED روشن شود و با رها كردن دكمه، LED خاموش شود.
- *
- * سیم‌بندی:
- *   کلید: یک پایه -> D2 ، پایه دیگر -> GND  (INPUT_PULLUP)
- *   LED:  آند -> D9 ، کاتد -> مقاومت 220 اهم -> GND
- *
- * منطق: پین با پول‌آپ داخلی HIGH است؛ فشردن کلید آن را LOW می‌کند.
- */
 const uint8_t BUTTON = 2;
 const uint8_t LED = 9;
 
@@ -276,12 +241,12 @@ void setup() {
 }
 
 void loop() {
-  bool pressed = (digitalRead(BUTTON) == LOW);   // فعال-پایین
+  bool pressed = (digitalRead(BUTTON) == LOW);   // active-low
 
   digitalWrite(LED, pressed ? HIGH : LOW);
   Serial.println(pressed ? F("button pressed  -> LED ON")
                          : F("button released -> LED OFF"));
-  delay(50);                                     // کاهش نویز و حجم چاپ
+  delay(50);                                     // reduce noise and output volume
 }
 ```
 
@@ -296,22 +261,9 @@ void loop() {
 **مدار:** کلید بین D2 و GND با INPUT_PULLUP؛ LED سبز (وضعیت روشن) به D10 و LED قرمز (وضعیت خاموش) به D9، هر کدام با مقاومت ۲۲۰ اهم.
 
 ```cpp
-/*
- * lab1_4.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: يك مدار بسازيد كه از دو LED استفاده كند: يكي براي نشان
- * دادن وضعيت "روشن" و ديگري براي نشان دادن وضعيت "خاموش". هر بار كه
- * دكمه فشرده مي‌شود، وضعيت بين روشن و خاموش تغيير كند.
- *
- * سیم‌بندی:
- *   کلید: D2 -> GND (INPUT_PULLUP)
- *   LED سبز (وضعیت روشن): D10 -> مقاومت 220 اهم -> GND
- *   LED قرمز (وضعیت خاموش): D9 -> مقاومت 220 اهم -> GND
- *
- * در هر لحظه فقط یکی از دو LED روشن است و وضعیت در سریال چاپ می‌شود.
- */
 const uint8_t BUTTON = 2;
-const uint8_t RED = 9;      // نشانگر وضعیت خاموش
-const uint8_t GREEN = 10;   // نشانگر وضعیت روشن
+const uint8_t RED = 9;      // off-state indicator
+const uint8_t GREEN = 10;   // on-state indicator
 
 bool systemOn = false;
 bool lastButton = false;
@@ -335,10 +287,10 @@ void setup() {
 void loop() {
   bool now = (digitalRead(BUTTON) == LOW);
 
-  if (now && !lastButton) {          // فقط لبه فشردن
+  if (now && !lastButton) {          // press edge only
     systemOn = !systemOn;
     showState();
-    delay(30);                       // پرش تماس کلید
+    delay(30);                       // button contact bounce
   }
   lastButton = now;
 }
@@ -355,19 +307,6 @@ void loop() {
 **مدار:** LED1 به D9 و LED2 به D10، هر کدام با مقاومت ۲۲۰ اهم به GND.
 
 ```cpp
-/*
- * lab1_5.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: مداري بسازيد كه در آن دو LED به طور متناوب روشن و خاموش
- * شوند (يكي روشن و ديگري خاموش و بالعكس). مدت زمان روشن بودن هر LED را
- * 1 ثانيه در نظر بگيريد.
- *
- * سیم‌بندی:
- *   LED1: D9  -> مقاومت 220 اهم -> GND
- *   LED2: D10 -> مقاومت 220 اهم -> GND
- *
- * هر ثانیه وضعیت هر دو LED معکوس می‌شود؛ بنابراین همیشه یکی روشن و
- * دیگری خاموش است.
- */
 const uint8_t LED1 = 9;
 const uint8_t LED2 = 10;
 const unsigned long PERIOD_MS = 1000;
@@ -414,23 +353,9 @@ void loop() {
 **مدار:** آند LED به D9 و کاتد از طریق مقاومت ۲۲۰ اهم به GND.
 
 ```cpp
-/*
- * lab1_6.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: مداري طراحي كنيد كه از يك LED و مقاومت 220 Ω براي محافظت
- * از LED استفاده كند. كد آردوينو را طوري بنويسيد كه LED به مدت 2 ثانيه
- * روشن باشد و سپس خاموش شود.
- *
- * سیم‌بندی:
- *   آند LED -> پین D9
- *   کاتد LED -> مقاومت 220 اهم -> GND
- *
- * نقش مقاومت: محدود کردن جریان LED. بدون آن، جریان از پین آردوینو
- * بیشتر از حد مجاز می‌شود و LED یا پین آسیب می‌بیند.
- * جریان تقریبی: (5 − 2) ÷ 220 ≈ 13.6 میلی‌آمپر.
- */
 const uint8_t LED = 9;
-const unsigned long ON_MS  = 2000;   // 2 ثانیه روشن
-const unsigned long OFF_MS = 1000;   // 1 ثانیه خاموش بین تکرارها
+const unsigned long ON_MS  = 2000;   // 2 s on
+const unsigned long OFF_MS = 1000;   // 1 s off between repeats
 
 void setup() {
   pinMode(LED, OUTPUT);
@@ -461,20 +386,6 @@ void loop() {
 **مدار:** RGB کاتد مشترک: R به D3، G به D5 و B به D6، هر کدام با مقاومت ۲۲۰ اهم؛ کاتد مشترک به GND. ⚠️ نمونهٔ جزوه پین‌های ۹، ۱۰ و ۱۱ را آورده، اما کد از ۳، ۵ و ۶ استفاده می‌کند؛ سیم‌بندی کد ملاک است.
 
 ```cpp
-/*
- * lab1_7.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: يك RGB LED به آردوينو وصل كنيد و با استفاده از پين‌هاي
- * مناسب، رنگ‌هاي مختلف LED را كنترل كنيد. براي مثال، ابتدا LED را قرمز،
- * سپس سبز و سپس آبي كنيد.
- *
- * سیم‌بندی (LED RGB کاتد مشترک):
- *   R -> پین D3 با مقاومت 220 اهم
- *   G -> پین D5 با مقاومت 220 اهم
- *   B -> پین D6 با مقاومت 220 اهم
- *   کاتد مشترک -> GND
- *
- * هر رنگ حدود 1 ثانیه نمایش داده می‌شود؛ ترتیب: قرمز، سبز، آبی.
- */
 const uint8_t R = 3, G = 5, B = 6;
 
 void showColor(uint8_t r, uint8_t g, uint8_t b, const __FlashStringHelper *name) {
@@ -526,25 +437,11 @@ void loop() {
 **مدار:** RGB1: R به D3، G به D5 و B به D6. RGB2: R به D9، G به D10 و B به D11. هر کانال با مقاومت ۲۲۰ اهم و کاتدها به GND.
 
 ```cpp
-/*
- * lab1_8.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: مداري طراحي كنيد كه دو RGB LED در آن به طور متناوب چشمك
- * بزنند (يكي قرمز و ديگري سبز). زمان روشن بودن هر LED را به طور جداگانه
- * تنظيم كنيد.
- *
- * سیم‌بندی (هر دو کاتد مشترک):
- *   RGB شماره ۱: R->D3 ، G->D5 ، B->D6  (هر کدام 220 اهم)
- *   RGB شماره ۲: R->D9 ، G->D10 ، B->D11 (هر کدام 220 اهم)
- *   کاتد مشترک هر دو -> GND
- *
- * RGBLU1 قرمز و RGBLU2 سبز است و به طور متناوب روشن می‌شوند. مدت روشن بودن
- * هر کدام در ثابت‌های TIME1_MS و TIME2_MS جداگانه تنظیم می‌شود.
- */
 const uint8_t RED1 = 3, GRN1 = 5,  BLU1 = 6;
 const uint8_t RED2 = 9, GRN2 = 10, BLU2 = 11;
 
-const unsigned long TIME1_MS = 700;    // مدت روشن بودن RGBLU1 (قرمز)
-const unsigned long TIME2_MS = 1300;   // مدت روشن بودن RGBLU2 (سبز)
+const unsigned long TIME1_MS = 700;    // on duration of RGBLU1 (red)
+const unsigned long TIME2_MS = 1300;   // on duration of RGBLU2 (green)
 
 unsigned long lastSwitch = 0;
 bool firstActive = true;
@@ -599,20 +496,6 @@ void loop() {
 **مدار:** LM35: پایهٔ مثبت به ۵ ولت، خروجی به A2 و زمین به GND. LED قرمز به D9 و LED سبز به D10، هر کدام با مقاومت ۲۲۰ اهم.
 
 ```cpp
-/*
- * lab1_9.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: يك سنسور دما (مثل LM35) به آردوينو وصل كنيد و برنامه
- * بنويسيد كه وقتي دماي محيط بالاتر از 30 درجه سلسيوس شد، LED قرمز روشن
- * شود و در غير اين صورت، LED سبز روشن باشد.
- *
- * سیم‌بندی:
- *   LM35: پایه ۱ (V+) -> 5V ، پایه ۲ (Vout) -> A2 ، پایه ۳ (GND) -> GND
- *   LED قرمز: D9 -> مقاومت 220 اهم -> GND
- *   LED سبز : D10 -> مقاومت 220 اهم -> GND
- *
- * LM35 خروجی خطی 10 میلی‌ولت بر درجه دارد (بدون آفست):
- *   T(°C) = Vout × 100
- */
 const uint8_t SENSOR = A2;
 const uint8_t RED = 9;
 const uint8_t GREEN = 10;
@@ -630,7 +513,7 @@ void setup() {
 void loop() {
   int raw = analogRead(SENSOR);
   double volts = raw * 5.0 / 1023.0;
-  double tempC = volts * 100.0;          // تبدیل LM35
+  double tempC = volts * 100.0;          // LM35 conversion
   bool hot = (tempC > LIMIT_C);
 
   digitalWrite(RED,   hot ? HIGH : LOW);
@@ -656,23 +539,9 @@ void loop() {
 **مدار:** LDR بین ۵ ولت و A1 و مقاومت ۱۰ کیلواهم بین A1 و GND؛ LED از D9 با مقاومت ۲۲۰ اهم.
 
 ```cpp
-/*
- * lab1_10.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: يك سنسور نور (مثل LDR) به آردوينو وصل كنيد و برنامه
- * بنويسيد كه در صورت كم بودن نور محيط، LED روشن شود و در صورت زياد بودن
- * نور، LED خاموش شود.
- *
- * سیم‌بندی (تقسیم‌کننده ولتاژ):
- *   LDR بین 5V و A1
- *   مقاومت 10 کیلواهم بین A1 و GND
- *   LED: D9 -> مقاومت 220 اهم -> GND
- *
- * در تاریکی مقاومت LDR زیاد می‌شود، بنابراین ولتاژ A1 و مقدار ADC کم
- * می‌شود. آستانه پیش‌فرض 400 است و باید برای محیط کالیبره شود.
- */
 const uint8_t LDR = A1;
 const uint8_t LED = 9;
-const int DARK_THRESHOLD = 400;    // ADC کمتر از این مقدار = نور کم
+const int DARK_THRESHOLD = 400;    // ADC below this = low light
 
 void setup() {
   pinMode(LED, OUTPUT);
@@ -706,18 +575,6 @@ void loop() {
 **مدار:** آند LED به D9 و کاتد از طریق مقاومت ۲۲۰ اهم به GND.
 
 ```cpp
-/*
- * lab1_11.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: مداري طراحي كنيد كه LED با سرعت متغير (از 500 ميلي‌ثانيه
- * تا 3 ثانيه) چشمك بزند. براي تغيير سرعت چشمك زدن، از ورودي سريال
- * استفاده كنيد تا زمان تأخير را وارد كنيد.
- *
- * سیم‌بندی:
- *   آند LED -> D9 ، کاتد -> مقاومت 220 اهم -> GND
- *
- * ورودی سریال: یک عدد بر حسب میلی‌ثانیه (نیم‌دوره چشمک).
- * مقادیر خارج از بازه ۵۰۰ تا ۳۰۰۰ به نزدیک‌ترین مرز محدود می‌شوند.
- */
 const uint8_t LED = 9;
 const unsigned long MIN_MS = 500, MAX_MS = 3000;
 
@@ -734,7 +591,7 @@ void setup() {
 }
 
 void loop() {
-  while (Serial.available()) {              // خواندن بدون توقف چشمک
+  while (Serial.available()) {              // read without stopping blinking
     char c = (char)Serial.read();
     if (c == '\n' || c == '\r') {
       if (rx.length()) {
@@ -771,28 +628,11 @@ void loop() {
 **مدار:** دکمه‌ها به D2، D4 و D7 و هر کدام بین پین و GND با INPUT_PULLUP؛ LED قرمز به D9، سبز به D10 و آبی به D11، هر کدام با مقاومت ۲۲۰ اهم.
 
 ```cpp
-/*
- * lab1_12.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: سه دكمه به آردوينو متصل كنيد و برنامه بنويسيد كه با فشردن
- * هر دكمه، يك LED مختلف روشن شود (براي مثال دكمه اول LED قرمز، دكمه دوم
- * LED سبز، دكمه سوم LED آبي را روشن كند).
- *
- * سیم‌بندی:
- *   دکمه ۱ (قرمز): D2 -> GND   (INPUT_PULLUP)
- *   دکمه ۲ (سبز) : D4 -> GND   (INPUT_PULLUP)
- *   دکمه ۳ (آبی) : D7 -> GND   (INPUT_PULLUP)
- *   LED قرمز: D9  -> مقاومت 220 اهم -> GND
- *   LED سبز : D10 -> مقاومت 220 اهم -> GND
- *   LED آبی : D11 -> مقاومت 220 اهم -> GND
- *
- * رفتار: هر دکمه LED خودش را روشن و دو LED دیگر را خاموش می‌کند
- * (انتخاب انحصاری). وضعیت در سریال چاپ می‌شود.
- */
 const uint8_t BTN[3] = {2, 4, 7};
 const uint8_t LED[3] = {9, 10, 11};
 const char *NAMES[3] = {"RED", "GREEN", "BLUE"};
 
-int active = -1;                 // -1 یعنی همه خاموش
+int active = -1;                 // -1 means all off
 bool lastBtn[3] = {false, false, false};
 
 void apply() {
@@ -821,8 +661,8 @@ void setup() {
 void loop() {
   for (uint8_t i = 0; i < 3; i++) {
     bool now = (digitalRead(BTN[i]) == LOW);
-    if (now && !lastBtn[i]) {          // لبه فشردن
-      active = (active == (int)i) ? -1 : (int)i;   // فشار دوباره = خاموش
+    if (now && !lastBtn[i]) {          // press edge
+      active = (active == (int)i) ? -1 : (int)i;   // press again = off
       apply();
       delay(25);                       // debounce
     }

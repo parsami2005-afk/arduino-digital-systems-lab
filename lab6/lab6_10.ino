@@ -1,9 +1,3 @@
-/*
- * lab6_10.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: عددی بگیر؛ زوج بود LED قرمز و فرد بود LED زرد روشن شود.
- *
- * سیم‌بندی: قرمز -> 9 ، زرد -> 10 (220 اهم به GND)
- */
 const uint8_t RED    = 9;
 const uint8_t YELLOW = 10;
 
@@ -38,7 +32,7 @@ void loop() {
     return;
   }
 
-  bool even = (v % 2 == 0);          // بررسی زوج بودن
+  bool even = (v % 2 == 0);          // check evenness
   digitalWrite(RED,    even ? HIGH : LOW);
   digitalWrite(YELLOW, even ? LOW  : HIGH);
 

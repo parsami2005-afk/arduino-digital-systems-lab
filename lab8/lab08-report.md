@@ -10,6 +10,9 @@
 | **عنوان آزمایش** | اعمال ولتاژهای آنالوگ و PWM در آردوینو |
 | **نام دانشجو** | پارسا میرزاآقا |
 | **شماره دانشجویی** | ۴۰۳۶۳۲۳۰۳۷ |
+| **نام دانشجو (۲)** | نورا هندی |
+| **شماره دانشجویی (۲)** | ۴۰۳۶۱۲۰۰۷۵ |
+| **تقسیم تمرین‌ها** | پارسا میرزاآقا تمرین‌های فرد و نورا هندی تمرین‌های زوج را انجام داده‌اند |
 | **نام استاد** | آقای سلیمانی |
 | **تاریخ** | ۲۱ آذر ۱۴۰۵ |
 
@@ -107,14 +110,6 @@
 **مدار:** LED قرمز از پین ۹ (PWM) با مقاومت ۲۲۰ اهم به GND.
 
 ```cpp
-/*
- * lab8_1.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: مداری طراحی کن که LED با شدت روشنایی متغیر روشن شود؛
- * شدت روشنایی از ورودی سریال گرفته شود.
- *
- * سیم‌بندی: LED قرمز -> پین 9 (PWM) با مقاومت 220 اهم -> GND
- * نکته: پین 9 روی Uno خروجی PWM دارد (timer1).
- */
 const uint8_t LED = 9;
 
 String readLine() {
@@ -142,7 +137,7 @@ void loop() {
   long b = line.toInt();
   if (b < 0 || b > 255) { Serial.println(F("Invalid brightness (0..255).")); return; }
 
-  analogWrite(LED, (int)b);            // PWM با مقدار واردشده
+  analogWrite(LED, (int)b);            // PWM with entered value
   Serial.print(F("Brightness applied: "));
   Serial.print(b);
   Serial.print(F("  (duty = "));
@@ -162,18 +157,11 @@ void loop() {
 **مدار:** LED قرمز از پین ۹ با مقاومت ۲۲۰ اهم به GND.
 
 ```cpp
-/*
- * lab8_2.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با دستور analogWrite، LED را برای مدت مشخص روشن و خاموش
- * کن؛ در هر بار چشمک زدن شدت روشنایی را تغییر بده.
- *
- * سیم‌بندی: LED قرمز -> پین 9 (PWM) با مقاومت 220 اهم -> GND
- */
 const uint8_t LED = 9;
 const unsigned long ON_MS  = 400;
 const unsigned long OFF_MS = 250;
 
-/* شدت روشنایی هر چشمک؛ از کم به زیاد */
+/* brightness of each blink; low to high */
 const uint8_t LEVELS[] = {30, 80, 140, 200, 255};
 const uint8_t N_LEVELS = sizeof(LEVELS) / sizeof(LEVELS[0]);
 
@@ -193,9 +181,9 @@ void loop() {
     Serial.print(F(" at brightness "));
     Serial.println(LEVELS[i]);
 
-    analogWrite(LED, LEVELS[i]);       // روشن با شدت این دور
+    analogWrite(LED, LEVELS[i]);       // on at this round's intensity
     delay(ON_MS);
-    analogWrite(LED, 0);               // خاموش (duty = 0)
+    analogWrite(LED, 0);               // off (duty = 0)
     delay(OFF_MS);
   }
   Serial.println(F("Sequence finished. Repeating..."));
@@ -214,13 +202,6 @@ void loop() {
 **مدار:** LED قرمز از پین ۹ با مقاومت ۲۲۰ اهم به GND.
 
 ```cpp
-/*
- * lab8_3.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: ولتاژ اورجینال را از سریال بگیر، آن را به مقدار قابل
- * نوشتن برای analogWrite تبدیل کن و LED را با آن روشن کن.
- *
- * سیم‌بندی: LED قرمز -> پین 9 (PWM) با مقاومت 220 اهم -> GND
- */
 const uint8_t LED = 9;
 
 String readLine() {
@@ -233,11 +214,11 @@ String readLine() {
   return s;
 }
 
-/* ولتاژ 0..5 را به مقدار PWM 0..255 تبدیل می‌کند */
+/* convert 0..5 V to a PWM value 0..255 */
 int voltsToPwm(double v) {
   if (v <= 0.0) return 0;
   if (v >= 5.0) return 255;
-  return (int)(v * 255.0 / 5.0 + 0.5);   // گرد کردن به نزدیک‌ترین عدد
+  return (int)(v * 255.0 / 5.0 + 0.5);   // round to nearest integer
 }
 
 void setup() {
@@ -253,7 +234,7 @@ void loop() {
   if (line.length() == 0) { Serial.println(F("Timeout.")); return; }
 
   double v = line.toFloat();
-  int pwm = voltsToPwm(v);            // تبدیل اصلی مسئله
+  int pwm = voltsToPwm(v);            // main conversion of the exercise
 
   analogWrite(LED, pwm);
   Serial.print(F("Voltage = "));  Serial.print(v, 2); Serial.print(F(" V"));
@@ -275,16 +256,9 @@ void loop() {
 **مدار:** LED قرمز از پین ۹ با مقاومت ۲۲۰ اهم به GND.
 
 ```cpp
-/*
- * lab8_4.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: پروژه‌ای که در آن LED شدت روشنایی خود را از کم به زیاد
- * و سپس از زیاد به کم تغییر دهد (تنفس نوری).
- *
- * سیم‌بندی: LED قرمز -> پین 9 (PWM) با مقاومت 220 اهم -> GND
- */
 const uint8_t LED = 9;
-const uint8_t STEP = 5;         // گام تغییر شدت
-const unsigned int DT = 25;     // میلی‌ثانیه بین گام‌ها
+const uint8_t STEP = 5;         // intensity step
+const unsigned int DT = 25;     // milliseconds between steps
 
 void setup() {
   pinMode(LED, OUTPUT);
@@ -294,12 +268,12 @@ void setup() {
 }
 
 void loop() {
-  /* از کم به زیاد */
+  /* low to high */
   for (int b = 0; b <= 255; b += STEP) {
     analogWrite(LED, b);
     delay(DT);
   }
-  /* از زیاد به کم */
+  /* high to low */
   for (int b = 255; b >= 0; b -= STEP) {
     analogWrite(LED, b);
     delay(DT);
@@ -319,15 +293,6 @@ void loop() {
 **مدار:** LED قرمز از پین ۹ با مقاومت ۲۲۰ اهم به GND.
 
 ```cpp
-/*
- * lab8_5.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: از کاربر شدت روشنایی LED را بپرس و LED را با آن روشن کن.
- *
- * برای سادگی ورودی به صورت درصد (0 تا 100) گرفته می‌شود و به بازه
- * PWM (0 تا 255) نگاشت می‌شود.
- *
- * سیم‌بندی: LED قرمز -> پین 9 (PWM) با مقاومت 220 اهم -> GND
- */
 const uint8_t LED = 9;
 
 String readLine() {
@@ -355,7 +320,7 @@ void loop() {
   long p = line.toInt();
   if (p < 0 || p > 100) { Serial.println(F("Invalid percent (0..100).")); return; }
 
-  int pwm = map((int)p, 0, 100, 0, 255);   // درصد -> PWM
+  int pwm = map((int)p, 0, 100, 0, 255);   // percent -> PWM
   analogWrite(LED, pwm);
 
   Serial.print(F("Requested "));
@@ -378,13 +343,6 @@ void loop() {
 **مدار:** LED قرمز از پین ۹ با مقاومت ۲۲۰ اهم به GND.
 
 ```cpp
-/*
- * lab8_6.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: ولتاژ اورجینال را از کاربر بگیر و آن را به LED اعمال کن
- * تا شدت روشنایی LED تغییر کند.
- *
- * سیم‌بندی: LED قرمز -> پین 9 (PWM) با مقاومت 220 اهم -> GND
- */
 const uint8_t LED = 9;
 
 String readLine() {
@@ -412,7 +370,7 @@ void loop() {
   double v = line.toFloat();
   if (v < 0.0 || v > 5.0) { Serial.println(F("Invalid voltage.")); return; }
 
-  /* ولتاژ متوسط خروجی PWM = duty × 5 V */
+  /* average PWM output voltage = duty x 5 V */
   int pwm = (int)(v / 5.0 * 255.0 + 0.5);
   analogWrite(LED, pwm);
 
@@ -435,13 +393,6 @@ void loop() {
 **مدار:** LED قرمز به پین ۹ و LED زرد به پین ۱۰ با مقاومت ۲۲۰ اهم.
 
 ```cpp
-/*
- * lab8_7.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: LED قرمز با شدت متغیر روشن شود؛ شدت LED قرمز و زرد را
- * از سریال بگیر و اعمال کن.
- *
- * سیم‌بندی: قرمز -> پین 9 (PWM) ، زرد -> پین 10 (PWM) ، هر کدام 220 اهم
- */
 const uint8_t RED    = 9;
 const uint8_t YELLOW = 10;
 
@@ -479,7 +430,7 @@ void loop() {
   int r = readBrightness(F("Red brightness (0-255):"));
   int y = readBrightness(F("Yellow brightness (0-255):"));
 
-  analogWrite(RED, r);                 // هر LED مقدار مستقل خودش
+  analogWrite(RED, r);                 // each LED has its own value
   analogWrite(YELLOW, y);
 
   Serial.print(F("RED = "));    Serial.print(r);
@@ -498,16 +449,6 @@ void loop() {
 **مدار:** LED قرمز از پین ۹ با مقاومت ۲۲۰ اهم به GND.
 
 ```cpp
-/*
- * lab8_8.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با analogWrite، LED را برای مدت مشخص با شدت‌های مختلف
- * روشن و خاموش کن.
- *
- * مدت هر پله از سریال گرفته می‌شود؛ چهار شدت 25%، 50%، 75% و 100%
- * پشت سر هم اعمال می‌شوند.
- *
- * سیم‌بندی: LED قرمز -> پین 9 (PWM) با مقاومت 220 اهم -> GND
- */
 const uint8_t LED = 9;
 const uint8_t LEVELS[] = {64, 128, 192, 255};
 
@@ -540,9 +481,9 @@ void loop() {
     Serial.print(F("level ")); Serial.print(i + 1);
     Serial.print(F("/4, PWM = ")); Serial.println(LEVELS[i]);
 
-    analogWrite(LED, LEVELS[i]);       // روشن با شدت مشخص
-    delay((unsigned long)dur);         // برای مدت مشخص
-    analogWrite(LED, 0);               // خاموش
+    analogWrite(LED, LEVELS[i]);       // on at specified intensity
+    delay((unsigned long)dur);         // for a specified duration
+    analogWrite(LED, 0);               // off
     delay(200);
   }
   Serial.println(F("All four levels completed."));
@@ -560,13 +501,6 @@ void loop() {
 **مدار:** LED قرمز از پین ۹ با مقاومت ۲۲۰ اهم به GND.
 
 ```cpp
-/*
- * lab8_9.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: برنامه‌ای که به ازای هر ولتاژ ورودی از کاربر، شدت
- * روشنایی LED تغییر کند.
- *
- * سیم‌بندی: LED قرمز -> پین 9 (PWM) با مقاومت 220 اهم -> GND
- */
 const uint8_t LED = 9;
 
 String readLine() {
@@ -595,7 +529,7 @@ void loop() {
   if (v < 0.0 || v > 5.0) { Serial.println(F("Invalid voltage.")); return; }
 
   int pwm = (int)(v / 5.0 * 255.0 + 0.5);
-  analogWrite(LED, pwm);               // اعمال فوری ولتاژ جدید
+  analogWrite(LED, pwm);               // apply new voltage immediately
 
   Serial.print(F("V = "));  Serial.print(v, 2);
   Serial.print(F("  PWM = ")); Serial.print(pwm);
@@ -615,13 +549,6 @@ void loop() {
 **مدار:** LED قرمز از پین ۹ با مقاومت ۲۲۰ اهم به GND.
 
 ```cpp
-/*
- * lab8_10.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: در یک پروژه، مقدار ولتاژ ورودی را از کاربر بگیر و آن را
- * به مقدار مناسب برای analogWrite تبدیل کن.
- *
- * سیم‌بندی: LED قرمز -> پین 9 (PWM) با مقاومت 220 اهم -> GND
- */
 const uint8_t LED = 9;
 
 String readLine() {
@@ -634,7 +561,7 @@ String readLine() {
   return s;
 }
 
-/* تبدیل خطی ولتاژ مرجع 5V به بازه 8 بیتی */
+/* linearly convert the 5V reference voltage to the 8-bit range */
 uint8_t voltageToDuty(double volts) {
   const double VREF = 5.0;
   if (volts <= 0.0)    return 0;
@@ -679,15 +606,8 @@ void loop() {
 **مدار:** LED قرمز از پین ۹ با مقاومت ۲۲۰ اهم به GND.
 
 ```cpp
-/*
- * lab8_11.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: برنامه‌ای که شدت روشنایی LED را از 0 تا 255 تغییر دهد و
- * وضعیت آن را در سریال نمایش دهد.
- *
- * سیم‌بندی: LED قرمز -> پین 9 (PWM) با مقاومت 220 اهم -> GND
- */
 const uint8_t LED = 9;
-const uint8_t STEP = 15;        // گام نمایش/تغییر
+const uint8_t STEP = 15;        // display/change step
 
 void setup() {
   pinMode(LED, OUTPUT);
@@ -726,15 +646,8 @@ void loop() {
 **مدار:** LED قرمز از پین ۹ با مقاومت ۲۲۰ اهم به GND.
 
 ```cpp
-/*
- * lab8_12.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با analogWrite، LED را برای مدت مشخص با شدت متغیر روشن
- * کن و پس از آن وضعیت آن را تغییر بده.
- *
- * سیم‌بندی: LED قرمز -> پین 9 (PWM) با مقاومت 220 اهم -> GND
- */
 const uint8_t LED = 9;
-const uint8_t LEVELS[] = {85, 170, 255};   // 33% ، 66% ، 100%
+const uint8_t LEVELS[] = {85, 170, 255};   // 33%, 66%, 100%
 
 String readLine() {
   unsigned long t0 = millis();
@@ -767,12 +680,12 @@ void loop() {
     Serial.print(F(" for ")); Serial.print(dur); Serial.println(F(" ms"));
     delay((unsigned long)dur);
 
-    analogWrite(LED, 0);               // تغییر وضعیت: خاموش
+    analogWrite(LED, 0);               // state change: off
     Serial.println(F("state changed: OFF"));
     delay(300);
   }
 
-  analogWrite(LED, 60);                // وضعیت پایانی: نور کم
+  analogWrite(LED, 60);                // final state: low light
   Serial.println(F("final state: dim (PWM 60)"));
   delay(1500);
 }

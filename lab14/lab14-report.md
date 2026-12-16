@@ -10,6 +10,9 @@
 | **عنوان آزمایش** | استفاده از دستور if در برنامه‌نویسی آردوینو |
 | **نام دانشجو** | پارسا میرزاآقا |
 | **شماره دانشجویی** | ۴۰۳۶۳۲۳۰۳۷ |
+| **نام دانشجو (۲)** | نورا هندی |
+| **شماره دانشجویی (۲)** | ۴۰۳۶۱۲۰۰۷۵ |
+| **تقسیم تمرین‌ها** | پارسا میرزاآقا تمرین‌های فرد و نورا هندی تمرین‌های زوج را انجام داده‌اند |
 | **نام استاد** | آقای سلیمانی |
 | **تاریخ** | ۳۰ آذر ۱۴۰۵ |
 
@@ -111,13 +114,6 @@
 **مدار:** فقط ارتباط سریال.
 
 ```cpp
-/*
- * lab14_1.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: برنامه‌ای بنویس که یک عدد از کاربر بگیرد و بررسی کند
- * زوج است یا فرد.
- *
- * فقط ارتباط سریال لازم است.
- */
 void setup() {
   Serial.begin(9600);
   Serial.println(F("lab14_1: even / odd checker"));
@@ -164,15 +160,6 @@ void loop() {
 **مدار:** TMP36: پایهٔ ۱ به ۵ ولت، پایهٔ ۲ به A2 و پایهٔ ۳ به GND؛ LED قرمز از پین ۹ با مقاومت ۲۲۰ اهم.
 
 ```cpp
-/*
- * lab14_2.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: اگر مقدار سنسور دما بیشتر از 30 درجه بود، یک LED
- * روشن شود.
- *
- * سنسور: TMP36 روی A2 ؛ T = (V − 0.5) × 100
- * سیم‌بندی: TMP36: 5V / A2 / GND
- *           LED قرمز -> پین 9 با 220 اهم -> GND
- */
 const uint8_t SENSOR = A2;
 const uint8_t LED = 9;
 const double LIMIT = 30.0;
@@ -187,9 +174,9 @@ void setup() {
 void loop() {
   int raw = analogRead(SENSOR);
   double v = raw * 5.0 / 1023.0;
-  double t = (v - 0.5) * 100.0;         // تبدیل TMP36
+  double t = (v - 0.5) * 100.0;         // TMP36 conversion
 
-  bool hot = (t > LIMIT);                // شرط مسئله
+  bool hot = (t > LIMIT);                // condition
   digitalWrite(LED, hot ? HIGH : LOW);
 
   Serial.print(F("T = ")); Serial.print(t, 1);
@@ -209,14 +196,6 @@ void loop() {
 **مدار:** LDR بین ۵ ولت و A1 و مقاومت ۱۰ کیلواهم بین A1 و GND؛ LED قرمز اختیاری از پین ۹.
 
 ```cpp
-/*
- * lab14_3.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: اگر مقدار سنسور نور کمتر از 400 بود، یک پیام هشدار
- * نمایش بده.
- *
- * سیم‌بندی: LDR بین 5V و A1 ؛ مقاومت 10k بین A1 و GND
- *           LED قرمز (اختیاری برای هشدار بصری) -> پین 9 با 220 اهم
- */
 const uint8_t LDR = A1;
 const uint8_t LED = 9;
 const int THRESHOLD = 400;
@@ -230,7 +209,7 @@ void setup() {
 void loop() {
   int light = analogRead(LDR);
 
-  if (light < THRESHOLD) {               // شرط هشدار
+  if (light < THRESHOLD) {               // warning condition
     digitalWrite(LED, HIGH);
     Serial.print(F("WARNING: low light! ADC = "));
     Serial.println(light);
@@ -254,14 +233,6 @@ void loop() {
 **مدار:** کلید بین پین ۲ و GND با INPUT_PULLUP؛ RGB: قرمز به ۳، سبز به ۵ و آبی به ۶ با مقاومت ۲۲۰ اهم.
 
 ```cpp
-/*
- * lab14_4.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با یک کلید فشاری رنگ LED RGB را بین قرمز و آبی تغییر
- * بده.
- *
- * سیم‌بندی: کلید بین D2 و GND (INPUT_PULLUP)
- *           R->3 ، G->5 ، B->6 (هر کدام 220 اهم) ، کاتد -> GND
- */
 const uint8_t BUTTON = 2;
 const uint8_t R = 3, G = 5, B = 6;
 
@@ -282,7 +253,7 @@ void loop() {
   static bool last = false;
   bool now = (digitalRead(BUTTON) == LOW);
 
-  if (now && !last) {                    // فقط لبه فشرده شدن
+  if (now && !last) {                    // press edge only
     isRed = !isRed;
     if (isRed) { showRed();  Serial.println(F("color = RED")); }
     else       { showBlue(); Serial.println(F("color = BLUE")); }
@@ -303,14 +274,6 @@ void loop() {
 **مدار:** فقط ارتباط سریال.
 
 ```cpp
-/*
- * lab14_5.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: اگر کاربر نام "علي" را وارد کرد پیام "سلام علي" و در
- * غیر این صورت پیام "نام شما ثبت شد" نمایش داده شود.
- *
- * نکته UTF-8: نام ممکن است با «ي» عربی یا «ی» فارسی نوشته شود؛
- * برنامه هر دو شکل را می‌پذیرد. فاصله‌ها و نیم‌فاصله نیز حذف می‌شوند.
- */
 void setup() {
   Serial.begin(9600);
   Serial.println(F("lab14_5: name check"));
@@ -326,10 +289,10 @@ String readLine() {
   return s;
 }
 
-/* حذف فاصله، نیم‌فاصله (ZWNJ) و کاراکترهای کنترلی از رشته */
+/* remove spaces, ZWNJ and control characters from the string */
 String normalizeName(const String &in) {
   String out;
-  const char zwnj[] = "\xE2\x80\x8C";     // U+200C نیم‌فاصله
+  const char zwnj[] = "\xE2\x80\x8C";     // U+200C ZWNJ
   for (unsigned int i = 0; i < in.length(); i++) {
     char c = in[i];
     if (c == ' ' || c == '\t' || c == '\r' || c == '\n') continue;
@@ -346,12 +309,12 @@ void loop() {
 
   String n = normalizeName(name);
 
-  /* «علي» با ي عربی (U+064A) و «علی» با ی فارسی (U+06CC) */
+  /* "Ali" with Arabic yeh (U+064A) vs Persian yeh (U+06CC) */
   bool isAli = (n == "\xD8\xB9\xD9\x84\xD9\x8A") ||
                (n == "\xD8\xB9\xD9\x84\xDB\x8C");
 
   if (isAli) {
-    Serial.println(F("سلام علي"));        // پاسخ مخصوص نام علي
+    Serial.println(F("سلام علي"));        // special reply for name "Ali" (Arabic yeh)
   } else {
     Serial.println(F("نام شما ثبت شد"));
   }
@@ -369,16 +332,6 @@ void loop() {
 **مدار:** LED از پین ۹ با مقاومت ۲۲۰ اهم.
 
 ```cpp
-/*
- * lab14_6.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: اگر مقدار یک متغیر بیشتر از 50 باشد LED روشن و اگر
- * کمتر از 20 باشد LED خاموش شود.
- *
- * مقدار متغیر از سریال گرفته می‌شود؛ بین ۲۰ و ۵۰ وضعیت قبلی حفظ
- * می‌شود (هیسترزیس).
- *
- * سیم‌بندی: LED -> پین 9 با 220 اهم -> GND
- */
 const uint8_t LED = 9;
 
 String readLine() {
@@ -429,13 +382,6 @@ void loop() {
 **مدار:** LED از پین ۹ با مقاومت ۲۲۰ اهم.
 
 ```cpp
-/*
- * lab14_7.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: اگر ورودی سریال برابر "1" بود LED روشن و اگر برابر
- * "0" بود خاموش شود.
- *
- * سیم‌بندی: LED -> پین 9 با 220 اهم -> GND
- */
 const uint8_t LED = 9;
 
 String readLine() {
@@ -483,14 +429,6 @@ void loop() {
 **مدار:** کلید بین پین ۲ و GND با INPUT_PULLUP؛ LED از پین ۹ با مقاومت ۲۲۰ اهم.
 
 ```cpp
-/*
- * lab14_8.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: اگر دکمه‌ای فشرده شد LED روشن شود و اگر دکمه بیش از
- * 3 ثانیه نگه داشته شد LED خاموش شود.
- *
- * سیم‌بندی: کلید بین D2 و GND (INPUT_PULLUP)
- *           LED -> پین 9 با 220 اهم -> GND
- */
 const uint8_t BUTTON = 2;
 const uint8_t LED = 9;
 const unsigned long HOLD_MS = 3000UL;
@@ -504,18 +442,18 @@ void setup() {
 }
 
 void loop() {
-  /* انتظار برای فشرده شدن */
+  /* wait for press */
   while (digitalRead(BUTTON) == HIGH) {
   }
   delay(20);                                  // debounce
 
-  digitalWrite(LED, HIGH);                    // روشن با فشار
+  digitalWrite(LED, HIGH);                    // on when pressed
   Serial.println(F("Pressed -> LED ON"));
 
   unsigned long pressStart = millis();
   bool turnedOff = false;
 
-  /* هنگام نگه داشتن، مدت فشار را می‌سنجیم */
+  /* while held, measure how long it is pressed */
   while (digitalRead(BUTTON) == LOW) {
     if (!turnedOff && millis() - pressStart >= HOLD_MS) {
       digitalWrite(LED, LOW);
@@ -527,7 +465,7 @@ void loop() {
   if (!turnedOff) {
     Serial.println(F("Released before 3 s -> LED stays ON"));
   }
-  delay(200);                                 // جلوگیری از تشخیص تکراری
+  delay(200);                                 // prevent repeated detection
 }
 ```
 
@@ -542,26 +480,10 @@ void loop() {
 **مدار:** سنسور رطوبت: VCC به ۵ ولت، GND به GND و خروجی آنالوگ به A3؛ رله فعال-پایین با ورودی به پین ۷؛ پمپ از طریق کنتاکت رله و منبع جداگانه.
 
 ```cpp
-/*
- * lab14_9.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: اگر مقدار سنسور رطوبت کمتر از 30٪ بود، یک موتور آب
- * روشن شود.
- *
- * سنسور رطوبت خاک (خازنی یا مقاومتی) -> A3
- * پمپ آب از طریق رله یا ترانزیستور به D7 وصل می‌شود.
- *
- * سیم‌بندی:
- *   سنسور رطوبت: VCC->5V ، GND->GND ، AO->A3
- *   رله: IN->D7 ، VCC->5V ، GND->GND
- *   پمپ: از طریق کنتاکت رله و منبع جداگانه
- *
- * کالیبراسیون: مقدار خام خاک خشک حدود 700 و خاک خیس حدود 300 است؛
- * درصد رطوبت = map(raw, 700, 300, 0, 100) با محدودسازی 0..100.
- */
 const uint8_t SENSOR = A3;
 const uint8_t PUMP = 7;
 const bool PUMP_ACTIVE_LOW = true;
-const int DRY_RAW = 700;      // باید برای سنسور خودتان کالیبره شود
+const int DRY_RAW = 700;      // must be calibrated for your sensor
 const int WET_RAW = 300;
 
 void pumpWrite(bool on) {
@@ -587,11 +509,11 @@ void setup() {
 void loop() {
   int pct = moisturePercent();
 
-  if (pct < 30) {                        // شرط روشن شدن پمپ
+  if (pct < 30) {                        // pump-on condition
     pumpWrite(true);
     Serial.print(F("moisture ")); Serial.print(pct);
     Serial.println(F("% < 30% -> PUMP ON"));
-  } else if (pct > 40) {                 // هیسترزیس برای جلوگیری از قطع/وصل مکرر
+  } else if (pct > 40) {                 // hysteresis prevents rapid on/off switching
     pumpWrite(false);
     Serial.print(F("moisture ")); Serial.print(pct);
     Serial.println(F("% -> PUMP OFF"));
@@ -615,13 +537,6 @@ void loop() {
 **مدار:** فقط ارتباط سریال.
 
 ```cpp
-/*
- * lab14_10.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: اگر کاربر دمای زیر 15 درجه وارد کند پیغام "هوا سرد است"
- * و اگر دما بالای 30 باشد پیغام "هوا گرم است" نمایش داده شود.
- *
- * فقط ارتباط سریال لازم است. متن فارسی UTF-8 است.
- */
 String readLine() {
   unsigned long t0 = millis();
   while (!Serial.available()) {
@@ -665,12 +580,6 @@ void loop() {
 **مدار:** فقط ارتباط سریال.
 
 ```cpp
-/*
- * lab14_11.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: یک مقدار از کاربر بگیر و بررسی کن آیا مضرب 3 است یا نه.
- *
- * فقط ارتباط سریال لازم است.
- */
 String readLine() {
   unsigned long t0 = millis();
   while (!Serial.available()) {
@@ -698,7 +607,7 @@ void loop() {
     return;
   }
 
-  if (v % 3 == 0) {                       // بررسی بخش‌پذیری بر 3
+  if (v % 3 == 0) {                       // check divisibility by 3
     Serial.print(v); Serial.println(F(" is a multiple of 3"));
   } else {
     Serial.print(v); Serial.print(F(" is NOT a multiple of 3 (remainder "));
@@ -718,14 +627,6 @@ void loop() {
 **مدار:** کلید بین پین ۲ و GND با INPUT_PULLUP؛ LED از پین ۹ با مقاومت ۲۲۰ اهم.
 
 ```cpp
-/*
- * lab14_12.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: اگر یک کلید دو بار پشت سر هم فشرده شد، یک LED روشن شود.
- *
- * پیاده‌سازی: فاصله بین دو فشار باید کمتر از 600 میلی‌ثانیه باشد.
- * سیم‌بندی: کلید بین D2 و GND (INPUT_PULLUP)
- *           LED -> پین 9 با 220 اهم -> GND
- */
 const uint8_t BUTTON = 2;
 const uint8_t LED = 9;
 const unsigned long WINDOW_MS = 600;
@@ -745,15 +646,15 @@ void setup() {
 void loop() {
   bool now = (digitalRead(BUTTON) == LOW);
 
-  if (now && !lastState) {                    // لبه فشرده شدن
+  if (now && !lastState) {                    // press edge
     unsigned long t = millis();
 
     if (waitingSecond && (t - lastPress <= WINDOW_MS)) {
-      digitalWrite(LED, HIGH);                // دو فشار پشت سر هم
+      digitalWrite(LED, HIGH);                // two presses in a row
       Serial.println(F("double press -> LED ON"));
       waitingSecond = false;
     } else {
-      waitingSecond = true;                   // اولین فشار
+      waitingSecond = true;                   // first press
       Serial.println(F("first press..."));
     }
     lastPress = t;
@@ -761,13 +662,13 @@ void loop() {
   }
   lastState = now;
 
-  /* اگر پنجره گذشت، انتظار دومین فشار منقضی می‌شود */
+  /* if the window passed, the wait for the second press expires */
   if (waitingSecond && (millis() - lastPress > WINDOW_MS)) {
     waitingSecond = false;
     Serial.println(F("window expired (single press)"));
   }
 
-  /* روشن ماندن LED تا فشار بعدی؛ برای خاموش کردن، یک بار ریست کنید */
+  /* LED stays on until the next press; reset once to switch it off */
 }
 ```
 

@@ -1,11 +1,3 @@
-/*
- * lab14_4.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با یک کلید فشاری رنگ LED RGB را بین قرمز و آبی تغییر
- * بده.
- *
- * سیم‌بندی: کلید بین D2 و GND (INPUT_PULLUP)
- *           R->3 ، G->5 ، B->6 (هر کدام 220 اهم) ، کاتد -> GND
- */
 const uint8_t BUTTON = 2;
 const uint8_t R = 3, G = 5, B = 6;
 
@@ -26,7 +18,7 @@ void loop() {
   static bool last = false;
   bool now = (digitalRead(BUTTON) == LOW);
 
-  if (now && !last) {                    // فقط لبه فشرده شدن
+  if (now && !last) {                    // press edge only
     isRed = !isRed;
     if (isRed) { showRed();  Serial.println(F("color = RED")); }
     else       { showBlue(); Serial.println(F("color = BLUE")); }

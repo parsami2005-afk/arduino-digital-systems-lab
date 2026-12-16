@@ -10,6 +10,9 @@
 | **عنوان آزمایش** | کنترل LED با پتانسیومتر و آردوینو |
 | **نام دانشجو** | پارسا میرزاآقا |
 | **شماره دانشجویی** | ۴۰۳۶۳۲۳۰۳۷ |
+| **نام دانشجو (۲)** | نورا هندی |
+| **شماره دانشجویی (۲)** | ۴۰۳۶۱۲۰۰۷۵ |
+| **تقسیم تمرین‌ها** | پارسا میرزاآقا تمرین‌های فرد و نورا هندی تمرین‌های زوج را انجام داده‌اند |
 | **نام استاد** | آقای سلیمانی |
 | **تاریخ** | ۲۶ آذر ۱۴۰۵ |
 
@@ -112,14 +115,6 @@
 **مدار:** پتانسیومتر به A0؛ LED قرمز از پین ۹ با مقاومت ۲۲۰ اهم.
 
 ```cpp
-/*
- * lab11_1.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با پتانسیومتر مقدار روشنایی LED را تنظیم کن و مقدار آن
- * را در سریال نمایش بده.
- *
- * سیم‌بندی: پتانسیومتر: 5V / GND / وسط -> A0
- *           LED قرمز -> پین 9 (PWM) با مقاومت 220 اهم -> GND
- */
 const uint8_t POT = A0;
 const uint8_t LED = 9;
 
@@ -155,17 +150,6 @@ void loop() {
 **مدار:** پتانسیومتر به A0؛ LED قرمز به پین ۹ و زرد به پین ۱۰ با مقاومت ۲۲۰ اهم.
 
 ```cpp
-/*
- * lab11_2.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با یک پتانسیومتر و دو LED، یکی را روشن و دیگری را
- * کم‌نور کن.
- *
- * روش: شدت دو LED مکمل یکدیگرند؛ قرمز = مقدار پتانسیومتر و
- * زرد = 255 − همان مقدار. با چرخاندن پتانسیومتر تعادل عوض می‌شود.
- *
- * سیم‌بندی: پتانسیومتر: 5V / GND / وسط -> A0
- *           LED قرمز -> 9 ، LED زرد -> 10 ، هر کدام 220 اهم -> GND
- */
 const uint8_t POT = A0;
 const uint8_t RED = 9;
 const uint8_t YELLOW = 10;
@@ -183,8 +167,8 @@ void loop() {
   int raw = analogRead(POT);
   int a = map(raw, 0, 1023, 0, 255);
 
-  analogWrite(RED, a);              // یکی روشن‌تر
-  analogWrite(YELLOW, 255 - a);     // دیگری کم‌نورتر
+  analogWrite(RED, a);              // one brighter
+  analogWrite(YELLOW, 255 - a);     // the other dimmer
 
   Serial.print(F("RED=")); Serial.print(a);
   Serial.print(F("  YELLOW=")); Serial.println(255 - a);
@@ -203,14 +187,6 @@ void loop() {
 **مدار:** پتانسیومتر به A0؛ LED از پین ۹ با مقاومت ۲۲۰ اهم. ⚠️ جزوه در نمونهٔ 11_03 پین ۱۳ را آورده، اما کد از پین ۹ استفاده می‌کند؛ سیم‌بندی کد ملاک است.
 
 ```cpp
-/*
- * lab11_3.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: اگر مقدار پتانسیومتر از 512 بیشتر شد LED روشن شود،
- * در غیر این صورت خاموش بماند.
- *
- * سیم‌بندی: پتانسیومتر: 5V / GND / وسط -> A0
- *           LED -> پین 9 با مقاومت 220 اهم -> GND
- */
 const uint8_t POT = A0;
 const uint8_t LED = 9;
 const int THRESHOLD = 512;
@@ -224,7 +200,7 @@ void setup() {
 
 void loop() {
   int raw = analogRead(POT);
-  bool on = (raw > THRESHOLD);       // شرط دقیق مسئله
+  bool on = (raw > THRESHOLD);       // exact condition of the exercise
   digitalWrite(LED, on ? HIGH : LOW);
 
   Serial.print(F("ADC=")); Serial.print(raw);
@@ -244,16 +220,6 @@ void loop() {
 **مدار:** LCD چهار بیتی با RS به ۱۲، E به ۱۱ و D4 تا D7 به ۵، ۴، ۳ و ۲؛ پتانسیومتر اندازه‌گیری به A0.
 
 ```cpp
-/*
- * lab11_4.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: مقدار خوانده‌شده از پتانسیومتر را روی LCD 2x16 نمایش بده.
- *
- * سیم‌بندی LCD 4 بیتی:
- *   VSS->GND  VDD->5V  VO->وسط پتانسیومتر 10k
- *   RS->12  RW->GND  E->11  D4->5  D5->4  D6->3  D7->2
- *   A->5V با 220 اهم   K->GND
- * پتانسیومتر اندازه‌گیری: وسط -> A0
- */
 #include <LiquidCrystal.h>
 
 LiquidCrystal lcd(12, 11, 5, 4, 3, 2);
@@ -299,13 +265,6 @@ void loop() {
 **مدار:** پتانسیومتر به A0.
 
 ```cpp
-/*
- * lab11_5.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: اگر مقدار پتانسیومتر از 3 ولت بیشتر شد، پیام
- * "ولتاژ بالاست" را در Serial Monitor نمایش بده.
- *
- * سیم‌بندی: پتانسیومتر: 5V / GND / وسط -> A0
- */
 const uint8_t POT = A0;
 const double LIMIT = 3.0;
 
@@ -321,7 +280,7 @@ void loop() {
   Serial.print(F("V = ")); Serial.print(v, 2); Serial.print(F(" V  "));
 
   if (v > LIMIT) {
-    Serial.println(F("ولتاژ بالاست"));     // پیام فارسی (UTF-8)
+    Serial.println(F("ولتاژ بالاست"));     // Persian message (UTF-8)
   } else {
     Serial.println(F("voltage OK"));
   }
@@ -340,15 +299,6 @@ void loop() {
 **مدار:** بیزر پیزو پسیو: پایهٔ مثبت به پین ۴ با مقاومت ۱۰۰ اهم و پایهٔ منفی به GND؛ پتانسیومتر به A0.
 
 ```cpp
-/*
- * lab11_6.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: یک بیزر را به آردوینو وصل کن و فرکانس آن را با
- * پتانسیومتر تنظیم کن.
- *
- * سیم‌بندی: بیزر پیزو پسیو: پایه مثبت -> D4 (با 100 اهم سری)
- *           پایه منفی -> GND
- *           پتانسیومتر: 5V / GND / وسط -> A0
- */
 const uint8_t POT = A0;
 const uint8_t BUZZER = 4;
 
@@ -360,9 +310,9 @@ void setup() {
 
 void loop() {
   int raw = analogRead(POT);
-  int freq = map(raw, 0, 1023, 100, 2500);   // نگاشت به بازه شنیداری
+  int freq = map(raw, 0, 1023, 100, 2500);   // map to audible range
 
-  tone(BUZZER, freq);                        // تولید موج با فرکانس مشخص
+  tone(BUZZER, freq);                        // generate wave at given frequency
 
   Serial.print(F("freq = ")); Serial.print(freq);
   Serial.println(F(" Hz"));
@@ -381,15 +331,6 @@ void loop() {
 **مدار:** پتانسیومتر به A0؛ پین ۶ با مقاومت ۱ کیلواهم به بیس 2N2222، امیتر به GND، کلکتور به منفی موتور، مثبت موتور به منبع جداگانه و دیود موازی.
 
 ```cpp
-/*
- * lab11_7.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: از پتانسیومتر برای تنظیم سرعت موتور DC استفاده کن.
- *
- * مدار درایور (مثل lab10_7):
- *   D6 --1k-- بیس 2N2222 ؛ E->GND ؛ C->منفی موتور
- *   مثبت موتور -> 5V (یا منبع خارجی) ؛ دیود 1N4007 معکوس موازی موتور
- * پتانسیومتر: 5V / GND / وسط -> A0
- */
 const uint8_t POT = A0;
 const uint8_t MOTOR = 6;
 
@@ -425,20 +366,6 @@ void loop() {
 **مدار:** LED RGB کاتد مشترک: قرمز به پین ۳، سبز به پین ۵ و آبی به پین ۶، هر کدام با مقاومت ۲۲۰ اهم؛ کاتد به GND. پتانسیومتر به A0.
 
 ```cpp
-/*
- * lab11_8.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با چرخاندن پتانسیومتر، رنگ یک LED RGB تغییر کند.
- *
- * روش: پتانسیومتر زاویه رنگ (Hue) را از 0 تا 360 درجه انتخاب می‌کند
- * و تبدیل HSV->RGB سه مقدار PWM تولید می‌کند.
- *
- * سیم‌بندی: LED RGB کاتد مشترک:
- *   R -> پین 3 با 220 اهم
- *   G -> پین 5 با 220 اهم
- *   B -> پین 6 با 220 اهم
- *   کاتد مشترک -> GND
- * پتانسیومتر: 5V / GND / وسط -> A0
- */
 const uint8_t POT = A0;
 const uint8_t R = 3, G = 5, B = 6;
 
@@ -470,10 +397,10 @@ void setup() {
 
 void loop() {
   int raw = analogRead(POT);
-  float hue = map(raw, 0, 1023, 0, 359);   // 0..359 درجه
+  float hue = map(raw, 0, 1023, 0, 359);   // 0..359 degrees
 
   uint8_t r, g, b;
-  hsvToRgb(hue, 1.0, 1.0, r, g, b);        // اشباع و روشنایی کامل
+  hsvToRgb(hue, 1.0, 1.0, r, g, b);        // full saturation and brightness
   analogWrite(R, r);
   analogWrite(G, g);
   analogWrite(B, b);
@@ -497,19 +424,6 @@ void loop() {
 **مدار:** سیگنال سروو SG90 به پین ۱۲، تغذیهٔ سروو از ۵ ولت با منبع مناسب و GND مشترک؛ پتانسیومتر به A0.
 
 ```cpp
-/*
- * lab11_9.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با پتانسیومتر زاویه یک سروو موتور را تنظیم کن.
- *
- * سیم‌بندی سروو (SG90):
- *   سیم نارنجی (Signal) -> D12
- *   سیم قرمز (VCC)      -> 5V (برای سروو بهتر است منبع جدا 5V/1A)
- *   سیم قهوه‌ای (GND)   -> GND مشترک
- * پتانسیومتر: 5V / GND / وسط -> A0
- *
- * توجه: کتابخانه Servo از Timer1 استفاده می‌کند؛ در این برنامه PWM
- * پین‌های 9 و 10 استفاده نمی‌شود تا تداخلی پیش نیاید.
- */
 #include <Servo.h>
 
 Servo myservo;
@@ -546,14 +460,6 @@ void loop() {
 **مدار:** پتانسیومتر به A0؛ LED از پین ۹ با مقاومت ۲۲۰ اهم.
 
 ```cpp
-/*
- * lab11_10.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: LED چشمک‌زن طراحی کن که سرعت چشمک زدن آن با پتانسیومتر
- * تغییر کند.
- *
- * سیم‌بندی: پتانسیومتر: 5V / GND / وسط -> A0
- *           LED -> پین 9 با مقاومت 220 اهم -> GND
- */
 const uint8_t POT = A0;
 const uint8_t LED = 9;
 
@@ -570,9 +476,9 @@ void setup() {
 
 void loop() {
   int raw = analogRead(POT);
-  interval = map(raw, 0, 1023, 100, 2000);   // نیم‌دوره چشمک
+  interval = map(raw, 0, 1023, 100, 2000);   // blink half-period
 
-  if (millis() - lastToggle >= interval) {   // زمان‌بندی بدون delay
+  if (millis() - lastToggle >= interval) {   // timing without delay()
     lastToggle = millis();
     ledState = !ledState;
     digitalWrite(LED, ledState ? HIGH : LOW);
@@ -594,13 +500,6 @@ void loop() {
 **مدار:** پتانسیومتر به A0؛ LED از پین ۹ با مقاومت ۲۲۰ اهم.
 
 ```cpp
-/*
- * lab11_11.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: اگر مقدار پتانسیومتر بین 2 تا 4 ولت بود، LED چشمک بزند.
- *
- * سیم‌بندی: پتانسیومتر: 5V / GND / وسط -> A0
- *           LED -> پین 9 با مقاومت 220 اهم -> GND
- */
 const uint8_t POT = A0;
 const uint8_t LED = 9;
 const double VMIN = 2.0, VMAX = 4.0;
@@ -621,13 +520,13 @@ void loop() {
   bool inside = (v >= VMIN && v <= VMAX);
 
   if (inside) {
-    if (millis() - lastToggle >= 400) {      // چشمک 400 میلی‌ثانیه‌ای
+    if (millis() - lastToggle >= 400) {      // 400 ms blink
       lastToggle = millis();
       state = !state;
       digitalWrite(LED, state ? HIGH : LOW);
     }
   } else {
-    digitalWrite(LED, LOW);                  // خارج پنجره: خاموش
+    digitalWrite(LED, LOW);                  // outside window: off
     state = false;
   }
 
@@ -648,25 +547,9 @@ void loop() {
 **مدار:** پتانسیومتر به A0؛ ماژول رله فعال-پایین با ورودی به پین ۷؛ کنتاکت NO رله سری با لامپ و منبع لامپ.
 
 ```cpp
-/*
- * lab11_12.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: از پتانسیومتر برای تنظیم نور یک لامپ با استفاده از رله
- * استفاده کن.
- *
- * محدودیت مهم: رله فقط روشن/خاموش می‌کند و دیمر واقعی نیست. برای
- * «تنظیم نور» از کنترل تناسبی زمانی (PWM آهسته) استفاده می‌شود:
- * در هر پنجره 1 ثانیه‌ای، رله به نسبت مقدار پتانسیومتر روشن می‌ماند.
- *
- * سیم‌بندی: پتانسیومتر: 5V / GND / وسط -> A0
- *           ماژول رله: IN -> D7 ، VCC -> 5V ، GND -> GND
- *           کنتاکت NO رله سری با لامپ و منبع لامپ قرار می‌گیرد.
- *
- * هشدار ایمنی: اگر لامپ با برق شهر کار می‌کند، کار با آن بسیار خطرناک
- * است و باید فقط زیر نظر مربی و با عایق‌بندی مناسب انجام شود.
- */
 const uint8_t POT = A0;
 const uint8_t RELAY = 7;
-const bool RELAY_ACTIVE_LOW = true;   // ماژول‌های رله رایج فعال-پایین‌اند
+const bool RELAY_ACTIVE_LOW = true;   // common relay modules are active-low
 const unsigned long WINDOW_MS = 1000;
 
 void relayWrite(bool on) {
@@ -689,10 +572,10 @@ void loop() {
   unsigned long t0 = millis();
   if (onMs > 0) {
     relayWrite(true);
-    while (millis() - t0 < onMs) { }        // روشن در ابتدای پنجره
+    while (millis() - t0 < onMs) { }        // on at start of window
     relayWrite(false);
   }
-  while (millis() - t0 < WINDOW_MS) { }     // بقیه پنجره خاموش
+  while (millis() - t0 < WINDOW_MS) { }     // rest of window: off
 
   Serial.print(F("pot=")); Serial.print(raw);
   Serial.print(F("  duty=")); Serial.print(onMs);

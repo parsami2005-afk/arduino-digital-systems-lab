@@ -1,12 +1,3 @@
-/*
- * lab11_6.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: یک بیزر را به آردوینو وصل کن و فرکانس آن را با
- * پتانسیومتر تنظیم کن.
- *
- * سیم‌بندی: بیزر پیزو پسیو: پایه مثبت -> D4 (با 100 اهم سری)
- *           پایه منفی -> GND
- *           پتانسیومتر: 5V / GND / وسط -> A0
- */
 const uint8_t POT = A0;
 const uint8_t BUZZER = 4;
 
@@ -18,9 +9,9 @@ void setup() {
 
 void loop() {
   int raw = analogRead(POT);
-  int freq = map(raw, 0, 1023, 100, 2500);   // نگاشت به بازه شنیداری
+  int freq = map(raw, 0, 1023, 100, 2500);   // map to audible range
 
-  tone(BUZZER, freq);                        // تولید موج با فرکانس مشخص
+  tone(BUZZER, freq);                        // generate wave at given frequency
 
   Serial.print(F("freq = ")); Serial.print(freq);
   Serial.println(F(" Hz"));

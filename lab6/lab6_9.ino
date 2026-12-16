@@ -1,10 +1,3 @@
-/*
- * lab6_9.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: یک عدد صحیح بگیر و با استفاده از آن LED را برای مدت
- * زمان مشخص روشن و سپس خاموش کن.
- *
- * سیم‌بندی: LED قرمز -> پین 9 (220 اهم) -> GND
- */
 const uint8_t RED = 9;
 
 String readLine() {
@@ -38,7 +31,7 @@ void loop() {
 
   Serial.print(F("LED ON for ")); Serial.print(v); Serial.println(F(" ms"));
   digitalWrite(RED, HIGH);
-  delay((unsigned long)v);          // مدت روشن بودن از ورودی
+  delay((unsigned long)v);          // on duration from input
   digitalWrite(RED, LOW);
   Serial.println(F("LED OFF. Enter another integer."));
 }

@@ -1,23 +1,7 @@
-/*
- * lab14_9.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: اگر مقدار سنسور رطوبت کمتر از 30٪ بود، یک موتور آب
- * روشن شود.
- *
- * سنسور رطوبت خاک (خازنی یا مقاومتی) -> A3
- * پمپ آب از طریق رله یا ترانزیستور به D7 وصل می‌شود.
- *
- * سیم‌بندی:
- *   سنسور رطوبت: VCC->5V ، GND->GND ، AO->A3
- *   رله: IN->D7 ، VCC->5V ، GND->GND
- *   پمپ: از طریق کنتاکت رله و منبع جداگانه
- *
- * کالیبراسیون: مقدار خام خاک خشک حدود 700 و خاک خیس حدود 300 است؛
- * درصد رطوبت = map(raw, 700, 300, 0, 100) با محدودسازی 0..100.
- */
 const uint8_t SENSOR = A3;
 const uint8_t PUMP = 7;
 const bool PUMP_ACTIVE_LOW = true;
-const int DRY_RAW = 700;      // باید برای سنسور خودتان کالیبره شود
+const int DRY_RAW = 700;      // must be calibrated for your sensor
 const int WET_RAW = 300;
 
 void pumpWrite(bool on) {
@@ -43,11 +27,11 @@ void setup() {
 void loop() {
   int pct = moisturePercent();
 
-  if (pct < 30) {                        // شرط روشن شدن پمپ
+  if (pct < 30) {                        // pump-on condition
     pumpWrite(true);
     Serial.print(F("moisture ")); Serial.print(pct);
     Serial.println(F("% < 30% -> PUMP ON"));
-  } else if (pct > 40) {                 // هیسترزیس برای جلوگیری از قطع/وصل مکرر
+  } else if (pct > 40) {                 // hysteresis prevents rapid on/off switching
     pumpWrite(false);
     Serial.print(F("moisture ")); Serial.print(pct);
     Serial.println(F("% -> PUMP OFF"));

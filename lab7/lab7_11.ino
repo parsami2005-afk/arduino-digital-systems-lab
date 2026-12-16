@@ -1,13 +1,3 @@
-/*
- * lab7_11.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با حلقه while تعداد دفعات روشن بودن LED در هر دوره از
- * زمان را کنترل کن.
- *
- * هر دوره 2 ثانیه است؛ تعداد پالس‌های روشن در هر دوره از سریال گرفته
- * می‌شود. این کار معادل کنترل دیوتی‌سیکل با شمارش پالس است.
- *
- * سیم‌بندی: LED قرمز -> پین 9 (220 اهم) -> GND
- */
 const uint8_t RED = 9;
 const unsigned long PERIOD_MS = 2000UL;
 const unsigned long PULSE_MS  = 100UL;
@@ -44,14 +34,14 @@ void loop() {
   unsigned long t0 = millis();
   int i = 0;
 
-  while (i < pulses && millis() - t0 < PERIOD_MS) {   // پالس‌های روشن
+  while (i < pulses && millis() - t0 < PERIOD_MS) {   // on pulses
     digitalWrite(RED, HIGH);
     delay(PULSE_MS);
     digitalWrite(RED, LOW);
     delay(gap);
     i++;
   }
-  while (millis() - t0 < PERIOD_MS) {                 // بقیه دوره خاموش
+  while (millis() - t0 < PERIOD_MS) {                 // rest of cycle: off
     digitalWrite(RED, LOW);
   }
 

@@ -1,9 +1,3 @@
-/*
- * lab12_7.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: یک عدد صحیح بگیر و تشخیص بده زوج است یا فرد.
- *
- * فقط ارتباط سریال لازم است.
- */
 void setup() {
   Serial.begin(9600);
   Serial.println(F("lab12_7: even or odd"));
@@ -31,7 +25,7 @@ void loop() {
     return;
   }
 
-  if (v % 2 == 0) {                      // تشخیص زوج/فرد
+  if (v % 2 == 0) {                      // even/odd check
     Serial.print(v); Serial.println(F(" is EVEN (زوج)"));
   } else {
     Serial.print(v); Serial.println(F(" is ODD (فرد)"));

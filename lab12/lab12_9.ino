@@ -1,11 +1,3 @@
-/*
- * lab12_9.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: نام، سن و معدل دانشجو را بگیر و اگر معدل بیشتر از 17
- * بود پیام "عالي" را نمایش بده.
- *
- * فقط ارتباط سریال لازم است.
- * متن فارسی UTF-8 ارسال می‌شود؛ Serial Monitor باید UTF-8 باشد.
- */
 void setup() {
   Serial.begin(9600);
   Serial.println(F("lab12_9: student record"));
@@ -41,7 +33,7 @@ void loop() {
   Serial.print(F("Age: "));  Serial.println(age);
   Serial.print(F("GPA: "));  Serial.println(gpa, 2);
 
-  if (gpa > 17.0) {                      // شرط مسئله
+  if (gpa > 17.0) {                      // condition
     Serial.println(F("عالي"));
   } else {
     Serial.println(F("معدل کمتر از 17 است"));

@@ -10,6 +10,9 @@
 | **عنوان آزمایش** | استفاده از حلقهٔ while در آردوینو |
 | **نام دانشجو** | پارسا میرزاآقا |
 | **شماره دانشجویی** | ۴۰۳۶۳۲۳۰۳۷ |
+| **نام دانشجو (۲)** | نورا هندی |
+| **شماره دانشجویی (۲)** | ۴۰۳۶۱۲۰۰۷۵ |
+| **تقسیم تمرین‌ها** | پارسا میرزاآقا تمرین‌های فرد و نورا هندی تمرین‌های زوج را انجام داده‌اند |
 | **نام استاد** | آقای سلیمانی |
 | **تاریخ** | ۱۹ آذر ۱۴۰۵ |
 
@@ -108,13 +111,6 @@
 **مدار:** LED قرمز از پین ۹ با مقاومت ۲۲۰ اهم به GND.
 
 ```cpp
-/*
- * lab7_1.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با حلقه while، LED را به تعداد مشخصی روشن و خاموش کن؛
- * تعداد دفعات از ورودی سریال گرفته شود.
- *
- * سیم‌بندی: LED قرمز -> پین 9 (مقاومت 220 اهم) -> GND
- */
 const uint8_t RED = 9;
 
 String readLine() {
@@ -144,7 +140,7 @@ void loop() {
 
   Serial.print(F("Blinking ")); Serial.print(n); Serial.println(F(" times"));
   long i = 0;
-  while (i < n) {                      // حلقه while اصلی مسئله
+  while (i < n) {                      // main while loop
     digitalWrite(RED, HIGH);
     delay(300);
     digitalWrite(RED, LOW);
@@ -166,16 +162,9 @@ void loop() {
 **مدار:** LED قرمز از پین ۹ با مقاومت ۲۲۰ اهم به GND.
 
 ```cpp
-/*
- * lab7_2.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با حلقه while کاری کن LED قرمز مدت مشخصی روشن بماند و
- * سپس خاموش شود؛ این عملیات 5 بار تکرار شود.
- *
- * سیم‌بندی: LED قرمز -> پین 9 (220 اهم) -> GND
- */
 const uint8_t RED = 9;
-const unsigned long ON_MS  = 700;   // مدت روشن بودن در هر تکرار
-const unsigned long OFF_MS = 400;   // فاصله بین تکرارها
+const unsigned long ON_MS  = 700;   // on duration per repeat
+const unsigned long OFF_MS = 400;   // gap between repeats
 
 void setup() {
   pinMode(RED, OUTPUT);
@@ -186,9 +175,9 @@ void setup() {
 
 void loop() {
   int cycle = 0;
-  while (cycle < 5) {                  // دقیقاً 5 بار
+  while (cycle < 5) {                  // exactly 5 times
     digitalWrite(RED, HIGH);
-    delay(ON_MS);                      // روشن ماندن مشخص
+    delay(ON_MS);                      // specified on-time
     digitalWrite(RED, LOW);
     delay(OFF_MS);
     cycle++;
@@ -212,16 +201,6 @@ void loop() {
 **مدار:** کلید بین پین ۲ و GND؛ پین ۲ با INPUT_PULLUP. LED قرمز به پین ۹ با مقاومت ۲۲۰ اهم.
 
 ```cpp
-/*
- * lab7_3.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با حلقه while از دکمه بخوان و برنامه را تا زمانی که
- * دکمه فشرده نشده متوقف کن.
- *
- * سیم‌بندی: یک پایه کلید -> پین 2 ، پایه دیگر -> GND
- * (پین 2 با INPUT_PULLUP فعال می‌شود؛ کلید فعال-پایین است)
- *
- * LED قرمز -> پین 9 (220 اهم) -> GND
- */
 const uint8_t BUTTON = 2;
 const uint8_t RED    = 9;
 
@@ -238,15 +217,15 @@ void loop() {
   Serial.println(F("Waiting for button (pin 2 to GND)..."));
 
   while (digitalRead(BUTTON) == HIGH) {
-    // حلقه انتظار: تا فشرده شدن کلید کاری انجام نمی‌شود
+    // wait loop: do nothing until button is pressed
   }
 
   Serial.println(F("Button pressed -> continuing"));
-  digitalWrite(RED, HIGH);             // نشانه ادامه برنامه
+  digitalWrite(RED, HIGH);             // LED on: program continued
   delay(1000);
   digitalWrite(RED, LOW);
 
-  while (digitalRead(BUTTON) == LOW) { // انتظار رها شدن کلید
+  while (digitalRead(BUTTON) == LOW) { // wait for button release
   }
   Serial.println(F("Button released. Waiting again."));
   delay(200);
@@ -264,15 +243,8 @@ void loop() {
 **مدار:** LED قرمز از پین ۹ با مقاومت ۲۲۰ اهم به GND.
 
 ```cpp
-/*
- * lab7_4.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با حلقه while تعداد دفعات چشمک LED قرمز را بشمار و
- * شمارش را در سریال چاپ کن.
- *
- * سیم‌بندی: LED قرمز -> پین 9 (220 اهم) -> GND
- */
 const uint8_t RED = 9;
-const int TOTAL = 10;                  // تعداد چشمک‌های این دور
+const int TOTAL = 10;                  // blink count this round
 
 void setup() {
   pinMode(RED, OUTPUT);
@@ -288,9 +260,9 @@ void loop() {
     delay(250);
     digitalWrite(RED, LOW);
     delay(250);
-    count++;                           // شمارش هر چشمک
+    count++;                           // count each blink
     Serial.print(F("Blink #"));
-    Serial.println(count);             // چاپ شمارش
+    Serial.println(count);             // print count
   }
   Serial.print(F("Total blinks counted: "));
   Serial.println(count);
@@ -310,14 +282,6 @@ void loop() {
 **مدار:** LED قرمز به پین ۹ و LED زرد به پین ۱۰ با مقاومت ۲۲۰ اهم.
 
 ```cpp
-/*
- * lab7_5.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با حلقه while، LEDها را به تعداد مشخص روشن و خاموش کن؛
- * تعداد چشمک‌ها از ورودی سریال گرفته شود.
- *
- * دو LED به صورت یکی‌درمیان چشمک می‌زنند.
- * سیم‌بندی: قرمز -> 9 ، زرد -> 10 (220 اهم به GND)
- */
 const uint8_t RED    = 9;
 const uint8_t YELLOW = 10;
 
@@ -350,11 +314,11 @@ void loop() {
 
   long i = 0;
   while (i < n) {
-    digitalWrite(RED, HIGH);           // نوبت قرمز
+    digitalWrite(RED, HIGH);           // red's turn
     digitalWrite(YELLOW, LOW);
     delay(250);
     digitalWrite(RED, LOW);
-    digitalWrite(YELLOW, HIGH);        // نوبت زرد
+    digitalWrite(YELLOW, HIGH);        // yellow's turn
     delay(250);
     digitalWrite(YELLOW, LOW);
     i++;
@@ -375,14 +339,6 @@ void loop() {
 **مدار:** کلید بین پین ۲ و GND با INPUT_PULLUP؛ LED به پین ۹ با مقاومت ۲۲۰ اهم.
 
 ```cpp
-/*
- * lab7_6.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با حلقه while دکمه‌ای تعریف کن که تا فشرده نشدن آن،
- * برنامه متوقف بماند.
- *
- * سیم‌بندی: کلید بین پین 2 و GND (INPUT_PULLUP)
- *           LED سبز/قرمز -> پین 9 (220 اهم) -> GND
- */
 const uint8_t BUTTON = 2;
 const uint8_t LED    = 9;
 
@@ -399,18 +355,18 @@ void loop() {
   digitalWrite(LED, LOW);
 
   while (digitalRead(BUTTON) == HIGH) {
-    // هیچ کاری انجام نمی‌شود؛ فقط انتظار
+    // do nothing; just wait
   }
 
   Serial.println(F("Button detected: unblocking the program."));
-  for (int i = 0; i < 3; i++) {         // کار پس از ادامه برنامه
+  for (int i = 0; i < 3; i++) {         // work after program continues
     digitalWrite(LED, HIGH);
     delay(150);
     digitalWrite(LED, LOW);
     delay(150);
   }
 
-  while (digitalRead(BUTTON) == LOW) {  // صبر برای رها کردن کلید
+  while (digitalRead(BUTTON) == LOW) {  // wait for button release
   }
   Serial.println(F("Released. Pausing again."));
   delay(200);
@@ -428,17 +384,9 @@ void loop() {
 **مدار:** LED قرمز از پین ۹ با مقاومت ۲۲۰ اهم به GND.
 
 ```cpp
-/*
- * lab7_7.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با استفاده از حلقه while، تعداد دفعات چشمک زدن LED را
- * دریافت کرده و آن را در سریال نمایش بده.
- *
- * تعداد با حلقه while کاراکتر‌به‌کاراکتر از سریال خوانده می‌شود.
- * سیم‌بندی: LED قرمز -> پین 9 (220 اهم) -> GND
- */
 const uint8_t RED = 9;
 
-/* عدد را با while از سریال می‌خواند (بدون استفاده از String) */
+/* read a number from Serial with while (no String) */
 long readNumberByWhile() {
   long value = 0;
   bool started = false, done = false;
@@ -449,9 +397,9 @@ long readNumberByWhile() {
         if (value < 100000) value = value * 10 + (c - '0');
         started = true;
       } else if (c == '\n' || c == '\r') {
-        if (started) done = true;        // پایان خط
+        if (started) done = true;        // end of line
       } else if (started) {
-        done = true;                     // کاراکتر غیررقمی پایان عدد است
+        done = true;                     // a non-digit ends the number
       }
     }
   }
@@ -470,7 +418,7 @@ void loop() {
   long n = readNumberByWhile();
 
   Serial.print(F("Received count = "));
-  Serial.println(n);                    // نمایش در سریال
+  Serial.println(n);                    // show on Serial
 
   if (n < 0 || n > 50) { Serial.println(F("Out of range (0..50).")); return; }
 
@@ -497,15 +445,8 @@ void loop() {
 **مدار:** LED قرمز از پین ۹ با مقاومت ۲۲۰ اهم به GND.
 
 ```cpp
-/*
- * lab7_8.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با حلقه while زمان روشن و خاموش بودن LED را به مدت
- * 5 ثانیه مدیریت کن؛ پس از 5 ثانیه وضعیت LED در سریال نمایش داده شود.
- *
- * سیم‌بندی: LED قرمز -> پین 9 (220 اهم) -> GND
- */
 const uint8_t RED = 9;
-const unsigned long PHASE_MS = 5000UL;   // 5 ثانیه
+const unsigned long PHASE_MS = 5000UL;   // 5 s
 
 void setup() {
   pinMode(RED, OUTPUT);
@@ -515,17 +456,17 @@ void setup() {
 }
 
 void loop() {
-  /* فاز اول: روشن به مدت 5 ثانیه */
+  /* phase 1: on for 5 s */
   digitalWrite(RED, HIGH);
   unsigned long t0 = millis();
   Serial.println(F("LED is ON for 5 s..."));
   while (millis() - t0 < PHASE_MS) {
-    // حلقه زمان‌بندی؛ می‌توان کارهای دیگر هم انجام داد
+    // timing loop; other work can run meanwhile
   }
   Serial.print(F("After 5 s, LED state = "));
   Serial.println(digitalRead(RED) == HIGH ? F("ON") : F("OFF"));
 
-  /* فاز دوم: خاموش به مدت 5 ثانیه */
+  /* phase 2: off for 5 s */
   digitalWrite(RED, LOW);
   t0 = millis();
   Serial.println(F("LED is OFF for 5 s..."));
@@ -550,14 +491,6 @@ void loop() {
 **مدار:** کلید بین پین ۲ و GND با INPUT_PULLUP؛ LED به پین ۹ با مقاومت ۲۲۰ اهم.
 
 ```cpp
-/*
- * lab7_9.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با حلقه while دستورات خاصی را تا زمانی که ورودی دکمه
- * تغییر کند اجرا کن.
- *
- * دستور خاص: چشمک آهسته LED (هر 800 میلی‌ثانیه) به همراه پیام ضربان.
- * سیم‌بندی: کلید بین پین 2 و GND (INPUT_PULLUP)، LED -> پین 9 (220 اهم)
- */
 const uint8_t BUTTON = 2;
 const uint8_t LED    = 9;
 
@@ -570,15 +503,15 @@ void setup() {
 }
 
 void loop() {
-  bool initial = digitalRead(BUTTON);   // وضعیت اولیه دکمه
+  bool initial = digitalRead(BUTTON);   // initial button state
   Serial.print(F("Initial button state = "));
   Serial.println(initial ? F("RELEASED (HIGH)") : F("PRESSED (LOW)"));
   Serial.println(F("Running heartbeat until the state changes..."));
 
   unsigned long last = 0;
   int beat = 0;
-  while (digitalRead(BUTTON) == initial) {   // شرط تغییر نکردن
-    if (millis() - last >= 800) {           // دستور خاص: ضربان
+  while (digitalRead(BUTTON) == initial) {   // unchanged condition
+    if (millis() - last >= 800) {           // special command: pulse
       last = millis();
       beat++;
       digitalWrite(LED, !digitalRead(LED));
@@ -604,13 +537,6 @@ void loop() {
 **مدار:** LED قرمز از پین ۹ با مقاومت ۲۲۰ اهم به GND.
 
 ```cpp
-/*
- * lab7_10.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با حلقه while مدت زمان روشن بودن LED را از سریال بگیر
- * و از آن برای تنظیم زمان روشن بودن استفاده کن.
- *
- * سیم‌بندی: LED قرمز -> پین 9 (220 اهم) -> GND
- */
 const uint8_t RED = 9;
 
 String readLine() {
@@ -639,7 +565,7 @@ void loop() {
   if (onMs < 50 || onMs > 5000) { Serial.println(F("Invalid on-time.")); return; }
 
   int cycle = 0;
-  while (cycle < 10) {                  // 10 دوره با زمان داده‌شده
+  while (cycle < 10) {                  // 10 cycles with the given duration
     digitalWrite(RED, HIGH);
     delay((unsigned long)onMs);
     digitalWrite(RED, LOW);
@@ -666,16 +592,6 @@ void loop() {
 **مدار:** LED قرمز از پین ۹ با مقاومت ۲۲۰ اهم به GND.
 
 ```cpp
-/*
- * lab7_11.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با حلقه while تعداد دفعات روشن بودن LED در هر دوره از
- * زمان را کنترل کن.
- *
- * هر دوره 2 ثانیه است؛ تعداد پالس‌های روشن در هر دوره از سریال گرفته
- * می‌شود. این کار معادل کنترل دیوتی‌سیکل با شمارش پالس است.
- *
- * سیم‌بندی: LED قرمز -> پین 9 (220 اهم) -> GND
- */
 const uint8_t RED = 9;
 const unsigned long PERIOD_MS = 2000UL;
 const unsigned long PULSE_MS  = 100UL;
@@ -712,14 +628,14 @@ void loop() {
   unsigned long t0 = millis();
   int i = 0;
 
-  while (i < pulses && millis() - t0 < PERIOD_MS) {   // پالس‌های روشن
+  while (i < pulses && millis() - t0 < PERIOD_MS) {   // on pulses
     digitalWrite(RED, HIGH);
     delay(PULSE_MS);
     digitalWrite(RED, LOW);
     delay(gap);
     i++;
   }
-  while (millis() - t0 < PERIOD_MS) {                 // بقیه دوره خاموش
+  while (millis() - t0 < PERIOD_MS) {                 // rest of cycle: off
     digitalWrite(RED, LOW);
   }
 
@@ -744,13 +660,6 @@ void loop() {
 **مدار:** کلید بین پین ۲ و GND با INPUT_PULLUP؛ LED به پین ۹ با مقاومت ۲۲۰ اهم.
 
 ```cpp
-/*
- * lab7_12.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: حلقه while را طوری تنظیم کن که وقتی دکمه فشرده می‌شود
- * LED روشن و پس از 2 ثانیه خاموش شود.
- *
- * سیم‌بندی: کلید بین پین 2 و GND (INPUT_PULLUP)، LED -> پین 9 (220 اهم)
- */
 const uint8_t BUTTON = 2;
 const uint8_t LED    = 9;
 
@@ -763,24 +672,24 @@ void setup() {
 }
 
 void loop() {
-  // 1) انتظار برای فشرده شدن دکمه
+  // 1) wait for button press
   while (digitalRead(BUTTON) == HIGH) {
   }
 
-  // 2) روشن کردن LED
+  // 2) turn LED on
   digitalWrite(LED, HIGH);
   Serial.println(F("Button pressed: LED ON"));
 
-  // 3) نگه داشتن روشن به مدت 2 ثانیه با شرط زمان
+  // 3) keep on for 2 s (timed check)
   unsigned long t0 = millis();
   while (millis() - t0 < 2000UL) {
   }
 
-  // 4) خاموش کردن
+  // 4) turn off
   digitalWrite(LED, LOW);
   Serial.println(F("2 s elapsed: LED OFF"));
 
-  // 5) انتظار رها شدن دکمه تا شروع دور بعد
+  // 5) wait for button release before next cycle
   while (digitalRead(BUTTON) == LOW) {
   }
   delay(150);

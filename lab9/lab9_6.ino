@@ -1,17 +1,6 @@
-/*
- * lab9_6.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با پتانسیومتر و قانون اهم محاسبه کن چه ولتاژی باید به
- * LED اعمال شود تا جریان آن برابر 10 میلی‌آمپر باشد.
- *
- * V = I × R  با  I = 10 mA = 0.010 A
- * برای مقاومت سری 220 اهم: V = 0.010 × 220 = 2.2 ولت
- *
- * سیم‌بندی: پتانسیومتر: 5V / GND / وسط -> A0
- *           LED -> پین 9 (PWM) با مقاومت 220 اهم
- */
 const uint8_t POT = A0;
 const uint8_t LED = 9;
-const double TARGET_I = 0.010;   // 10 میلی‌آمپر
+const double TARGET_I = 0.010;   // 10 mA
 
 String readLine() {
   unsigned long t0 = millis();
@@ -36,7 +25,7 @@ void loop() {
   double r = line.length() ? line.toFloat() : 220.0;
   if (r <= 0.0 || r > 100000.0) { Serial.println(F("Invalid R.")); return; }
 
-  double vNeeded = TARGET_I * r;       // قانون اهم
+  double vNeeded = TARGET_I * r;       // Ohm's law
   Serial.print(F("For I = 10 mA and R = "));
   Serial.print(r, 0); Serial.print(F(" ohm -> V = "));
   Serial.print(vNeeded, 3); Serial.println(F(" V"));

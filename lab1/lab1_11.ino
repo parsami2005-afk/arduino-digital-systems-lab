@@ -1,15 +1,3 @@
-/*
- * lab1_11.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: مداري طراحي كنيد كه LED با سرعت متغير (از 500 ميلي‌ثانيه
- * تا 3 ثانيه) چشمك بزند. براي تغيير سرعت چشمك زدن، از ورودي سريال
- * استفاده كنيد تا زمان تأخير را وارد كنيد.
- *
- * سیم‌بندی:
- *   آند LED -> D9 ، کاتد -> مقاومت 220 اهم -> GND
- *
- * ورودی سریال: یک عدد بر حسب میلی‌ثانیه (نیم‌دوره چشمک).
- * مقادیر خارج از بازه ۵۰۰ تا ۳۰۰۰ به نزدیک‌ترین مرز محدود می‌شوند.
- */
 const uint8_t LED = 9;
 const unsigned long MIN_MS = 500, MAX_MS = 3000;
 
@@ -26,7 +14,7 @@ void setup() {
 }
 
 void loop() {
-  while (Serial.available()) {              // خواندن بدون توقف چشمک
+  while (Serial.available()) {              // read without stopping blinking
     char c = (char)Serial.read();
     if (c == '\n' || c == '\r') {
       if (rx.length()) {

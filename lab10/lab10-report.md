@@ -10,6 +10,9 @@
 | **عنوان آزمایش** | خواندن ولتاژهای آنالوگ با آردوینو |
 | **نام دانشجو** | پارسا میرزاآقا |
 | **شماره دانشجویی** | ۴۰۳۶۳۲۳۰۳۷ |
+| **نام دانشجو (۲)** | نورا هندی |
+| **شماره دانشجویی (۲)** | ۴۰۳۶۱۲۰۰۷۵ |
+| **تقسیم تمرین‌ها** | پارسا میرزاآقا تمرین‌های فرد و نورا هندی تمرین‌های زوج را انجام داده‌اند |
 | **نام استاد** | آقای سلیمانی |
 | **تاریخ** | ۲۴ آذر ۱۴۰۵ |
 
@@ -112,13 +115,6 @@
 **مدار:** پتانسیومتر ۱۰ کیلواهم: ۵ ولت، GND و وسط به A0.
 
 ```cpp
-/*
- * lab10_1.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: مقدار ولتاژ خوانده‌شده از پتانسیومتر را محاسبه کن و در
- * Serial Monitor نمایش بده.
- *
- * سیم‌بندی: پتانسیومتر 10k: 5V / GND / وسط -> A0
- */
 const uint8_t POT = A0;
 
 void setup() {
@@ -128,7 +124,7 @@ void setup() {
 
 void loop() {
   int raw = analogRead(POT);             // 0..1023
-  double v = raw * 5.0 / 1023.0;         // ولتاژ بر حسب ولت
+  double v = raw * 5.0 / 1023.0;         // voltage in volts
 
   Serial.print(F("ADC = "));
   Serial.print(raw);
@@ -150,13 +146,6 @@ void loop() {
 **مدار:** پتانسیومتر به A0؛ LED قرمز از پین ۹ با مقاومت ۲۲۰ اهم.
 
 ```cpp
-/*
- * lab10_2.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: از پتانسیومتر برای کنترل شدت روشنایی LED استفاده کن.
- *
- * سیم‌بندی: پتانسیومتر: 5V / GND / وسط -> A0
- *           LED قرمز -> پین 9 (PWM) با مقاومت 220 اهم -> GND
- */
 const uint8_t POT = A0;
 const uint8_t LED = 9;
 
@@ -192,24 +181,13 @@ void loop() {
 **مدار:** LCD چهار بیتی: RS به ۱۲، E به ۱۱، D4 تا D7 به ۵، ۴، ۳ و ۲؛ کنتراست با پتانسیومتر جداگانه. پتانسیومتر اندازه‌گیری به A0. ⚠️ جزوه پین‌های ۷، ۸، ۹، ۱۰، ۱۱ و ۱۲ را برای LCD آورده، اما کد از ۱۲، ۱۱، ۵، ۴، ۳ و ۲ استفاده می‌کند؛ سیم‌بندی کد ملاک است.
 
 ```cpp
-/*
- * lab10_3.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: مقدار ولتاژ خوانده‌شده از پتانسیومتر را روی LCD 2x16
- * نمایش بده.
- *
- * سیم‌بندی LCD (حالت 4 بیتی):
- *   VSS->GND  VDD->5V  VO->وسط پتانسیومتر 10k برای کنتراست
- *   RS->12  RW->GND  E->11  D4->5  D5->4  D6->3  D7->2
- *   A(15)->5V با 220 اهم   K(16)->GND
- * پتانسیومتر اندازه‌گیری: وسط -> A0
- */
 #include <LiquidCrystal.h>
 
 LiquidCrystal lcd(12, 11, 5, 4, 3, 2);   // RS, E, D4, D5, D6, D7
 const uint8_t POT = A0;
 
 void setup() {
-  lcd.begin(16, 2);                     // 16 ستون، 2 سطر
+  lcd.begin(16, 2);                     // 16 columns, 2 rows
   lcd.print(F("lab10_3"));
   lcd.setCursor(0, 1);
   lcd.print(F("Voltage meter"));
@@ -226,7 +204,7 @@ void loop() {
   lcd.setCursor(0, 0);
   lcd.print(F("V = "));
   lcd.print(v, 2);
-  lcd.print(F(" V   "));                // فاصله‌های انتهایی برای پاک کردن باقی‌مانده
+  lcd.print(F(" V   "));                // trailing spaces to erase leftovers
 
   lcd.setCursor(0, 1);
   lcd.print(F("ADC = "));
@@ -250,17 +228,9 @@ void loop() {
 **مدار:** پتانسیومتر به A0؛ LED از پین ۹ با مقاومت ۲۲۰ اهم.
 
 ```cpp
-/*
- * lab10_4.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با پتانسیومتر ولتاژ را بخوان؛ اگر کمتر از 2.5 ولت بود
- * LED خاموش و در غیر این صورت روشن باشد.
- *
- * سیم‌بندی: پتانسیومتر: 5V / GND / وسط -> A0
- *           LED -> پین 9 با مقاومت 220 اهم -> GND
- */
 const uint8_t POT = A0;
 const uint8_t LED = 9;
-const double THRESHOLD = 2.5;      // ولت
+const double THRESHOLD = 2.5;      // volts
 
 void setup() {
   pinMode(LED, OUTPUT);
@@ -273,7 +243,7 @@ void loop() {
   int raw = analogRead(POT);
   double v = raw * 5.0 / 1023.0;
 
-  bool on = (v >= THRESHOLD);        // شرط مسئله
+  bool on = (v >= THRESHOLD);        // condition
   digitalWrite(LED, on ? HIGH : LOW);
 
   Serial.print(F("V = ")); Serial.print(v, 3);
@@ -293,14 +263,6 @@ void loop() {
 **مدار:** پتانسیومتر به A0؛ LED از پین ۹ با مقاومت ۲۲۰ اهم.
 
 ```cpp
-/*
- * lab10_5.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: مقدار ولتاژ خوانده‌شده را به بازه 0 تا 255 نگاشت کن و
- * برای تنظیم روشنایی LED استفاده کن.
- *
- * سیم‌بندی: پتانسیومتر: 5V / GND / وسط -> A0
- *           LED -> پین 9 (PWM) با مقاومت 220 اهم
- */
 const uint8_t POT = A0;
 const uint8_t LED = 9;
 
@@ -313,7 +275,7 @@ void setup() {
 
 void loop() {
   int raw = analogRead(POT);
-  int pwm = map(raw, 0, 1023, 0, 255);   // نگاشت صریح بازه
+  int pwm = map(raw, 0, 1023, 0, 255);   // explicit range mapping
   analogWrite(LED, pwm);
 
   Serial.print(F("ADC ")); Serial.print(raw);
@@ -333,13 +295,6 @@ void loop() {
 **مدار:** پتانسیومتر به A0.
 
 ```cpp
-/*
- * lab10_6.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: ولتاژ خوانده‌شده را در سریال نمایش بده و اگر بیشتر از
- * 4 ولت شد، یک پیام هشدار چاپ کن.
- *
- * سیم‌بندی: پتانسیومتر: 5V / GND / وسط -> A0
- */
 const uint8_t POT = A0;
 const double LIMIT = 4.0;
 
@@ -356,7 +311,7 @@ void loop() {
   Serial.print(v, 3);
   Serial.print(F(" V"));
 
-  if (v > LIMIT) {                     // شرط هشدار
+  if (v > LIMIT) {                     // warning condition
     Serial.println(F("   *** WARNING: voltage above 4 V ***"));
   } else {
     Serial.println(F("   OK"));
@@ -376,22 +331,8 @@ void loop() {
 **مدار:** پتانسیومتر به A0؛ پین ۶ از طریق مقاومت ۱ کیلواهم به بیس 2N2222، امیتر به GND، کلکتور به منفی موتور؛ مثبت موتور به تغذیهٔ جداگانه و دیود 1N4007 موازی موتور.
 
 ```cpp
-/*
- * lab10_7.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: برنامه‌ای بنویس که مقدار خوانده‌شده از پتانسیومتر را برای
- * کنترل سرعت موتور DC استفاده کند.
- *
- * مدار درایور موتور (ترانزیستور NPN):
- *   D6 (PWM) --1k-- پایه B ترانزیستور 2N2222
- *   E ترانزیستور -> GND
- *   C ترانزیستور -> پایه منفی موتور
- *   پایه مثبت موتور -> 5V (یا منبع خارجی 5-6V)
- *   دیود 1N4007 موازی موتور: کاتد به + ، آند به - (محافظت از ترانزیستور)
- *
- * پتانسیومتر: 5V / GND / وسط -> A0
- */
 const uint8_t POT = A0;
-const uint8_t MOTOR = 6;          // پین PWM برای سرعت
+const uint8_t MOTOR = 6;          // PWM speed pin
 
 void setup() {
   pinMode(MOTOR, OUTPUT);
@@ -426,21 +367,6 @@ void loop() {
 **مدار:** اسپیکر پیزو از پین ۹ با مقاومت ۱۰۰ اهم سری به GND؛ پتانسیومتر به A0.
 
 ```cpp
-/*
- * lab10_8.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: از پتانسیومتر برای کنترل صدای یک اسپیکر استفاده کن.
- *
- * روش: پین 9 با analogWrite یک موج مربعی حدود 490 هرتز تولید می‌کند.
- * با تغییر duty cycle، توان متوسط تحویلی به اسپیکر و در نتیجه بلندی صدا
- * تقریباً تغییر می‌کند.
- *
- * محدودیت مهم: بلندی صدای پیزو با duty رابطه خطی ندارد و برای کنترل
- * واقعی صدا به تقویت‌کننده یا پتانسیومتر دیجیتال نیاز است.
- *
- * سیم‌بندی: اسپیکر/بیزر پیزو: یک پایه -> D9 (با مقاومت 100 اهم سری)
- *           پایه دیگر -> GND
- *           پتانسیومتر: 5V / GND / وسط -> A0
- */
 const uint8_t POT = A0;
 const uint8_t SPK = 9;
 
@@ -453,7 +379,7 @@ void setup() {
 
 void loop() {
   int raw = analogRead(POT);
-  int duty = map(raw, 0, 1023, 0, 127);   // حداکثر 50% برای کاهش توان
+  int duty = map(raw, 0, 1023, 0, 127);   // max 50% to reduce power
 
   analogWrite(SPK, duty);
 
@@ -475,14 +401,6 @@ void loop() {
 **مدار:** پتانسیومتر به A0؛ LED از پین ۹ با مقاومت ۲۲۰ اهم.
 
 ```cpp
-/*
- * lab10_9.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: اگر مقدار خوانده‌شده از پتانسیومتر بین 1.5 تا 3 ولت بود،
- * یک LED روشن شود.
- *
- * سیم‌بندی: پتانسیومتر: 5V / GND / وسط -> A0
- *           LED -> پین 9 با مقاومت 220 اهم -> GND
- */
 const uint8_t POT = A0;
 const uint8_t LED = 9;
 const double VMIN = 1.5, VMAX = 3.0;
@@ -519,17 +437,6 @@ void loop() {
 **مدار:** پتانسیومتر به A0؛ پنج LED به پین‌های ۸، ۹، ۱۰، ۱۱ و ۱۲ هر کدام با مقاومت ۲۲۰ اهم.
 
 ```cpp
-/*
- * lab10_10.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با چرخاندن پتانسیومتر ولتاژ را بخوان و مقدار متناسب با
- * آن را روی LED نمایش بده.
- *
- * پیاده‌سازی: نوار LED پنج‌تایی (نمودار میله‌ای) که هر LED معادل 1 ولت
- * است؛ هرچه ولتاژ بیشتر، LED بیشتری روشن می‌شود.
- *
- * سیم‌بندی: پتانسیومتر: 5V / GND / وسط -> A0
- *           LEDها -> پین‌های 8، 9، 10، 11، 12 (هر کدام 220 اهم) -> GND
- */
 const uint8_t POT = A0;
 const uint8_t BAR[] = {8, 9, 10, 11, 12};
 const uint8_t N = 5;
@@ -547,7 +454,7 @@ void loop() {
   int raw = analogRead(POT);
   double v = raw * 5.0 / 1023.0;
 
-  /* 0..5 V -> 0..5 LED روشن */
+  /* 0..5 V -> 0..5 LEDs on */
   int level = (int)(v + 0.5);
   if (level < 0) level = 0;
   if (level > N) level = N;
@@ -576,16 +483,6 @@ void loop() {
 **مدار:** پتانسیومتر به A0؛ LED از پین ۹ با مقاومت ۲۲۰ اهم.
 
 ```cpp
-/*
- * lab10_11.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: مقدار خوانده‌شده از پتانسیومتر را پردازش کن و آن را به
- * یک مقدار دیجیتال بین 0 و 1 تبدیل کن.
- *
- * آستانه وسط بازه (512) انتخاب شده است.
- *
- * سیم‌بندی: پتانسیومتر: 5V / GND / وسط -> A0
- *           LED -> پین 9 با مقاومت 220 اهم (نمایش خروجی دیجیتال)
- */
 const uint8_t POT = A0;
 const uint8_t LED = 9;
 const int MID = 512;
@@ -598,7 +495,7 @@ void setup() {
 
 void loop() {
   int raw = analogRead(POT);
-  uint8_t digitalValue = (raw >= MID) ? 1 : 0;   // پردازش اصلی
+  uint8_t digitalValue = (raw >= MID) ? 1 : 0;   // main processing
 
   digitalWrite(LED, digitalValue ? HIGH : LOW);
 
@@ -619,17 +516,6 @@ void loop() {
 **مدار:** پتانسیومتر به A0.
 
 ```cpp
-/*
- * lab10_12.ino  —  Arduino Uno (ATmega328P)
- * صورت مسئله: با استفاده از پتانسیومتر مقدار دما را تنظیم کن و در
- * Serial Monitor نمایش بده.
- *
- * تفسیر: پتانسیومتر نقش «تنظیم‌کننده دما» (Setpoint) را دارد؛
- * مقدار 0..1023 به 0..50.0 درجه سلسیوس نگاشت می‌شود. سنسور فیزیکی
- * دما در این مسئله لازم نیست.
- *
- * سیم‌بندی: پتانسیومتر: 5V / GND / وسط -> A0
- */
 const uint8_t POT = A0;
 
 void setup() {
@@ -640,7 +526,7 @@ void setup() {
 void loop() {
   int raw = analogRead(POT);
 
-  /* 0..1023 -> 0..500 دهم‌درجه -> 0.0..50.0 درجه */
+  /* 0..1023 -> 0..500 (0.1 deg steps) -> 0.0..50.0 degrees */
   int tenths = map(raw, 0, 1023, 0, 500);
   double tempC = tenths / 10.0;
 
